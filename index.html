@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -962,6 +962,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec tool-card" data-tl="assets"><span class="hs-ic">🏭</span><div><div class="hs-t">سجل الأصول الثابتة</div><div class="hs-s">أصولك مع الإهلاك السنوي والقيمة الدفترية</div></div></div>
       <div class="card home-sec tool-card" data-tl="months"><span class="hs-ic">📈</span><div><div class="hs-t">تحليل الأشهر</div><div class="hs-s">أرباح وتدفقات نقدية شهرًا بشهر مع رسم بياني</div></div></div>
       <div class="card home-sec tool-card" data-tl="tasks"><span class="hs-ic">✅</span><div><div class="hs-t">المهام الواجب إنجازها</div><div class="hs-s">مهام المحاسب بمواعيدها وأولوياتها — تكرار شهري وسنوي وتنبيهات</div></div></div>
+      <div class="card home-sec tool-card" data-tl="comm"><span class="hs-ic">💬</span><div><div class="hs-t">مجتمع المحاسبين</div><div class="hs-s">اسأل زملاءك وشارك خبرتك — يحتاج إنترنت وحسابًا أو اسمًا مستعارًا</div></div></div>
       <div class="card home-sec tool-card" data-tl="backup"><span class="hs-ic">💾</span><div><div class="hs-t">النسخ الاحتياطي</div><div class="hs-s">حفظ كل بياناتك في ملف واستعادتها</div></div></div>
     </div>
 
@@ -983,6 +984,32 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         </div>
         <div id="taskSug" style="margin:4px 0 10px"></div>
         <div id="taskList"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-comm" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ كل الأدوات</button>
+        <div class="card-title" style="margin-top:8px">مجتمع المحاسبين</div>
+        <p class="src-list">اسألوا وتبادلوا الخبرة. لا تكتب بيانات شخصية أو أرقام حسابات أو أسرار عملاء. الاسم الظاهر هو الاسم الذي تختاره فقط. كل رسالة يمكن الإبلاغ عنها، والرسالة التي تتلقى ٣ بلاغات تختفي.</p>
+        <div id="cmAuth">
+          <div class="seg"><button class="seg-b active" data-cm="up">حساب جديد</button><button class="seg-b" data-cm="in">دخول</button><button class="seg-b" data-cm="guest">ضيف</button></div>
+          <div class="tb-form">
+            <input type="text" id="cmName" maxlength="30" placeholder="الاسم الظاهر (مثال: محاسب أحمد)">
+            <input type="email" id="cmMail" dir="ltr" placeholder="البريد الإلكتروني">
+            <input type="password" id="cmPass" dir="ltr" placeholder="كلمة المرور (٦ أحرف على الأقل)">
+            <button class="btn" id="cmGo">إنشاء الحساب</button>
+            <p class="src-list" id="cmMsg" style="color:var(--gold2)"></p>
+          </div>
+        </div>
+        <div id="cmChat" style="display:none">
+          <div class="tb-nums"><span id="cmWho" class="src-list"></span><button class="btn ghost" id="cmOut" style="white-space:nowrap">خروج</button></div>
+          <div id="cmList" style="margin:8px 0;max-height:420px;overflow:auto"></div>
+          <div class="tb-form">
+            <textarea id="cmText" maxlength="500" rows="2" placeholder="اكتب سؤالك أو رأيك…" style="width:100%"></textarea>
+            <button class="btn" id="cmSend">إرسال</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1126,7 +1153,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 7.2.0</p>
+      <p class="ver" id="verLine">الإصدار 7.3.0</p>
     </div>
   </section>
 
@@ -1145,6 +1172,9 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 
 <script src="vendor/qrcode.min.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
-<script src="app.js?v=17"></script>
+<script src="vendor/firebase-app-compat.js" defer></script>
+<script src="vendor/firebase-auth-compat.js" defer></script>
+<script src="vendor/firebase-firestore-compat.js" defer></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

@@ -2590,3 +2590,86 @@ $('#taskAdd').onclick=()=>{
   renderTasks();renderTaskSug();renderDocAlerts();
 };
 try{renderTasks();renderTaskSug();renderDocAlerts();}catch(e){}
+
+/* ---------- v7.3: مجتمع المحاسبين (Firebase) ---------- */
+(function(){
+  const CFG={apiKey:"AIzaSyA92jahQCCt0aYGVnBqTK4zMhDCWpkzn8g",authDomain:"rafiq-fa6cd.firebaseapp.com",projectId:"rafiq-fa6cd",storageBucket:"rafiq-fa6cd.firebasestorage.app",messagingSenderId:"973586871018",appId:"1:973586871018:web:20c697561cfe01e788dd93"};
+  let mode='up',auth=null,db=null,unsub=null,ready=false;
+  const REP_KEY='rafiq_cm_reported';
+  const ERR={'auth/email-already-in-use':'هذا البريد مسجل من قبل، جرّب «دخول».','auth/invalid-email':'البريد غير صحيح.','auth/weak-password':'كلمة المرور ضعيفة (٦ أحرف على الأقل).','auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/wrong-password':'البريد أو كلمة المرور غير صحيحة.','auth/user-not-found':'البريد أو كلمة المرور غير صحيحة.','auth/network-request-failed':'لا يوجد اتصال بالإنترنت.','auth/too-many-requests':'محاولات كثيرة، انتظر قليلًا.'};
+  const msg=t=>{$('#cmMsg').textContent=t||''};
+  function init(){
+    if(ready)return true;
+    if(typeof firebase==='undefined'){msg('المجتمع يحتاج اتصالًا بالإنترنت أول مرة.');return false;}
+    try{
+      firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();ready=true;
+      auth.onAuthStateChanged(u=>{u?showChat(u):showAuth();});
+    }catch(e){msg('تعذر تشغيل المجتمع.');return false;}
+    return true;
+  }
+  function showAuth(){
+    if(unsub){unsub();unsub=null;}
+    $('#cmAuth').style.display='';$('#cmChat').style.display='none';
+  }
+  function showChat(u){
+    $('#cmAuth').style.display='none';$('#cmChat').style.display='';
+    $('#cmWho').textContent='أنت: '+(u.displayName||'ضيف')+(u.isAnonymous?' (ضيف)':'');
+    if(unsub)unsub();
+    unsub=db.collection('messages').orderBy('ts','desc').limit(60).onSnapshot(s=>{
+      const mine=u.uid,rep=JSON.parse(localStorage.getItem(REP_KEY)||'[]');
+      const rows=[];s.forEach(d=>{const m=d.data();if((m.reports||0)>=3||rep.includes(d.id))return;rows.push([d.id,m]);});
+      rows.reverse();
+      const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+      $('#cmList').innerHTML=rows.length?rows.map(([id,m])=>{
+        const t=new Date(m.ts),own=m.uid===mine;
+        return '<div class="card" style="margin:6px 0;padding:8px 10px'+(own?';border-color:var(--gold2)':'')+'"><div class="src-list" style="margin:0"><b>'+esc(m.name)+'</b> · '+arNum(t.getHours())+':'+arNum(String(t.getMinutes()).padStart(2,'0'))+'</div><div style="white-space:pre-wrap;margin:4px 0">'+esc(m.text)+'</div>'+(own?'':'<button class="doc-del" data-cmrep="'+id+'" title="إبلاغ">🚩 إبلاغ</button>')+'</div>';
+      }).join(''):'<p class="src-list">لا رسائل بعد — كن أول من يسأل.</p>';
+      $$('#cmList [data-cmrep]').forEach(b=>b.onclick=()=>{
+        if(!confirm('الإبلاغ عن هذه الرسالة؟ ستختفي من شاشتك.'))return;
+        const id=b.dataset.cmrep,r=JSON.parse(localStorage.getItem(REP_KEY)||'[]');r.push(id);localStorage.setItem(REP_KEY,JSON.stringify(r));
+        db.collection('messages').doc(id).update({reports:firebase.firestore.FieldValue.increment(1)}).catch(()=>{});
+      });
+      const L=$('#cmList');L.scrollTop=L.scrollHeight;
+    },()=>{$('#cmList').innerHTML='<p class="src-list">تعذر تحميل الرسائل — تحقق من الإنترنت.</p>';});
+  }
+  function setMode(m){
+    mode=m;
+    $$('#cmAuth [data-cm]').forEach(b=>b.classList.toggle('active',b.dataset.cm===m));
+    $('#cmName').style.display=(m==='in')?'none':'';
+    $('#cmName').placeholder=m==='guest'?'اسم مستعار تظهر به':'الاسم الظاهر (مثال: محاسب أحمد)';
+    $('#cmMail').style.display=$('#cmPass').style.display=(m==='guest')?'none':'';
+    $('#cmGo').textContent=m==='up'?'إنشاء الحساب':m==='in'?'دخول':'ادخل كضيف';
+    msg('');
+  }
+  $$('#cmAuth [data-cm]').forEach(b=>b.onclick=()=>setMode(b.dataset.cm));
+  $('#cmGo').onclick=async()=>{
+    if(!init())return;
+    const name=$('#cmName').value.trim().slice(0,30),mail=$('#cmMail').value.trim(),pw=$('#cmPass').value;
+    try{
+      msg('جارٍ التنفيذ…');
+      if(mode==='guest'){
+        if(name.length<2){msg('اكتب اسمًا مستعارًا (حرفان على الأقل).');return;}
+        const c=await auth.signInAnonymously();await c.user.updateProfile({displayName:name});showChat(auth.currentUser);
+      }else if(mode==='up'){
+        if(name.length<2){msg('اكتب الاسم الظاهر (حرفان على الأقل).');return;}
+        const c=await auth.createUserWithEmailAndPassword(mail,pw);await c.user.updateProfile({displayName:name});showChat(auth.currentUser);
+      }else{
+        await auth.signInWithEmailAndPassword(mail,pw);
+      }
+      msg('');$('#cmPass').value='';
+    }catch(e){msg(ERR[e.code]||'حدث خطأ، حاول مرة أخرى.');}
+  };
+  $('#cmSend').onclick=async()=>{
+    const u=auth&&auth.currentUser,t=$('#cmText').value.trim();
+    if(!u||!t)return;
+    $('#cmSend').disabled=true;
+    try{
+      await db.collection('messages').add({name:(u.displayName||'ضيف').slice(0,30),text:t.slice(0,500),ts:Date.now(),uid:u.uid,reports:0});
+      $('#cmText').value='';
+    }catch(e){alert('تعذر الإرسال — تحقق من الإنترنت.');}
+    $('#cmSend').disabled=false;
+  };
+  $('#cmOut').onclick=()=>{auth&&auth.signOut();};
+  setMode('up');
+  document.querySelector('[data-tl="comm"]').addEventListener('click',()=>{init();});
+})();
