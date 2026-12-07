@@ -540,7 +540,8 @@ function renderDocAlerts(){
   const r=dcGet();
   const exp=r.filter(d=>{const dl=daysLeft(d.exp);return dl>=0&&dl<=30;});
   const gone=r.filter(d=>daysLeft(d.exp)<0);
-  const tax=typeof taxPending==='function'?taxPending():{over:[],soon:[]};
+  let tax={over:[],soon:[]};
+  try{tax=typeof taxPending==='function'?taxPending():tax;}catch(e){}
   const n=exp.length+gone.length+tax.over.length+tax.soon.length;
   const badge=$('#docBadge');
   badge.style.display=n?'':'none';badge.textContent=arNum(n);
