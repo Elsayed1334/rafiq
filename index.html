@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -113,6 +113,12 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="eps"><span class="hs-ic">📈</span><div><div class="hs-t">ربحية السهم — IAS 33</div><div class="hs-s">الأساسية والمخففة مع الخيارات والسندات القابلة للتحويل</div></div></div>
       <div class="card home-sec calc-card" data-c="bc"><span class="hs-ic">🤝</span><div><div class="hs-t">تجميع الأعمال والشهرة — IFRS 3</div><div class="hs-s">المقابل وحقوق الأقلية وصافي الأصول المحددة → الشهرة أو ربح الشراء</div></div></div>
       <div class="card home-sec calc-card" data-c="ias8"><span class="hs-ic">🔁</span><div><div class="hs-t">تغيير السياسات والأخطاء — IAS 8</div><div class="hs-s">الأثر الرجعي والمستقبلي وإعادة عرض الأرباح المبقاة</div></div></div>
+      <div class="card home-sec calc-card" data-c="zkc"><span class="hs-ic">🕋</span><div><div class="hs-t">زكاة الشركات — قواعد زاتكا</div><div class="hs-s">الوعاء بالطريقة غير المباشرة وفق لائحة 1445هـ والنسبة بالأيام الفعلية</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias2"><span class="hs-ic">📦</span><div><div class="hs-t">المخزون — IAS 2</div><div class="hs-s">الأقل من التكلفة وصافي القيمة البيعية مع قيد التخفيض</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias23"><span class="hs-ic">🏗️</span><div><div class="hs-t">تكاليف الاقتراض — IAS 23</div><div class="hs-s">الرسملة على الأصل المؤهل: قرض مخصص أو متوسط مرجح</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias20"><span class="hs-ic">🏛️</span><div><div class="hs-t">المنح الحكومية — IAS 20</div><div class="hs-s">منح الأصول والدخل بالطريقتين، مع القيود</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias10"><span class="hs-ic">📅</span><div><div class="hs-t">الأحداث اللاحقة — IAS 10</div><div class="hs-s">تصنيف معدِّلة أو غير معدِّلة مع المعالجة والإفصاح</div></div></div>
+      <div class="card home-sec calc-card" data-c="ratios"><span class="hs-ic">📊</span><div><div class="hs-t">النسب المالية مع التفسير</div><div class="hs-s">٩ نسب بفترتين للمقارنة مع تفسير نصي لكل نسبة</div></div></div>
       <div class="card home-sec calc-card" data-c="zkt"><span class="hs-ic">🕌</span><div><div class="hs-t">زكاة المنشأة من الميزان</div><div class="hs-s">الوعاء الزكوي المبسط محسوبًا من ميزان المراجعة</div></div></div>
       <div class="card home-sec calc-card" data-c="loan"><span class="hs-ic">🏦</span><div><div class="hs-t">قروض وجدول سداد</div><div class="hs-s">القسط الشهري وجدول السداد الكامل بالفوائد</div></div></div>
     </div>
@@ -643,6 +649,119 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div id="i8Result"></div>
       </div>
     </div>
+
+    <div class="calc-view" id="calc-zkc" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">زكاة الشركات — قواعد زاتكا (لائحة 1445هـ)</div>
+        <p class="src-list" style="margin-bottom:4px">الطريقة غير المباشرة لمكلفي الحسابات: الوعاء = عناصر الإضافة − عناصر الحسم.</p>
+        <div class="card-title" style="margin-top:6px">عناصر الإضافة</div>
+        <div class="zk-row"><label>رأس المال + الاحتياطيات + الأرباح المبقاة أول المدة</label><input type="number" inputmode="decimal" id="zkEq" placeholder="مثال: 500000"></div>
+        <div class="zk-row"><label>صافي الربح المعدل للسنة</label><input type="number" inputmode="decimal" id="zkProfit" placeholder="مثال: 200000"></div>
+        <div class="zk-row"><label>المخصصات القائمة</label><input type="number" inputmode="decimal" id="zkProv" placeholder="مثال: 50000"></div>
+        <div class="zk-row"><label>القروض والالتزامات المستخدمة في تمويل أصول محسومة</label><input type="number" inputmode="decimal" id="zkLoans" placeholder="مثال: 300000"></div>
+        <div class="card-title" style="margin-top:6px">عناصر الحسم</div>
+        <div class="zk-row"><label>صافي الأصول الثابتة والمشاريع تحت التنفيذ ودفعات شرائها</label><input type="number" inputmode="decimal" id="zkFa" placeholder="مثال: 400000"></div>
+        <div class="zk-row"><label>الأصول غير الملموسة</label><input type="number" inputmode="decimal" id="zkIa" placeholder="مثال: 20000"></div>
+        <div class="zk-row"><label>الاستثمارات طويلة الأجل المستوفية للشروط</label><input type="number" inputmode="decimal" id="zkInv" placeholder="مثال: 100000"></div>
+        <div class="zk-row"><label>الخسائر المعدلة المرحلة</label><input type="number" inputmode="decimal" id="zkLoss" placeholder="مثال: 0"></div>
+        <div class="zk-row"><label>عدد أيام السنة الزكوية (354 هجرية / 365 ميلادية)</label><input type="number" inputmode="numeric" id="zkDays" placeholder="354"></div>
+        <button class="btn" id="zkCalc" style="width:100%;margin-top:6px">احسب الوعاء والزكاة</button>
+        <div id="zkResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias2" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">المخزون: التكلفة وصافي القيمة البيعية — IAS 2</div>
+        <div class="zk-row"><label>تكلفة المخزون (بالفعلية أو FIFO أو المتوسط المرجح)</label><input type="number" inputmode="decimal" id="i2Cost" placeholder="مثال: 100000"></div>
+        <div class="zk-row"><label>سعر البيع المتوقع</label><input type="number" inputmode="decimal" id="i2Sp" placeholder="مثال: 95000"></div>
+        <div class="zk-row"><label>تكاليف الإتمام والبيع المتبقية</label><input type="number" inputmode="decimal" id="i2Ct" placeholder="مثال: 8000"></div>
+        <button class="btn" id="i2Calc" style="width:100%;margin-top:6px">القياس والقيد</button>
+        <div id="i2Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias23" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">تكاليف الاقتراض — IAS 23</div>
+        <div class="seg"><button class="seg-b active" data-t="sp">قرض مخصص للأصل</button><button class="seg-b" data-t="gn">قروض عامة</button></div>
+        <div class="zk-row"><label>متوسط الإنفاق التراكمي على الأصل المؤهل خلال السنة</label><input type="number" inputmode="decimal" id="bc23Spend" placeholder="مثال: 1000000"></div>
+        <div id="bc23SpRows">
+          <div class="zk-row"><label>مبلغ القرض المخصص</label><input type="number" inputmode="decimal" id="bc23Loan" placeholder="مثال: 1200000"></div>
+          <div class="zk-row"><label>فائدة القرض المخصص السنوية ٪</label><input type="number" inputmode="decimal" id="bc23Rate" placeholder="مثال: 7"></div>
+          <div class="zk-row"><label>إيراد استثمار الفائض المؤقت</label><input type="number" inputmode="decimal" id="bc23Inc" placeholder="مثال: 5000"></div>
+        </div>
+        <div id="bc23GnRows" style="display:none">
+          <div class="zk-row"><label>متوسط معدل الفائدة المرجح على القروض العامة ٪</label><input type="number" inputmode="decimal" id="bc23Wavg" placeholder="مثال: 6.5"></div>
+        </div>
+        <div class="zk-row"><label>مدة الرسملة خلال السنة (أشهر)</label><input type="number" inputmode="numeric" id="bc23M" placeholder="مثال: 12"></div>
+        <button class="btn" id="bc23Calc" style="width:100%;margin-top:6px">المبلغ المرسمل والقيد</button>
+        <div id="bc23Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias20" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">المنح الحكومية — IAS 20</div>
+        <div class="seg"><button class="seg-b active" data-t="asset">منحة متعلقة بأصل</button><button class="seg-b" data-t="income">منحة متعلقة بدخل</button></div>
+        <div class="zk-row"><label>قيمة المنحة</label><input type="number" inputmode="decimal" id="ggAmt" placeholder="مثال: 200000"></div>
+        <div id="ggAssetRows">
+          <div class="zk-row"><label>العمر الإنتاجي للأصل الممول (سنوات)</label><input type="number" inputmode="numeric" id="ggLife" placeholder="مثال: 5"></div>
+          <div class="zk-row"><label>طريقة العرض</label>
+            <select id="ggPres"><option value="deferred">إيراد مؤجل يوزع على عمر الأصل</option><option value="net">تخفيض القيمة الدفترية للأصل</option></select></div>
+        </div>
+        <div id="ggIncomeRows" style="display:none">
+          <div class="zk-row"><label>المصروفات المرتبطة المتكبدة هذه السنة</label><input type="number" inputmode="decimal" id="ggExp" placeholder="مثال: 120000"></div>
+        </div>
+        <button class="btn" id="ggCalc" style="width:100%;margin-top:6px">المعالجة والقيود</button>
+        <div id="ggResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias10" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">الأحداث اللاحقة لتاريخ التقارير — IAS 10</div>
+        <div class="zk-row"><label>اختر الحدث الواقع بعد نهاية السنة وقبل اعتماد القوائم</label>
+          <select id="evKind">
+            <option value="adj1">تسوية قضية كانت قائمة بنهاية السنة</option>
+            <option value="adj2">إفلاس عميل كان متعثرًا مؤشراته بنهاية السنة</option>
+            <option value="adj3">بيع مخزون بعد السنة بأقل من تكلفته بسبب ظروف قائمة</option>
+            <option value="adj4">اكتشاف خطأ أو احتيال يبين خطأ القوائم</option>
+            <option value="non1">انخفاض جوهري في القيمة العادلة لاستثمارات بعد السنة</option>
+            <option value="non2">استحواذ أو تجميع أعمال بعد نهاية السنة</option>
+            <option value="non3">حريق أو كارثة أتلفت أصولًا بعد السنة</option>
+            <option value="non4">إعلان توزيعات أرباح بعد نهاية السنة</option>
+            <option value="non5">إصدار أسهم أو سندات بعد نهاية السنة</option>
+          </select></div>
+        <button class="btn" id="evCalc" style="width:100%;margin-top:6px">التصنيف والمعالجة</button>
+        <div id="evResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ratios" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">النسب المالية مع التفسير والمقارنة</div>
+        <p class="src-list" style="margin-bottom:4px">أدخل أرقام الفترتين (الحالية والسابقة) من الميزانية وقائمة الدخل.</p>
+        <div class="tb-nums"><input type="text" value="البند" disabled style="font-weight:bold"><input type="text" value="الحالية" disabled><input type="text" value="السابقة" disabled></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">النقدية وشبه النقدية</span><input type="number" inputmode="decimal" id="raCash1"><input type="number" inputmode="decimal" id="raCash2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">الأصول المتداولة</span><input type="number" inputmode="decimal" id="raCa1"><input type="number" inputmode="decimal" id="raCa2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">المخزون</span><input type="number" inputmode="decimal" id="raSt1"><input type="number" inputmode="decimal" id="raSt2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">الالتزامات المتداولة</span><input type="number" inputmode="decimal" id="raCl1"><input type="number" inputmode="decimal" id="raCl2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">إجمالي الأصول</span><input type="number" inputmode="decimal" id="raTa1"><input type="number" inputmode="decimal" id="raTa2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">إجمالي الالتزامات</span><input type="number" inputmode="decimal" id="raTl1"><input type="number" inputmode="decimal" id="raTl2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">حقوق الملكية</span><input type="number" inputmode="decimal" id="raEq1"><input type="number" inputmode="decimal" id="raEq2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">صافي الربح</span><input type="number" inputmode="decimal" id="raNp1"><input type="number" inputmode="decimal" id="raNp2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">المبيعات</span><input type="number" inputmode="decimal" id="raSl1"><input type="number" inputmode="decimal" id="raSl2"></div>
+        <button class="btn" id="raCalc" style="width:100%;margin-top:6px">احسب النسب والتفسير</button>
+        <div id="raResult"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ميزان المراجعة والقوائم -->
@@ -924,7 +1043,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 6.1.0</p>
+      <p class="ver" id="verLine">الإصدار 7.0.0</p>
     </div>
   </section>
 
@@ -942,6 +1061,6 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 <div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
 
 <script src="vendor/qrcode.min.js"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

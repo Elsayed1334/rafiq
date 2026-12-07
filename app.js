@@ -2032,3 +2032,166 @@ $('#i8Calc').onclick=()=>{
   $('#i8Result').innerHTML=h;
 };
 addReportBar('i8Result','calc-ias8','IAS 8 سياسات وأخطاء',()=>$('#i8Result').innerText.trim()||null);
+
+/* ---------- v7.0: زكاة الشركات وفق زاتكا ---------- */
+$('#zkCalc').onclick=()=>{
+  const add=numVal('zkEq')+numVal('zkProfit')+numVal('zkProv')+numVal('zkLoans');
+  const ded=numVal('zkFa')+numVal('zkIa')+numVal('zkInv')+numVal('zkLoss');
+  let days=numVal('zkDays'); if(days<=0)days=354;
+  const base=add-ded;
+  const rate=0.025*days/354;
+  const zakat=base>0?base*rate:0;
+  $('#zkResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>إجمالي عناصر الإضافة</span><b>'+fmt2(add)+' ريال</b></div>'+
+    '<div class="res-line"><span>− إجمالي عناصر الحسم</span><b>'+fmt2(ded)+'</b></div>'+
+    '<div class="res-line"><span>الوعاء الزكوي</span><b>'+fmt2(Math.max(base,0))+' ريال</b></div>'+
+    '<div class="res-line"><span>النسبة المطبقة (2.5٪ × '+arNum(days)+'/354)</span><b>'+arNum((rate*100).toFixed(3))+'٪</b></div>'+
+    '<div class="res-line"><span>الزكاة المستحقة</span><b>'+fmt2(zakat)+' ريال</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">القيد:<br>من ح/ مصروف الزكاة '+fmt2(zakat)+'<br>إلى ح/ مخصص الزكاة المستحقة '+fmt2(zakat)+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق اللائحة التنفيذية لجباية الزكاة 1445هـ (قرار وزير المالية 1007 وتعديله 1248/1446، سارية للسنوات المالية التي تبدأ في 1 يناير 2024 وما بعده): يُحسب وعاء مكلف الحسابات بالطريقة غير المباشرة: عناصر الإضافة (حقوق الملكية وصافي الربح المعدل والمخصصات والالتزامات الممولة للأصول المحسومة) ناقص عناصر الحسم (الأصول الثابتة وغير الملموسة والمشاريع تحت التنفيذ والاستثمارات طويلة الأجل المستوفية للشروط والخسائر المعدلة المرحلة). النسبة 2.5٪ عن السنة الهجرية، وتُحسب بالأيام الفعلية إذا اختلفت السنة (2.578٪ تقريبًا للميلادية). هذا حساب استرشادي مبسط — الإقرار المعتمد يقدم عبر منصة زاتكا وقد تختلف المعالجات التفصيلية.</p>';
+};
+addReportBar('zkResult','calc-zkc','زكاة الشركات',()=>$('#zkResult').innerText.trim()||null);
+
+/* ---------- v7.0: IAS 2 المخزون ---------- */
+$('#i2Calc').onclick=()=>{
+  const cost=numVal('i2Cost'),sp=numVal('i2Sp'),ct=numVal('i2Ct');
+  if(cost<=0){$('#i2Result').innerHTML='<div class="zk-verdict">أدخل تكلفة المخزون</div>';return;}
+  const nrv=sp-ct, meas=Math.min(cost,nrv), wd=cost-meas;
+  $('#i2Result').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>صافي القيمة البيعية ('+fmt2(sp)+' − '+fmt2(ct)+')</span><b>'+fmt2(nrv)+' ريال</b></div>'+
+    '<div class="res-line"><span>القيمة المعترف بها (الأقل من التكلفة وصافي القيمة البيعية)</span><b>'+fmt2(meas)+' ريال</b></div>'+
+    (wd>0?'<div class="res-line"><span>خسارة تخفيض المخزون</span><b>'+fmt2(wd)+' ريال</b></div>':'<div class="res-line"><span>لا تخفيض — التكلفة أدنى</span><b>—</b></div>')+'</div>'+
+    '<p class="src-list" style="margin-top:8px">'+(wd>0
+      ?'القيد:<br>من ح/ خسارة تخفيض المخزون (تكلفة المبيعات) '+fmt2(wd)+'<br>إلى ح/ المخزون '+fmt2(wd)+'<br>ويُعكس التخفيض لاحقًا بحد أقصى مقدار التخفيض الأصلي إذا زالت أسبابه.'
+      :'لا قيد؛ يبقى المخزون بالتكلفة لأنها الأقل.')+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IAS 2: يُقاس المخزون بالأقل من التكلفة وصافي القيمة البيعية بندًا بندًا (أو بمجموعات متجانسة). التكلفة تشمل الشراء والتحويل والتكاليف اللازمة للوصول للحالة والموقع الحاليين، وتُحدد بالفعلية أو FIFO أو المتوسط المرجح (LIFO محظور). صافي القيمة البيعية = سعر البيع المتوقع في سياق العمل المعتاد − تكاليف الإتمام والبيع. تُعترف خسارة التخفيض مصروفًا في فترة حدوثها.</p>';
+};
+addReportBar('i2Result','calc-ias2','المخزون IAS 2',()=>$('#i2Result').innerText.trim()||null);
+
+/* ---------- v7.0: IAS 23 تكاليف الاقتراض ---------- */
+let bc23Kind='sp';
+$$('#calc-ias23 .seg-b').forEach(b=>b.onclick=()=>{
+  bc23Kind=b.dataset.t;
+  $$('#calc-ias23 .seg-b').forEach(x=>x.classList.toggle('active',x===b));
+  $('#bc23SpRows').style.display=bc23Kind==='sp'?'':'none';
+  $('#bc23GnRows').style.display=bc23Kind==='gn'?'':'none';
+});
+$('#bc23Calc').onclick=()=>{
+  const spend=numVal('bc23Spend'),m=numVal('bc23M')||12;
+  if(spend<=0){$('#bc23Result').innerHTML='<div class="zk-verdict">أدخل متوسط الإنفاق التراكمي على الأصل</div>';return;}
+  let cap=0,note='',ent='';
+  if(bc23Kind==='sp'){
+    const loan=numVal('bc23Loan'),r=numVal('bc23Rate')/100,inc=numVal('bc23Inc');
+    if(r<=0){$('#bc23Result').innerHTML='<div class="zk-verdict">أدخل فائدة القرض المخصص</div>';return;}
+    cap=Math.min(spend,loan)*r*m/12-inc; if(cap<0)cap=0;
+    note='للقرض المخصص: تُرسمل الفائدة الفعلية المتكبدة ناقص إيراد استثمار الفائض المؤقت.';
+    ent='من ح/ الأصل المؤهل (تكاليف اقتراض مرسملة) '+fmt2(cap)+'<br>من ح/ مصروف فائدة (غير المرسمل) '+fmt2(Math.max(loan*r*m/12-inc-cap,0))+'<br>إلى ح/ فوائد مستحقة/النقدية '+fmt2(loan*r*m/12)+'<br>ويُقفل إيراد الاستثمار المؤقت '+fmt2(inc)+' مقابل الأصل.';
+  }else{
+    const w=numVal('bc23Wavg')/100;
+    if(w<=0){$('#bc23Result').innerHTML='<div class="zk-verdict">أدخل المتوسط المرجح لمعدل الفائدة</div>';return;}
+    cap=spend*w*m/12;
+    note='للقروض العامة: معدل الرسملة = المتوسط المرجح لتكاليف الاقتراض القائمة خلال الفترة (عدا القروض المخصصة)، ولا يتجاوز المرسمل تكاليف الاقتراض الفعلية المتكبدة.';
+    ent='من ح/ الأصل المؤهل (تكاليف اقتراض مرسملة) '+fmt2(cap)+'<br>من ح/ مصروف فائدة (الباقي)<br>إلى ح/ فوائد مستحقة/النقدية';
+  }
+  $('#bc23Result').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>متوسط الإنفاق التراكمي</span><b>'+fmt2(spend)+' ريال</b></div>'+
+    '<div class="res-line"><span>مدة الرسملة</span><b>'+arNum(m)+' شهر</b></div>'+
+    '<div class="res-line"><span>تكاليف الاقتراض المرسملة</span><b>'+fmt2(cap)+' ريال</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">القيد:<br>'+ent+'</p>'+
+    '<p class="src-list" style="margin-top:6px">'+note+' وفق IAS 23: تُرسمل تكاليف الاقتراض المباشرة المنسوبة لاقتناء أو إنشاء أو إنتاج أصل مؤهل (يستلزم فترة طويلة للجهازية) ضمن تكلفة الأصل من بدء الأنشطة حتى الجاهزية، وتتوقف الرسملة عند اكتماله بشكل جوهري، وتُعلق أثناء توقف الأنشطة الممتد. تكاليف الاقتراض الأخرى مصروف عند تكبدها.</p>';
+};
+addReportBar('bc23Result','calc-ias23','تكاليف الاقتراض IAS 23',()=>$('#bc23Result').innerText.trim()||null);
+
+/* ---------- v7.0: IAS 20 المنح الحكومية ---------- */
+let ggKind='asset';
+$$('#calc-ias20 .seg-b').forEach(b=>b.onclick=()=>{
+  ggKind=b.dataset.t;
+  $$('#calc-ias20 .seg-b').forEach(x=>x.classList.toggle('active',x===b));
+  $('#ggAssetRows').style.display=ggKind==='asset'?'':'none';
+  $('#ggIncomeRows').style.display=ggKind==='income'?'':'none';
+});
+$('#ggCalc').onclick=()=>{
+  const amt=numVal('ggAmt');
+  if(amt<=0){$('#ggResult').innerHTML='<div class="zk-verdict">أدخل قيمة المنحة</div>';return;}
+  let h='';
+  if(ggKind==='asset'){
+    const life=numVal('ggLife'),pres=$('#ggPres').value;
+    if(life<=0){$('#ggResult').innerHTML='<div class="zk-verdict">أدخل العمر الإنتاجي للأصل</div>';return;}
+    const per=amt/life;
+    h='<div class="res-box" style="margin-top:8px">'+
+      '<div class="res-line"><span>قيمة المنحة</span><b>'+fmt2(amt)+' ريال</b></div>'+
+      (pres==='deferred'
+        ?'<div class="res-line"><span>إيراد منحة معترف به سنويًا (إيراد مؤجل)</span><b>'+fmt2(per)+' ريال</b></div>'
+        :'<div class="res-line"><span>تخفيض سنوي للإهلاك (أصل بصافي '+fmt2(per)+' منحة سنويًا)</span><b>'+fmt2(per)+' ريال</b></div>')+'</div>'+
+      '<p class="src-list" style="margin-top:8px">القيود:<br>'+
+      (pres==='deferred'
+        ?'عند الاستلام: من ح/ النقدية '+fmt2(amt)+' — إلى ح/ إيراد منح مؤجل '+fmt2(amt)+'<br>سنويًا: من ح/ إيراد منح مؤجل '+fmt2(per)+' — إلى ح/ إيراد المنح الحكومية '+fmt2(per)
+        :'عند الاستلام: من ح/ النقدية '+fmt2(amt)+' — إلى ح/ الأصل (تخفيض القيمة الدفترية) '+fmt2(amt)+'<br>فيظهر أثرها بإهلاك أقل على مدى '+arNum(life)+' سنوات.')+'</p>';
+  }else{
+    const exp=numVal('ggExp');
+    const rec=Math.min(amt,exp||amt);
+    h='<div class="res-box" style="margin-top:8px">'+
+      '<div class="res-line"><span>قيمة المنحة</span><b>'+fmt2(amt)+' ريال</b></div>'+
+      '<div class="res-line"><span>المعترف به هذا العام بمقدار المصروفات المرتبطة</span><b>'+fmt2(rec)+' ريال</b></div></div>'+
+      '<p class="src-list" style="margin-top:8px">القيود:<br>عند الاستحقاق: من ح/ النقدية/مستحقات منح '+fmt2(rec)+' — إلى ح/ إيراد المنح الحكومية (أو تخفيض المصروف المرتبط) '+fmt2(rec)+'</p>';
+  }
+  h+='<p class="src-list" style="margin-top:6px">وفق IAS 20: لا تُعترف المنحة إلا عند تحقق تأكد معقول من استيفاء الشروط واستلامها. منح الأصول تعرض إما إيرادًا مؤجلًا يعترف به بانتظام على عمر الأصل، أو تخفيضًا لدفترية الأصل فينخفض الإهلاك. ومنح الدخل تعترف في الدخل على أساس منتظم مقابل التكاليف المرتبطة، وتعرض إما إيرادًا منفصلًا أو تخفيضًا للمصروف. ولا يجوز إثباتها في حقوق الملكية مباشرة.</p>';
+  $('#ggResult').innerHTML=h;
+};
+addReportBar('ggResult','calc-ias20','المنح الحكومية IAS 20',()=>$('#ggResult').innerText.trim()||null);
+
+/* ---------- v7.0: IAS 10 الأحداث اللاحقة ---------- */
+$('#evCalc').onclick=()=>{
+  const k=$('#evKind').value;
+  const adj={
+    adj1:['تسوية قضية بعد نهاية السنة','يؤكد التزامًا كان قائمًا بتاريخ المركز المالي — تُعدَّل القوائم: تُقاس المخصص بقيمة التسوية ويُقيد الفرق في قائمة الدخل.'],
+    adj2:['إفلاس عميل بعد نهاية السنة','يثبت تدهورًا ائتمانيًا قائمًا بتاريخ المركز المالي — تُعدَّل القوائم: يُزاد مخصص الخسائر الائتمانية المتوقعة للذمم المدينة.'],
+    adj3:['بيع مخزون بأقل من التكلفة بعد السنة','دليل على صافي القيمة البيعية بتاريخ التقارير — تُعدَّل القوائم: يُخفض المخزون وفق IAS 2 بقدر ما يعكس ظروفًا قائمة.'],
+    adj4:['اكتشاف خطأ أو احتيال','يبين أن القوائم كانت خاطئة — تُعدَّل القوائم ويُصحح الخطأ بأثر رجعي وفق IAS 8 إن كان جوهريًا.']
+  };
+  const non={
+    non1:['انخفاض القيمة العادلة لاستثمارات بعد السنة','يعكس ظروفًا نشأت بعد تاريخ التقارير — لا تعديل؛ يُفصح عن طبيعة الحدث وأثره المالي المقدر إن كان جوهريًا.'],
+    non2:['استحواذ أو تجميع أعمال بعد السنة','حدث غير معدِّل — لا تعديل للقوائم؛ إفصاح وفق IFRS 3 (طبيعة العملية والأثر المالي) إن كان جوهريًا.'],
+    non3:['حريق أو كارثة بعد السنة','حدث غير معدِّل — لا تعديل؛ يُفصح عن الأصول المتأثرة والأثر المالي المقدر ومدى التغطية التأمينية.'],
+    non4:['إعلان توزيعات أرباح بعد السنة','لا تُعترف كالتزام بتاريخ التقارير — تُفصح في الإيضاحات وتُقيد في فترة الإعلان.'],
+    non5:['إصدار أسهم أو سندات بعد السنة','حدث غير معدِّل — إفصاح عن طبيعة الإصدار وقيمته؛ وتُعاد معالجة عدد الأسهم في ربحية السهم للمنح المجانية والتجزئة فقط.']
+  };
+  const isAdj=k.startsWith('adj');
+  const item=(isAdj?adj:non)[k];
+  $('#evResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>الحدث</span><b>'+item[0]+'</b></div>'+
+    '<div class="res-line"><span>التصنيف</span><b>'+(isAdj?'حدث معدِّل — تُعدَّل القوائم':'حدث غير معدِّل — إفصاح فقط')+'</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">المعالجة: '+item[1]+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IAS 10: الأحداث بين نهاية الفترة وتاريخ اعتماد القوائم للنشر نوعان: معدِّلة تقدم دليلًا على ظروف كانت قائمة بتاريخ المركز المالي فتُعدَّل القوائم لها، وغير معدِّلة تعكس ظروفًا نشأت بعده فتُفصح عنها (طبيعتها وأثرها المالي أو استحالة التقدير) إذا كانت جوهرية. وإذا أشار حدث لاحق إلى عدم ملاءمة فرض الاستمرارية، تُعدل القوائم على أساس غير الاستمرارية.</p>';
+};
+addReportBar('evResult','calc-ias10','الأحداث اللاحقة IAS 10',()=>$('#evResult').innerText.trim()||null);
+
+/* ---------- v7.0: النسب المالية ---------- */
+$('#raCalc').onclick=()=>{
+  const g=id=>numVal(id);
+  const cur={cash:g('raCash1'),ca:g('raCa1'),st:g('raSt1'),cl:g('raCl1'),ta:g('raTa1'),tl:g('raTl1'),eq:g('raEq1'),np:g('raNp1'),sl:g('raSl1')};
+  const prv={cash:g('raCash2'),ca:g('raCa2'),st:g('raSt2'),cl:g('raCl2'),ta:g('raTa2'),tl:g('raTl2'),eq:g('raEq2'),np:g('raNp2'),sl:g('raSl2')};
+  if(!cur.cl&&!cur.ta){$('#raResult').innerHTML='<div class="zk-verdict">أدخل أرقام الفترة الحالية على الأقل</div>';return;}
+  const ratios=[
+    {n:'نسبة التداول (الأصول المتداولة ÷ الالتزامات المتداولة)',f:v=>v.cl>0?v.ca/v.cl:null,unit:' مرة',j:v=>v>=2?'سيولة مريحة':v>=1?'مقبولة لكنها تحتاج متابعة':'أقل من 1 — ضغط سيولة محتمل'},
+    {n:'النسبة السريعة ((المتداولة − المخزون) ÷ المتداولة الالتزامات)',f:v=>v.cl>0?(v.ca-v.st)/v.cl:null,unit:' مرة',j:v=>v>=1?'تغطية فورية جيدة دون بيع المخزون':'أقل من 1 — تعتمد على بيع المخزون للسداد'},
+    {n:'نسبة النقدية',f:v=>v.cl>0?v.cash/v.cl:null,unit:' مرة',j:v=>v>=0.2?'مركز نقدي متحفظ':'نقدية محدودة مقابل الالتزامات الجارية'},
+    {n:'المديونية (إجمالي الالتزامات ÷ إجمالي الأصول)',f:v=>v.ta>0?v.tl/v.ta*100:null,unit:'٪',j:v=>v<=50?'مستوى تمويل بالدين متحفظ':v<=70?'متوسط — راقب خدمة الدين':'مرتفع — مخاطر مالية أعلى'},
+    {n:'الرافعة (الالتزامات ÷ حقوق الملكية)',f:v=>v.eq>0?v.tl/v.eq:null,unit:' مرة',j:v=>v<=1?'اعتماد أكبر على التمويل الذاتي':v<=2?'متوازنة':'مرتفعة — حساسية للفوائد والتعثر'},
+    {n:'العائد على الأصول ROA',f:v=>v.ta>0?v.np/v.ta*100:null,unit:'٪',j:v=>v>=10?'كفاءة قوية في توظيف الأصول':v>=5?'متوسطة':'ضعيفة — راجع الربحية واستغلال الأصول'},
+    {n:'العائد على حقوق الملكية ROE',f:v=>v.eq>0?v.np/v.eq*100:null,unit:'٪',j:v=>v>=15?'عائد جذاب للملاك':v>=8?'مقبول':'منخفض — دون عوائد بديلة غالبًا'},
+    {n:'هامش صافي الربح',f:v=>v.sl>0?v.np/v.sl*100:null,unit:'٪',j:v=>v>=10?'هامش صحي':v>=3?'هامش ضيق يحتاج ضبط تكاليف':'هامش حرج أو خسارة'},
+    {n:'دوران الأصول (المبيعات ÷ إجمالي الأصول)',f:v=>v.ta>0?v.sl/v.ta:null,unit:' مرة',j:v=>v>=1?'استغلال جيد للأصول':'أقل من 1 — أصول أكبر من مبيعاتها المولدة'}
+  ];
+  let rows='';
+  ratios.forEach(r=>{
+    const v1=r.f(cur),v2=r.f(prv);
+    if(v1===null)return;
+    const trend=v2!==null?(v1>v2?' ▲ تحسنت':v1<v2?' ▼ تراجعت':' ='):'';
+    rows+='<div class="res-line"><span>'+r.n+(v2!==null?'<br><small>السابقة: '+arNum((Math.round(v2*100)/100).toFixed(2))+r.unit+'</small>':'')+'</span><b>'+arNum((Math.round(v1*100)/100).toFixed(2))+r.unit+trend+'</b></div>'+
+      '<div class="src-list" style="margin:2px 0 6px">التفسير: '+r.j(v1)+'</div>';
+  });
+  $('#raResult').innerHTML='<div class="res-box" style="margin-top:8px">'+rows+'</div>'+
+    '<p class="src-list" style="margin-top:6px">القراءة مع المقارنة: ▲/▼ تعكس اتجاه الفترة الحالية عن السابقة. التفسير قواعد استرشادية عامة ويختلف المعيار المقبول باختلاف القطاع؛ قارن أيضًا بمتوسط النشاط. النسب المحسوبة على أرقامك المدخلة كما هي.</p>';
+};
+addReportBar('raResult','calc-ratios','النسب المالية',()=>$('#raResult').innerText.trim()||null);
