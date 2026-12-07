@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -94,6 +94,10 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="payroll"><span class="hs-ic">👥</span><div><div class="hs-t">الرواتب ونهاية الخدمة</div><div class="hs-s">مسير رواتب بالتأمينات + مكافأة نهاية الخدمة والإجازات بنظام العمل السعودي</div></div></div>
       <div class="card home-sec calc-card" data-c="invoice"><span class="hs-ic">🧾</span><div><div class="hs-t">فاتورة ضريبية + QR</div><div class="hs-s">فاتورة بسيطة بضريبة ١٥٪ ورمز QR متوافق مع زاتكا</div></div></div>
       <div class="card home-sec calc-card" data-c="be"><span class="hs-ic">⚖️</span><div><div class="hs-t">نقطة التعادل والتسعير</div><div class="hs-s">وحدات التعادل وهدف الربح، وتسعير بالهامش أو الإضافة</div></div></div>
+      <div class="card home-sec calc-card" data-c="fx"><span class="hs-ic">💱</span><div><div class="hs-t">محول العملات بأسعار اليوم</div><div class="hs-s">أسعار صرف حية محدثة يوميًا، وتعمل دون إنترنت بآخر أسعار محفوظة</div></div></div>
+      <div class="card home-sec calc-card" data-c="if18"><span class="hs-ic">📊</span><div><div class="hs-t">قائمة الدخل — IFRS 18</div><div class="hs-s">التصنيف الجديد: تشغيلية واستثمارية وتمويلية وضرائب وعمليات غير مستمرة</div></div></div>
+      <div class="card home-sec calc-card" data-c="mining"><span class="hs-ic">⛏️</span><div><div class="hs-t">الثروات المعدنية — IFRS 6</div><div class="hs-s">أصول الاستكشاف والتقييم ومخصص إعادة التأهيل (IAS 37)</div></div></div>
+      <div class="card home-sec calc-card" data-c="agri"><span class="hs-ic">🌾</span><div><div class="hs-t">النشاط الزراعي — IAS 41</div><div class="hs-s">الأصول الحيوية والمحصول بالقيمة العادلة ناقص تكاليف البيع، مع القيود</div></div></div>
       <div class="card home-sec calc-card" data-c="zkt"><span class="hs-ic">🕌</span><div><div class="hs-t">زكاة المنشأة من الميزان</div><div class="hs-s">الوعاء الزكوي المبسط محسوبًا من ميزان المراجعة</div></div></div>
       <div class="card home-sec calc-card" data-c="loan"><span class="hs-ic">🏦</span><div><div class="hs-t">قروض وجدول سداد</div><div class="hs-s">القسط الشهري وجدول السداد الكامل بالفوائد</div></div></div>
     </div>
@@ -283,6 +287,78 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div class="zk-row"><label>المبلغ قبل الضريبة (ريال)</label><input type="number" inputmode="decimal" id="inNet" placeholder="0"></div>
         <button class="btn" id="inMake" style="width:100%;margin-top:6px">أصدر الفاتورة</button>
         <div id="invOut"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-fx" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">محول العملات — أسعار اليوم</div>
+        <div class="zk-row"><label>المبلغ</label><input type="number" inputmode="decimal" id="fxAmt" placeholder="مثال: 1000"></div>
+        <div class="tb-nums">
+          <select id="fxFrom" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit"></select>
+          <select id="fxTo" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit"></select>
+        </div>
+        <button class="btn" id="fxCalc" style="width:100%;margin-top:6px">حوّل</button>
+        <button class="btn ghost" id="fxRefresh" style="width:100%;margin-top:6px">↻ تحديث الأسعار الآن</button>
+        <div id="fxResult"></div>
+        <p class="src-list" id="fxNote" style="margin-top:8px"></p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-if18" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">قائمة الدخل وفق IFRS 18</div>
+        <p class="src-list" style="margin-bottom:8px">المعيار الجديد (يحل محل IAS 1 في العرض، إلزامي للقوائم عن الفترات من ١ يناير ٢٠٢٧ مع جواز التطبيق المبكر) يقسم قائمة الدخل إلى فئات ويفرض مجاميع فرعية ثابتة.</p>
+        <div class="card-title" style="font-size:14px">الفئة التشغيلية</div>
+        <div class="zk-row"><label>الإيرادات</label><input type="number" inputmode="decimal" id="f18Rev" placeholder="0"></div>
+        <div class="zk-row"><label>(−) تكلفة المبيعات</label><input type="number" inputmode="decimal" id="f18Cogs" placeholder="0"></div>
+        <div class="zk-row"><label>(−) المصروفات التشغيلية</label><input type="number" inputmode="decimal" id="f18Opex" placeholder="0"></div>
+        <div class="card-title" style="font-size:14px">الفئة الاستثمارية</div>
+        <div class="zk-row"><label>إيرادات استثمارية (فوائد مستحقة، توزيعات)</label><input type="number" inputmode="decimal" id="f18Inv" placeholder="0"></div>
+        <div class="card-title" style="font-size:14px">الفئة التمويلية</div>
+        <div class="zk-row"><label>(−) مصروفات تمويل (فوائد قروض وعقود إيجار)</label><input type="number" inputmode="decimal" id="f18Fin" placeholder="0"></div>
+        <div class="card-title" style="font-size:14px">ضرائب الدخل والعمليات غير المستمرة</div>
+        <div class="zk-row"><label>(−) مصروف ضريبة الدخل</label><input type="number" inputmode="decimal" id="f18Tax" placeholder="0"></div>
+        <div class="zk-row"><label>نتيجة العمليات غير المستمرة (+ ربح / − خسارة)</label><input type="number" inputmode="decimal" id="f18Disc" placeholder="0"></div>
+        <button class="btn" id="f18Calc" style="width:100%;margin-top:6px">أصدر القائمة</button>
+        <div id="f18Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-mining" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">أصول الاستكشاف والتقييم — IFRS 6</div>
+        <div class="zk-row"><label>تكاليف استكشاف وتقييم قابلة للرسملة (حفر استكشافي، عينات، دراسات جدوى)</label><input type="number" inputmode="decimal" id="mnEe" placeholder="0"></div>
+        <div class="zk-row"><label>مصروفات ما قبل الاستكشاف (تُحمّل على قائمة الدخل مباشرة)</label><input type="number" inputmode="decimal" id="mnPre" placeholder="0"></div>
+        <div class="zk-row"><label>رصيد أصول الاستكشاف أول المدة</label><input type="number" inputmode="decimal" id="mnOpen" placeholder="0"></div>
+        <div class="zk-row"><label>هبوط قيمة خلال الفترة (إن وجد — IAS 36)</label><input type="number" inputmode="decimal" id="mnImp" placeholder="0"></div>
+        <button class="btn" id="mnCalc" style="width:100%;margin-top:6px">احسب رصيد الأصول</button>
+        <div id="mnResult"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">مخصص إعادة التأهيل — IAS 37</div>
+        <div class="zk-row"><label>تكلفة الإزالة وإعادة التأهيل المقدرة (بقيمة نهاية العمر)</label><input type="number" inputmode="decimal" id="mnCost" placeholder="مثال: 500000"></div>
+        <div class="zk-row"><label>عدد السنوات حتى الإزالة</label><input type="number" inputmode="numeric" id="mnYrs" placeholder="مثال: 10"></div>
+        <div class="zk-row"><label>معدل الخصم السنوي ٪</label><input type="number" inputmode="decimal" id="mnRate" placeholder="مثال: 5"></div>
+        <button class="btn" id="mnPvCalc" style="width:100%;margin-top:6px">احسب القيمة الحالية والقيد</button>
+        <div id="mnPvResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-agri" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">الأصول الحيوية — IAS 41</div>
+        <div class="zk-row"><label>القيمة الدفترية للأصول الحيوية أول المدة</label><input type="number" inputmode="decimal" id="agOpen" placeholder="0"></div>
+        <div class="zk-row"><label>مشتريات/إضافات أصول حيوية خلال الفترة</label><input type="number" inputmode="decimal" id="agBuy" placeholder="0"></div>
+        <div class="zk-row"><label>القيمة العادلة آخر المدة (قبل تكاليف البيع)</label><input type="number" inputmode="decimal" id="agFv" placeholder="مثال: 250000"></div>
+        <div class="zk-row"><label>تكاليف البيع المقدرة ٪</label><input type="number" inputmode="decimal" id="agCts" placeholder="مثال: 5"></div>
+        <div class="zk-row"><label>محصول تم حصاده بالقيمة العادلة ناقص تكاليف البيع (اختياري)</label><input type="number" inputmode="decimal" id="agHarv" placeholder="0"></div>
+        <button class="btn" id="agCalc" style="width:100%;margin-top:6px">احسب والقيود</button>
+        <div id="agResult"></div>
       </div>
     </div>
 
@@ -614,7 +690,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 4.1.0</p>
+      <p class="ver" id="verLine">الإصدار 5.0.0</p>
     </div>
   </section>
 
@@ -632,6 +708,6 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 <div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
 
 <script src="vendor/qrcode.min.js"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

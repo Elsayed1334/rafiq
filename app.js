@@ -1583,3 +1583,113 @@ addReportBar('eclResult','calc-ecl','مخصص الديون المشكوك فيه
 
 /* ---------- v4.1: الدخل الشامل الآخر يحدّث قائمة الدخل مباشرة ---------- */
 $('#cfOci').oninput=()=>{if(curStmt==='is')renderStmt();};
+
+/* ---------- v5: محول العملات بأسعار حية ---------- */
+const FX_CURS=[['SAR','ريال سعودي'],['USD','دولار أمريكي'],['EUR','يورو'],['GBP','جنيه إسترليني'],['AED','درهم إماراتي'],['KWD','دينار كويتي'],['BHD','دينار بحريني'],['QAR','ريال قطري'],['OMR','ريال عماني'],['EGP','جنيه مصري'],['JOD','دينار أردني'],['INR','روبية هندية'],['PKR','روبية باكستانية'],['PHP','بيزو فلبيني'],['CNY','يوان صيني'],['JPY','ين ياباني'],['TRY','ليرة تركية'],['CHF','فرنك سويسري'],['CAD','دولار كندي'],['AUD','دولار أسترالي']];
+const fxGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_fx')||'null')}catch(e){return null}};
+(function(){
+  const opts=FX_CURS.map(([c,n])=>'<option value="'+c+'">'+c+' — '+n+'</option>').join('');
+  $('#fxFrom').innerHTML=opts;$('#fxTo').innerHTML=opts;
+  $('#fxFrom').value='SAR';$('#fxTo').value='USD';
+})();
+async function fxLoad(force){
+  const note=$('#fxNote');
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD');
+    if(!r.ok)throw 0;
+    const j=await r.json();
+    if(!j||!j.rates||!j.rates.SAR)throw 0;
+    localStorage.setItem('rafiq_fx',JSON.stringify({rates:j.rates,time:j.time_last_update_utc||''}));
+    note.textContent='أسعار محدثة الآن بتاريخ '+arNum(j.time_last_update_utc||'')+' — المصدر: open.er-api.com (تحديث يومي)';
+    note.style.color='var(--ok)';
+    return true;
+  }catch(e){
+    const c=fxGet();
+    if(c)note.textContent='لا يوجد اتصال — تظهر آخر أسعار محفوظة بتاريخ '+arNum(c.time||'');
+    else note.textContent='لا يوجد اتصال ولا توجد أسعار محفوظة بعد — اتصل بالإنترنت مرة واحدة على الأقل';
+    note.style.color='var(--ink-dim)';
+    return false;
+  }
+}
+$('#fxRefresh').onclick=()=>fxLoad(true);
+$('#fxCalc').onclick=()=>{
+  const c=fxGet();
+  const amt=numVal('fxAmt');
+  if(amt<=0){$('#fxResult').innerHTML='<div class="zk-verdict">أدخل المبلغ</div>';return;}
+  if(!c){$('#fxResult').innerHTML='<div class="zk-verdict">لا توجد أسعار محفوظة — اتصل بالإنترنت واضغط تحديث الأسعار</div>';return;}
+  const f=$('#fxFrom').value,t=$('#fxTo').value;
+  const rf=c.rates[f],rt=c.rates[t];
+  if(!rf||!rt){$('#fxResult').innerHTML='<div class="zk-verdict">عملة غير متوفرة في الأسعار المحفوظة</div>';return;}
+  const out=amt*rt/rf;
+  const cn=c=>{const x=FX_CURS.find(a=>a[0]===c);return x?x[1]:c;};
+  $('#fxResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>'+fmt2(amt)+' '+cn(f)+'</span><b>'+fmt2(out)+' '+cn(t)+'</b></div>'+
+    '<div class="res-line"><span>سعر الصرف: ١ '+f+'</span><b>'+(Math.round(rt/rf*1000000)/1000000)+' '+t+'</b></div></div>'+
+    '<p class="src-list" style="margin-top:6px">الأسعار بتاريخ '+arNum(c.time||'')+' — إرشادية للمعلومة، والقيود تثبت بسعر البنك الفعلي.</p>';
+};
+fxLoad(false);
+
+/* ---------- v5: قائمة الدخل وفق IFRS 18 ---------- */
+$('#f18Calc').onclick=()=>{
+  const rev=numVal('f18Rev'),cogs=numVal('f18Cogs'),opex=numVal('f18Opex');
+  const inv=numVal('f18Inv'),fin=numVal('f18Fin'),tax=numVal('f18Tax'),disc=numVal('f18Disc');
+  const op=rev-cogs-opex;
+  const pbfit=op+inv;
+  const pbt=pbfit-fin;
+  const net=pbt-tax+disc;
+  const row=(l,v,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td>'+fmt2(v)+'</td></tr>';
+  $('#f18Result').innerHTML='<div class="tbl-scroll" style="margin-top:10px"><table class="tbl">'+
+    '<tr><th>قائمة الدخل عن الفترة (تصنيف IFRS 18)</th><th>ريال</th></tr>'+
+    row('الإيرادات',rev)+row('(−) تكلفة المبيعات',cogs)+row('(−) المصروفات التشغيلية',opex)+
+    row('ربح التشغيل (مجموع فرعي إلزامي)',op,'tot')+
+    row('إيرادات استثمارية',inv)+
+    row('الربح قبل التمويل وضرائب الدخل (مجموع فرعي إلزامي)',pbfit,'tot')+
+    row('(−) مصروفات تمويل',fin)+
+    row('الربح قبل ضريبة الدخل',pbt,'tot')+
+    row('(−) مصروف ضريبة الدخل',tax)+
+    (disc?row('نتيجة العمليات غير المستمرة',disc):'')+
+    row('صافي '+((net)>=0?'الربح':'الخسارة')+' للفترة',net,'tot')+
+    '</table></div>'+
+    '<p class="src-list" style="margin-top:8px">ملاحظة معيارية: IFRS 18 (صدر ٢٠٢٤، إلزامي من ١ يناير ٢٠٢٧ مع جواز التطبيق المبكر) يلزم بهذين المجموعين الفرعيين وبفئات التشغيل والاستثمار والتمويل وضرائب الدخل والعمليات غير المستمرة. وإذا عرضت المنشأة «مقاييس أداء تحددها الإدارة» خارج المعايير فيلزم الإفصاح عنها في إيضاح واحد مستقل مع تسويتها لأقرب مجموع فرعي معياري.</p>';
+};
+addReportBar('f18Result','calc-if18','قائمة الدخل IFRS 18',()=>$('#f18Result').innerText.trim()||null);
+
+/* ---------- v5: الثروات المعدنية IFRS 6 + IAS 37 ---------- */
+$('#mnCalc').onclick=()=>{
+  const ee=numVal('mnEe'),pre=numVal('mnPre'),open=numVal('mnOpen'),imp=numVal('mnImp');
+  const bal=open+ee-imp;
+  $('#mnResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>أصول الاستكشاف والتقييم آخر المدة</span><b>'+fmt2(bal)+' ريال</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">وفق IFRS 6: تُرسمل تكاليف الاستكشاف والتقييم كأصل، بينما مصروفات ما قبل الاستكشاف'+(pre>0?' ('+fmt2(pre)+' ريال)':'')+' تُحمّل على قائمة الدخل مباشرة. يُفحص هبوط القيمة وفق IAS 36 عند وجود مؤشرات، ويُعاد تصنيف الأصل إلى أصل تطوير/تعدين (IAS 16) عند إثبات الجدوى الفنية والجدوى التجارية لاستخراج الموارد.</p>'+
+    (ee>0?'<p class="src-list" style="margin-top:6px">قيد الرسملة:<br>من ح/ أصول الاستكشاف والتقييم '+fmt2(ee)+'<br>إلى ح/ النقدية أو الدائنون '+fmt2(ee)+'</p>':'')+
+    (imp>0?'<p class="src-list" style="margin-top:6px">قيد الهبوط:<br>من ح/ خسارة هبوط القيمة '+fmt2(imp)+'<br>إلى ح/ أصول الاستكشاف والتقييم '+fmt2(imp)+'</p>':'');
+};
+$('#mnPvCalc').onclick=()=>{
+  const cost=numVal('mnCost'),yrs=numVal('mnYrs'),rate=numVal('mnRate')/100;
+  if(cost<=0||yrs<=0||rate<=0){$('#mnPvResult').innerHTML='<div class="zk-verdict">أدخل التكلفة والسنوات ومعدل الخصم</div>';return;}
+  const pv=cost/Math.pow(1+rate,yrs);
+  const unw=pv*rate;
+  $('#mnPvResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>القيمة الحالية للمخصص اليوم</span><b>'+fmt2(pv)+' ريال</b></div>'+
+    '<div class="res-line"><span>مصروف فك الخصم للسنة الأولى</span><b>'+fmt2(unw)+' ريال</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">وفق IAS 37: يُعترف بمخصص إعادة التأهيل بأفضل تقدير للالتزام الحالي، وبقيمته الحالية عندما يكون أثر القيمة الزمنية جوهريًا. القيد عند الاعتراف:<br>من ح/ أصل إعادة التأهيل (يُضاف لتكلفة أصل التعدين ويُستهلك معه) '+fmt2(pv)+'<br>إلى ح/ مخصص إعادة التأهيل '+fmt2(pv)+'<br>وسنويًا: من ح/ مصروف تمويل (فك الخصم) '+fmt2(unw)+' إلى ح/ مخصص إعادة التأهيل '+fmt2(unw)+' — ويزداد المصروف كل سنة مع اقتراب الالتزام.</p>';
+};
+addReportBar('mnPvResult','calc-mining','الثروات المعدنية IFRS 6 و IAS 37',()=>($('#mnResult').innerText+$('#mnPvResult').innerText).trim()||null);
+
+/* ---------- v5: النشاط الزراعي IAS 41 ---------- */
+$('#agCalc').onclick=()=>{
+  const open=numVal('agOpen'),buy=numVal('agBuy'),fv=numVal('agFv'),cts=numVal('agCts')/100,harv=numVal('agHarv');
+  if(fv<=0){$('#agResult').innerHTML='<div class="zk-verdict">أدخل القيمة العادلة آخر المدة</div>';return;}
+  const fvlcs=fv*(1-cts);
+  const carry=open+buy;
+  const gain=fvlcs-carry;
+  const gl=gain>=0;
+  $('#agResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>القيمة العادلة ناقص تكاليف البيع آخر المدة</span><b>'+fmt2(fvlcs)+' ريال</b></div>'+
+    '<div class="res-line"><span>'+(gl?'ربح':'خسارة')+' تغير القيمة العادلة (قائمة الدخل)</span><b>'+fmt2(Math.abs(gain))+' ريال</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">وفق IAS 41: تُقاس الأصول الحيوية بالقيمة العادلة ناقص تكاليف البيع، ويُعترف بالتغير في قائمة الدخل. القيد:<br>'+
+    (gl?'من ح/ الأصول الحيوية '+fmt2(gain)+'<br>إلى ح/ أرباح تغير القيمة العادلة للأصول الحيوية '+fmt2(gain)
+       :'من ح/ خسائر تغير القيمة العادلة للأصول الحيوية '+fmt2(-gain)+'<br>إلى ح/ الأصول الحيوية '+fmt2(-gain))+'</p>'+
+    (harv>0?'<p class="src-list" style="margin-top:6px">المحصول عند الحصاد يُقاس بالقيمة العادلة ناقص تكاليف البيع ('+fmt2(harv)+' ريال) ويُعترف به كإيراد، ثم يتحول إلى مخزون يخضع لـ IAS 2:<br>من ح/ مخزون — محاصيل '+fmt2(harv)+'<br>إلى ح/ إيراد المحصول عند الحصاد '+fmt2(harv)+'</p>':'');
+};
+addReportBar('agResult','calc-agri','النشاط الزراعي IAS 41',()=>$('#agResult').innerText.trim()||null);
