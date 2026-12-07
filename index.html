@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -87,6 +87,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="lease"><span class="hs-ic">🏢</span><div><div class="hs-t">عقود الإيجار — IFRS 16</div><div class="hs-s">القيمة الحالية لدفعات الإيجار وجدول الإطفاء</div></div></div>
       <div class="card home-sec calc-card" data-c="bond"><span class="hs-ic">📜</span><div><div class="hs-t">فوائد السندات</div><div class="hs-s">سعر السند وقسط/خصم الإصدار والإطفاء بالمعدل الفعلي</div></div></div>
       <div class="card home-sec calc-card" data-c="poc"><span class="hs-ic">📐</span><div><div class="hs-t">الإيراد بنسبة الإنجاز — IFRS 15</div><div class="hs-s">إيراد العقود طويلة الأجل بطريقة التكلفة إلى التكلفة</div></div></div>
+      <div class="card home-sec calc-card" data-c="ecl"><span class="hs-ic">🛡️</span><div><div class="hs-t">مخصص الديون المشكوك فيها — IFRS 9</div><div class="hs-s">الخسائر الائتمانية المتوقعة حسب أعمار الذمم المدينة</div></div></div>
       <div class="card home-sec calc-card" data-c="dep"><span class="hs-ic">📉</span><div><div class="hs-t">حاسبة الإهلاك</div><div class="hs-s">قسط ثابت، قسط متناقص، وحدات إنتاج — مع جدول سنوي</div></div></div>
       <div class="card home-sec calc-card" data-c="inv"><span class="hs-ic">📦</span><div><div class="hs-t">حاسبة المخزون</div><div class="hs-s">تكلفة المبيعات والمخزون الأخير بطريقتي FIFO والمتوسط المرجح</div></div></div>
       <div class="card home-sec calc-card" data-c="recon"><span class="hs-ic">🏦</span><div><div class="hs-t">التسوية البنكية</div><div class="hs-s">أدخل البنود وشاهد الرصيد المعدل يتطابق</div></div></div>
@@ -185,6 +186,26 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <button class="btn" id="dpCalc" style="width:100%;margin-top:6px">احسب وجدول</button>
         <div id="dpResult"></div>
         <p class="src-list" style="margin-top:10px">المتناقص المضاعف: معدل = ٢ ÷ العمر، يطبق على القيمة الدفترية دون تجاوز القيمة التخريدية.</p>
+        <p class="src-list" style="margin-top:6px">كل الطرق الأربع معتمدة في المعيار الدولي IAS 16.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ecl" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">مخصص الديون المشكوك فيها — IFRS 9</div>
+        <p class="src-list" style="margin-bottom:10px">أدخل أرصدة العملاء حسب عمر الدين ونسبة الخسارة المتوقعة لكل فئة، والحاسبة تحسب الخسائر الائتمانية المتوقعة (ECL) بالطريقة المبسطة للذمم التجارية.</p>
+        <table class="tbl">
+          <tr><th>عمر الدين</th><th>الرصيد (ريال)</th><th>نسبة الخسارة ٪</th></tr>
+          <tr><td>غير مستحق / ٠–٣٠ يوم</td><td><input type="number" inputmode="decimal" id="eclB0" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR0" value="1"></td></tr>
+          <tr><td>٣١–٦٠ يوم</td><td><input type="number" inputmode="decimal" id="eclB1" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR1" value="5"></td></tr>
+          <tr><td>٦١–٩٠ يوم</td><td><input type="number" inputmode="decimal" id="eclB2" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR2" value="15"></td></tr>
+          <tr><td>٩١–١٨٠ يوم</td><td><input type="number" inputmode="decimal" id="eclB3" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR3" value="30"></td></tr>
+          <tr><td>١٨١–٣٦٥ يوم</td><td><input type="number" inputmode="decimal" id="eclB4" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR4" value="50"></td></tr>
+          <tr><td>أكثر من ٣٦٥ يوم</td><td><input type="number" inputmode="decimal" id="eclB5" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR5" value="100"></td></tr>
+        </table>
+        <button class="btn" id="eclCalc" style="width:100%;margin-top:8px">احسب المخصص</button>
+        <div id="eclResult"></div>
       </div>
     </div>
 
@@ -383,6 +404,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div class="zk-row"><label>مشتريات أصول ثابتة خلال الفترة (ريال)</label><input type="number" inputmode="decimal" id="cfCapex" placeholder="0"></div>
         <div class="zk-row"><label>صافي حركة القروض (+ اقتراض / − سداد)</label><input type="number" inputmode="decimal" id="cfLoan" placeholder="0"></div>
         <div class="zk-row"><label>زيادة رأس المال المدفوعة خلال الفترة (ريال)</label><input type="number" inputmode="decimal" id="cfCapAdd" placeholder="0"></div>
+        <div class="zk-row"><label>بنود الدخل الشامل الآخر (ريال — اختياري، IAS 1)</label><input type="number" inputmode="decimal" id="cfOci" placeholder="0"></div>
         <button class="btn" id="cfApply" style="width:100%;margin-top:6px">تحديث قائمة التدفقات</button>
       </div>
       <div class="card">
@@ -491,6 +513,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div class="zk-row"><label>الرقم الضريبي</label><input type="text" id="coVat"></div>
         <div class="zk-row"><label>السجل التجاري</label><input type="text" id="coCr"></div>
         <div class="zk-row"><label>العنوان / الجوال</label><input type="text" id="coAddr"></div>
+        <div class="zk-row"><label>شعار المنشأة (اختياري — يظهر في الفاتورة والقوالب)</label><input type="file" id="coLogo" accept="image/*" style="padding:10px 0"></div>
+        <div id="coLogoPrev" style="text-align:center;margin-bottom:6px"></div>
         <button class="btn" id="coSave" style="width:100%;margin-top:4px">حفظ البيانات</button>
       </div>
       <div class="card">
@@ -590,7 +614,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 4.0.0</p>
+      <p class="ver" id="verLine">الإصدار 4.1.0</p>
     </div>
   </section>
 
@@ -608,6 +632,6 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 <div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
 
 <script src="vendor/qrcode.min.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

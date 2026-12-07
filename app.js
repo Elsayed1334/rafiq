@@ -424,13 +424,16 @@ function buildStmts(){
 function stmtIs(s){
   const a=s.a;
   const gp=s.rev-a.cogs;
+  const oci=numVal('cfOci')||0;
   return '<table class="tbl"><tr><th>قائمة الدخل عن الفترة</th><th>ريال</th></tr>'+
     '<tr><td>الإيرادات</td><td>'+fmt2(s.rev)+'</td></tr>'+
     '<tr><td>(−) تكلفة المبيعات</td><td>'+fmt2(a.cogs)+'</td></tr>'+
     '<tr class="tot"><td>مجمل الربح</td><td>'+fmt2(gp)+'</td></tr>'+
     '<tr><td>(−) المصروفات التشغيلية</td><td>'+fmt2(a.exp)+'</td></tr>'+
     '<tr><td>(−) مصروفات أخرى</td><td>'+fmt2(a.otherexp)+'</td></tr>'+
-    '<tr class="tot"><td>صافي '+(s.ni>=0?'الدخل':'الخسارة')+'</td><td>'+fmt2(Math.abs(s.ni))+'</td></tr></table>';
+    '<tr class="tot"><td>صافي '+(s.ni>=0?'الدخل':'الخسارة')+'</td><td>'+fmt2(Math.abs(s.ni))+'</td></tr>'+
+    (oci?'<tr><td>بنود الدخل الشامل الآخر</td><td>'+fmt2(oci)+'</td></tr>'+
+    '<tr class="tot"><td>إجمالي الدخل الشامل</td><td>'+fmt2(s.ni+oci)+'</td></tr>':'')+'</table>';
 }
 function stmtBs(s){
   const a=s.a;
@@ -680,6 +683,7 @@ $('#dpCalc').onclick=()=>{
       sched.push({y,d,bv:bv-d});bv-=d;
     }
   }else{
+    const tot=numVal('dpUnits');
     const per=($('#dpPerYear').value||'').split(/[,،\s]+/).map(parseFloat).filter(x=>!isNaN(x)&&x>0);
     if(tot<=0||!per.length){$('#dpResult').innerHTML='<div class="zk-verdict">أدخل إجمالي الوحدات والوحدات السنوية</div>';return;}
     const rate=(cost-salv)/tot;let bv=cost;
@@ -1165,14 +1169,21 @@ renderCu();
 /* ---------- v3: القوالب الجاهزة وبيانات المنشأة ---------- */
 const coGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_company')||'{}')}catch(e){return{}}};
 const coSave=o=>localStorage.setItem('rafiq_company',JSON.stringify(o));
-(function(){const c=coGet();['coName','coVat','coCr','coAddr'].forEach(id=>{$('#'+id).value=c[id]||'';});})();
+(function(){const c=coGet();['coName','coVat','coCr','coAddr'].forEach(id=>{$('#'+id).value=c[id]||'';});if(c.coLogo)$('#coLogoPrev').innerHTML='<img src="'+c.coLogo+'" style="max-height:56px;border-radius:8px">';})();
 $('#coSave').onclick=()=>{
-  const c={};['coName','coVat','coCr','coAddr'].forEach(id=>c[id]=$('#'+id).value.trim());
-  coSave(c);$('#coSave').textContent='تم الحفظ ✓';setTimeout(()=>$('#coSave').textContent='حفظ البيانات',1500);
+  const c=coGet();['coName','coVat','coCr','coAddr'].forEach(id=>c[id]=$('#'+id).value.trim());
+  const done=()=>{coSave(c);$('#coSave').textContent='تم الحفظ ✓';setTimeout(()=>$('#coSave').textContent='حفظ البيانات',1500);};
+  const f=$('#coLogo').files[0];
+  if(f){
+    if(f.size>500000){alert('حجم الشعار أكبر من ٥٠٠ كيلوبايت — صغّر الصورة وحاول مرة أخرى');return;}
+    const rd=new FileReader();
+    rd.onload=()=>{c.coLogo=rd.result;$('#coLogoPrev').innerHTML='<img src="'+c.coLogo+'" style="max-height:56px;border-radius:8px">';done();};
+    rd.readAsDataURL(f);
+  }else done();
 };
 const TPLS={
- quote:{t:'عرض سعر',fields:[['tpTo','إلى السادة'],['tpDate','التاريخ','date'],['tpItems','البنود: كل بند «وصف × كمية × سعر» في سطر','area'],['tpNote','شروط/ملاحظات','area']]},
- inv2:{t:'فاتورة',fields:[['tpNum','رقم الفاتورة'],['tpTo','فاتورة إلى (العميل)'],['tpDate','التاريخ','date'],['tpItems','البنود: كل بند «وصف × كمية × سعر» في سطر','area'],['tpNote','ملاحظات','area']]},
+ quote:{t:'عرض سعر',fields:[['tpNum','رقم العرض'],['tpTo','إلى السادة (العميل)'],['tpToVat','الرقم الضريبي للعميل'],['tpToAddr','عنوان العميل'],['tpDate','التاريخ','date'],['tpItems','البنود: كل بند «وصف × كمية × سعر» في سطر','area'],['tpDisc','خصم قبل الضريبة (ريال)','num'],['tpNote','شروط/ملاحظات','area']]},
+ inv2:{t:'فاتورة',fields:[['tpNum','رقم الفاتورة'],['tpDate','التاريخ','date'],['tpTime','وقت الإصدار','time'],['tpTo','فاتورة إلى (العميل)'],['tpToVat','الرقم الضريبي للعميل'],['tpToAddr','عنوان العميل'],['tpItems','البنود: كل بند «وصف × كمية × سعر» في سطر','area'],['tpDisc','خصم قبل الضريبة (ريال)','num'],['tpNote','ملاحظات','area']]},
  prs:{t:'مسير رواتب',fields:[]},
  recv:{t:'سند قبض',fields:[['tpFrom','استلمنا من السيد/السادة'],['tpAmt','المبلغ (ريال)','num'],['tpFor','وذلك عن'],['tpDate','التاريخ','date'],['tpMethod','طريقة القبض (نقدًا/تحويل)']]},
  payv:{t:'سند صرف',fields:[['tpFrom','صرفنا إلى السيد/السادة'],['tpAmt','المبلغ (ريال)','num'],['tpFor','وذلك عن'],['tpDate','التاريخ','date'],['tpMethod','طريقة الصرف (نقدًا/تحويل)']]},
@@ -1184,7 +1195,7 @@ function renderTpFields(){
   $('#tpFields').innerHTML=TPLS[tpType].fields.map(([id,lbl,kind])=>{
     const v=tpVals[tpType+id]||'';
     if(kind==='area')return '<div class="zk-row"><label>'+lbl+'</label><textarea id="'+id+'" rows="3" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px">'+v+'</textarea></div>';
-    return '<div class="zk-row"><label>'+lbl+'</label><input type="'+(kind==='date'?'date':kind==='num'?'number':'text')+'" id="'+id+'" value="'+v+'"></div>';
+    return '<div class="zk-row"><label>'+lbl+'</label><input type="'+(kind==='date'?'date':kind==='num'?'number':kind==='time'?'time':'text')+'" id="'+id+'" value="'+v+'"></div>';
   }).join('');
   if(tpType==='quote'&&!tpVals.quotetpDate){const d=$('#tpDate');if(d)d.value=new Date().toISOString().slice(0,10);}
 }
@@ -1196,7 +1207,8 @@ $$('#tool-tpl .seg-b').forEach(b=>b.onclick=()=>{
 });
 function coHeader(){
   const c=coGet();
-  return '<div class="inv-h">'+(c.coName||'اسم المنشأة')+'</div>'+
+  return (c.coLogo?'<div style="text-align:center;margin-bottom:6px"><img src="'+c.coLogo+'" alt="" style="max-height:64px;max-width:180px;border-radius:8px"></div>':'')+
+    '<div class="inv-h">'+(c.coName||'اسم المنشأة')+'</div>'+
     '<div style="text-align:center;font-size:12px;color:var(--ink-dim);margin-bottom:10px">'+
     [(c.coCr?'س.ت: '+arNum(c.coCr):''),(c.coVat?'ر.ض: '+arNum(c.coVat):''),(c.coAddr||'')].filter(Boolean).join(' • ')+'</div>';
 }
@@ -1211,20 +1223,30 @@ $('#tpMake').onclick=()=>{
       const q=m[0]||1,p=m[1]||0,tot=q*p;sub+=tot;
       return '<tr><td>'+arNum(i+1)+'</td><td>'+esc(l.replace(/[×x*].*$/,'').trim()||l)+'</td><td>'+arNum(q)+'</td><td>'+fmt2(p)+'</td><td>'+fmt2(tot)+'</td></tr>';
     }).join('');
-    const vat=sub*0.15;
+    const disc=Math.min(numVal('tpDisc')||0,sub);
+    const net=sub-disc;
+    const vat=net*0.15;
     return '<table class="tbl"><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>'+rows+
       '<tr><td colspan="4">الإجمالي قبل الضريبة</td><td>'+fmt2(sub)+'</td></tr>'+
+      (disc>0?'<tr><td colspan="4">الخصم</td><td>− '+fmt2(disc)+'</td></tr><tr><td colspan="4">الصافي بعد الخصم</td><td>'+fmt2(net)+'</td></tr>':'')+
       '<tr><td colspan="4">ض.ق.م ١٥٪</td><td>'+fmt2(vat)+'</td></tr>'+
-      '<tr class="tot"><td colspan="4">الإجمالي شامل الضريبة</td><td>'+fmt2(sub+vat)+' ريال</td></tr></table>';
+      '<tr class="tot"><td colspan="4">الإجمالي شامل الضريبة</td><td>'+fmt2(net+vat)+' ريال</td></tr></table>';
+  };
+  const invDoc=(title,numLbl)=>{
+    return '<div class="inv-h">'+title+'</div>'+
+      '<div class="res-line"><span>'+numLbl+'</span><b>'+esc(v('tpNum')||'—')+'</b></div>'+
+      '<div class="res-line"><span>التاريخ</span><b>'+arNum(v('tpDate'))+'</b></div>'+
+      (v('tpTime')?'<div class="res-line"><span>وقت الإصدار</span><b>'+arNum(v('tpTime'))+'</b></div>':'')+
+      '<div class="res-line"><span>العميل</span><b>'+esc(v('tpTo'))+'</b></div>'+
+      (v('tpToVat')?'<div class="res-line"><span>الرقم الضريبي للعميل</span><b>'+arNum(v('tpToVat'))+'</b></div>':'')+
+      (v('tpToAddr')?'<div class="res-line"><span>عنوان العميل</span><b>'+esc(v('tpToAddr'))+'</b></div>':'')+
+      itemsTable()+
+      (v('tpNote')?'<p class="src-list" style="margin-top:8px">'+esc(v('tpNote')).replace(/\n/g,'<br>')+'</p>':'');
   };
   let h='';
   if(tpType==='inv2'){
-    h='<div class="inv-h">فاتورة ضريبية</div>'+
-      '<div class="res-line"><span>رقم الفاتورة</span><b>'+esc(v('tpNum')||'—')+'</b></div>'+
-      '<div class="res-line"><span>التاريخ</span><b>'+arNum(v('tpDate'))+'</b></div>'+
-      '<div class="res-line"><span>العميل</span><b>'+esc(v('tpTo'))+'</b></div>'+
-      itemsTable()+
-      (v('tpNote')?'<p class="src-list" style="margin-top:8px">'+esc(v('tpNote')).replace(/\n/g,'<br>')+'</p>':'');
+    h=invDoc('فاتورة ضريبية','رقم الفاتورة')+
+      '<p class="src-list" style="margin-top:8px;text-align:center">فاتورة ضريبية وفق متطلبات هيئة الزكاة والضريبة والجمارك</p>';
   }else if(tpType==='prs'){
     const rows=prGet();
     if(!rows.length){h='<p class="src-list">لا موظفون في مسير الرواتب — أضفهم من حاسبة الرواتب في تبويب الحاسبات أولًا.</p>';}
@@ -1238,20 +1260,8 @@ $('#tpMake').onclick=()=>{
         '<div style="display:flex;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--ink-dim)"><span>المحاسب: ....................</span><span>المدير المالي: ....................</span></div>';
     }
   }else if(tpType==='quote'){
-    const lines=v('tpItems').split('\n').map(l=>l.trim()).filter(Boolean);
-    let sub=0;
-    const rows=lines.map((l,i)=>{
-      const m=l.split(/[×x*,،\s]+/).map(parseFloat).filter(x=>!isNaN(x));
-      const q=m[0]||1,p=m[1]||0,tot=q*p;sub+=tot;
-      return '<tr><td>'+arNum(i+1)+'</td><td>'+esc(l.replace(/[×x*].*$/,'').trim()||l)+'</td><td>'+arNum(q)+'</td><td>'+fmt2(p)+'</td><td>'+fmt2(tot)+'</td></tr>';
-    }).join('');
-    const vat=sub*0.15;
-    h='<table class="tbl"><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>'+rows+
-      '<tr><td colspan="4">الإجمالي قبل الضريبة</td><td>'+fmt2(sub)+'</td></tr>'+
-      '<tr><td colspan="4">ض.ق.م ١٥٪</td><td>'+fmt2(vat)+'</td></tr>'+
-      '<tr class="tot"><td colspan="4">الإجمالي شامل الضريبة</td><td>'+fmt2(sub+vat)+' ريال</td></tr></table>'+
-      (v('tpNote')?'<p class="src-list" style="margin-top:8px">'+esc(v('tpNote')).replace(/\n/g,'<br>')+'</p>':'')+
-      '<p class="src-list" style="margin-top:8px">السادة: '+esc(v('tpTo'))+' • التاريخ: '+arNum(v('tpDate'))+' • هذا العرض صالح لمدة ٣٠ يومًا من تاريخه.</p>';
+    h=invDoc('عرض سعر','رقم العرض')+
+      '<p class="src-list" style="margin-top:8px;text-align:center">هذا العرض صالح لمدة ٣٠ يومًا من تاريخه ما لم يُذكر خلاف ذلك.</p>';
   }else if(tpType==='recv'||tpType==='payv'){
     const isR=tpType==='recv';
     h='<div class="inv-h">'+(isR?'سند قبض':'سند صرف')+'</div>'+
@@ -1551,3 +1561,25 @@ addReportBar('ivResult','calc-inv','حاسبة المخزون',()=>$('#ivResult'
 addReportBar('lnResult','calc-loan','جدول سداد القرض',()=>$('#lnResult').innerText.trim()||null);
 addReportBar('rcResult','calc-recon','التسوية البنكية',()=>$('#rcResult').innerText.trim()||null);
 addReportBar('beResult','calc-be','نقطة التعادل',()=>$('#beResult').innerText.trim()||null);
+
+/* ---------- v4.1: مخصص الديون المشكوك فيها IFRS 9 ---------- */
+const ECL_L=['غير مستحق / ٠–٣٠ يوم','٣١–٦٠ يوم','٦١–٩٠ يوم','٩١–١٨٠ يوم','١٨١–٣٦٥ يوم','أكثر من ٣٦٥ يوم'];
+$('#eclCalc').onclick=()=>{
+  let tB=0,tE=0;
+  const rows=ECL_L.map((l,i)=>{
+    const b=numVal('eclB'+i)||0,r=numVal('eclR'+i)||0,e=b*r/100;
+    tB+=b;tE+=e;
+    if(b<=0)return '';
+    return '<tr><td>'+l+'</td><td>'+fmt2(b)+'</td><td>'+arNum(r)+'٪</td><td>'+fmt2(e)+'</td></tr>';
+  }).join('');
+  if(tB<=0){$('#eclResult').innerHTML='<div class="zk-verdict">أدخل رصيدًا واحدًا على الأقل</div>';return;}
+  $('#eclResult').innerHTML='<div class="tbl-scroll" style="margin-top:10px"><table class="tbl"><tr><th>عمر الدين</th><th>الرصيد</th><th>النسبة</th><th>الخسارة المتوقعة</th></tr>'+rows+
+    '<tr class="tot"><td>الإجمالي</td><td>'+fmt2(tB)+'</td><td></td><td>'+fmt2(tE)+' ريال</td></tr></table></div>'+
+    '<div class="res-box" style="margin-top:8px"><div class="res-line"><span>المخصص المطلوب (ECL)</span><b>'+fmt2(tE)+' ريال</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">القيد المقترح عند تكوين المخصص:<br>من ح/ مصروف الديون المشكوك فيها '+fmt2(tE)+'<br>إلى ح/ مخصص الديون المشكوك فيها '+fmt2(tE)+'</p>'+
+    '<p class="src-list" style="margin-top:6px">IFRS 9 يلزم بالاعتراف بالخسائر المتوقعة لا المحققة فقط — راجع النسب مع تجربتك مع عملائك.</p>';
+};
+addReportBar('eclResult','calc-ecl','مخصص الديون المشكوك فيها',()=>$('#eclResult').innerText.trim()||null);
+
+/* ---------- v4.1: الدخل الشامل الآخر يحدّث قائمة الدخل مباشرة ---------- */
+$('#cfOci').oninput=()=>{if(curStmt==='is')renderStmt();};
