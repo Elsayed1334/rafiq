@@ -1004,11 +1004,45 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         </div>
         <div id="cmChat" style="display:none">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span id="cmWho" class="src-list" style="margin:0"></span><button class="btn ghost" id="cmOut" style="white-space:nowrap">خروج</button></div>
-          <div id="cmOwner"></div>
-          <div id="cmList" style="margin:8px 0;max-height:420px;overflow:auto"></div>
-          <div class="tb-form">
-            <textarea id="cmText" maxlength="500" rows="3" placeholder="اكتب سؤالك أو رأيك…"></textarea>
-            <button class="btn" id="cmSend">إرسال</button>
+          <div class="seg" style="margin-top:8px"><button class="seg-b active" data-cmtab="chat">💬 الشات</button><button class="seg-b" data-cmtab="qa">❓ أسئلة وأجوبة</button><button class="seg-b" data-cmtab="jobs">💼 وظائف</button></div>
+          <div id="cmTabChat">
+            <div id="cmOwner"></div>
+            <div id="cmList" style="margin:8px 0;max-height:420px;overflow:auto"></div>
+            <div class="tb-form">
+              <textarea id="cmText" maxlength="500" rows="3" placeholder="اكتب سؤالك أو رأيك…"></textarea>
+              <button class="btn" id="cmSend">إرسال</button>
+            </div>
+          </div>
+          <div id="cmTabQA" style="display:none">
+            <div id="qaMain">
+              <div class="tb-form" style="margin-top:8px">
+                <textarea id="qaText" maxlength="600" rows="3" placeholder="اكتب سؤال محاسبي / IFRS بشكل واضح…"></textarea>
+                <button class="btn" id="qaAsk">انشر السؤال</button>
+              </div>
+              <div id="qaList" style="margin-top:8px"></div>
+            </div>
+            <div id="qaDetail" style="display:none">
+              <button class="btn ghost" id="qaBack" style="margin:8px 0">‹ رجوع للأسئلة</button>
+              <div id="qaBody"></div>
+              <div class="tb-form" style="margin-top:8px">
+                <textarea id="qaAnsText" maxlength="600" rows="3" placeholder="اكتب ردك…"></textarea>
+                <button class="btn" id="qaAnsSend">إرسال الرد</button>
+              </div>
+            </div>
+          </div>
+          <div id="cmTabJobs" style="display:none">
+            <div class="tb-form" style="margin-top:8px">
+              <select id="jobKind"><option value="offer">أعرض وظيفة محاسبية</option><option value="seek">أبحث عن وظيفة</option></select>
+              <input type="text" id="jobTitle" maxlength="60" placeholder="المسمى (مثال: محاسب عام / محاسب حديث التخرج)">
+              <div class="tb-nums">
+                <input type="text" id="jobCity" maxlength="40" placeholder="المدينة">
+                <input type="text" id="jobContact" maxlength="60" placeholder="وسيلة التواصل (جوال/بريد)">
+              </div>
+              <textarea id="jobText" maxlength="600" rows="3" placeholder="تفاصيل: المهام، الخبرة المطلوبة، الراتب…"></textarea>
+              <button class="btn" id="jobAdd">انشر</button>
+            </div>
+            <div class="seg" style="margin-top:8px"><button class="seg-b active" data-jf="all">الكل</button><button class="seg-b" data-jf="offer">عروض وظائف</button><button class="seg-b" data-jf="seek">طلبات وظائف</button></div>
+            <div id="jobList" style="margin-top:8px"></div>
           </div>
         </div>
       </div>
@@ -1176,7 +1210,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 <script src="vendor/firebase-app-compat.js" defer></script>
 <script src="vendor/firebase-auth-compat.js" defer></script>
 <script src="vendor/firebase-firestore-compat.js" defer></script>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 <script src="vc.js?v=1"></script>
 </body>
 </html>

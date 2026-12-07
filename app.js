@@ -2712,6 +2712,82 @@ try{renderTasks();renderTaskSug();renderDocAlerts();}catch(e){}
     $('#cmSend').disabled=false;
   };
   $('#cmOut').onclick=()=>{auth&&auth.signOut();};
+  /* ----- tabs: شات / أسئلة / وظائف ----- */
+  const esc2=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const cmTime=ts=>{const d=new Date(ts);return arNum(d.getDate())+'/'+arNum(d.getMonth()+1)+' '+arNum(((d.getHours()+11)%12)+1)+':'+arNum(String(d.getMinutes()).padStart(2,'0'))+(d.getHours()<12?' ص':' م');};
+  let qaCur=null,jobFilter='all',unsubQA=null,unsubJobs=null;
+  $$('[data-cmtab]').forEach(b=>b.onclick=()=>{
+    $$('[data-cmtab]').forEach(x=>x.classList.toggle('active',x===b));
+    $('#cmTabChat').style.display=b.dataset.cmtab==='chat'?'':'none';
+    $('#cmTabQA').style.display=b.dataset.cmtab==='qa'?'':'none';
+    $('#cmTabJobs').style.display=b.dataset.cmtab==='jobs'?'':'none';
+    if(b.dataset.cmtab==='qa')qaLoad();
+    if(b.dataset.cmtab==='jobs')jobsLoad();
+  });
+  function qaLoad(){
+    $('#qaMain').style.display='';$('#qaDetail').style.display='none';qaCur=null;
+    if(unsubQA)unsubQA();
+    unsubQA=db.collection('qna').orderBy('ts','desc').limit(50).onSnapshot(s=>{
+      const rows=[];s.forEach(d=>rows.push([d.id,d.data()]));
+      $('#qaList').innerHTML=rows.length?rows.map(([id,q])=>
+        '<div class="card qa-item" data-q="'+id+'" style="margin:6px 0;padding:8px 10px;cursor:pointer"><div style="white-space:pre-wrap">'+esc2(q.text)+'</div><div class="src-list" style="margin:0">'+esc2(q.name)+' · '+cmTime(q.ts)+' · '+(q.ac||0)+' رد 💬</div></div>'
+      ).join(''):'<p class="src-list">لا أسئلة بعد — اسأل أول سؤال.</p>';
+      $$('#qaList .qa-item').forEach(el=>el.onclick=()=>qaOpen(el.dataset.q));
+    },()=>{$('#qaList').innerHTML='<p class="src-list">تعذر التحميل — تحقق من الإنترنت.</p>';});
+  }
+  $('#qaAsk').onclick=async()=>{
+    const u=auth&&auth.currentUser,t=$('#qaText').value.trim();if(!u||!t)return;
+    $('#qaAsk').disabled=true;
+    try{await db.collection('qna').add({name:(u.displayName||'ضيف').slice(0,30),text:t.slice(0,600),ts:Date.now(),uid:u.uid,ac:0});$('#qaText').value='';}
+    catch(e){alert('تعذر النشر — تحقق من الإنترنت.');}
+    $('#qaAsk').disabled=false;
+  };
+  async function qaOpen(id){
+    qaCur=id;$('#qaMain').style.display='none';$('#qaDetail').style.display='';
+    $('#qaBody').innerHTML='<p class="src-list">جارٍ التحميل…</p>';
+    try{
+      const q=(await db.collection('qna').doc(id).get()).data();
+      const ans=await db.collection('qna').doc(id).collection('answers').orderBy('ts','asc').limit(100).get();
+      const rows=[];ans.forEach(d=>rows.push(d.data()));
+      $('#qaBody').innerHTML='<div class="card" style="padding:10px;border-color:var(--gold2)"><b style="white-space:pre-wrap">'+esc2(q.text)+'</b><div class="src-list" style="margin:0">'+esc2(q.name)+' · '+cmTime(q.ts)+'</div></div>'
+        +(rows.length?rows.map(a=>'<div class="card" style="margin:6px 0;padding:8px 10px"><div class="src-list" style="margin:0"><b>'+esc2(a.name)+'</b> · '+cmTime(a.ts)+'</div><div style="white-space:pre-wrap">'+esc2(a.text)+'</div></div>').join(''):'<p class="src-list">لا ردود بعد — شارك بعلمك.</p>');
+    }catch(e){$('#qaBody').innerHTML='<p class="src-list">تعذر التحميل.</p>';}
+  }
+  $('#qaBack').onclick=()=>qaLoad();
+  $('#qaAnsSend').onclick=async()=>{
+    const u=auth&&auth.currentUser,t=$('#qaAnsText').value.trim();if(!u||!t||!qaCur)return;
+    $('#qaAnsSend').disabled=true;
+    try{
+      const ref=db.collection('qna').doc(qaCur);
+      const batch=db.batch();
+      batch.set(ref.collection('answers').doc(),{name:(u.displayName||'ضيف').slice(0,30),text:t.slice(0,600),ts:Date.now(),uid:u.uid});
+      batch.update(ref,{ac:firebase.firestore.FieldValue.increment(1)});
+      await batch.commit();
+      $('#qaAnsText').value='';qaOpen(qaCur);
+    }catch(e){alert('تعذر الإرسال — تحقق من الإنترنت.');}
+    $('#qaAnsSend').disabled=false;
+  };
+  function jobsLoad(){
+    if(unsubJobs)unsubJobs();
+    unsubJobs=db.collection('jobs').orderBy('ts','desc').limit(60).onSnapshot(s=>{
+      const rows=[];s.forEach(d=>{const j=d.data();if(jobFilter==='all'||j.kind===jobFilter)rows.push(j);});
+      $('#jobList').innerHTML=rows.length?rows.map(j=>
+        '<div class="card" style="margin:6px 0;padding:8px 10px"><div><span class="chip" style="background:'+(j.kind==='offer'?'#e1f7e8':'#fde8e8')+';color:#222">'+(j.kind==='offer'?'عرض وظيفة':'طلب وظيفة')+'</span> <b>'+esc2(j.title)+'</b></div><div style="white-space:pre-wrap;margin:4px 0">'+esc2(j.text)+'</div><div class="src-list" style="margin:0">'+esc2(j.name)+(j.city?' · '+esc2(j.city):'')+' · '+cmTime(j.ts)+(j.contact?' · <b>'+esc2(j.contact)+'</b>':'')+'</div></div>'
+      ).join(''):'<p class="src-list">لا إعلانات بعد — انشر أول إعلان.</p>';
+    },()=>{$('#jobList').innerHTML='<p class="src-list">تعذر التحميل — تحقق من الإنترنت.</p>';});
+  }
+  $$('[data-jf]').forEach(b=>b.onclick=()=>{jobFilter=b.dataset.jf;$$('[data-jf]').forEach(x=>x.classList.toggle('active',x===b));jobsLoad();});
+  $('#jobAdd').onclick=async()=>{
+    const u=auth&&auth.currentUser;if(!u)return;
+    const title=$('#jobTitle').value.trim(),text=$('#jobText').value.trim();
+    if(!title||!text){alert('اكتب المسمى والتفاصيل على الأقل.');return;}
+    $('#jobAdd').disabled=true;
+    try{
+      await db.collection('jobs').add({kind:$('#jobKind').value,title:title.slice(0,60),city:$('#jobCity').value.trim().slice(0,40),contact:$('#jobContact').value.trim().slice(0,60),text:text.slice(0,600),name:(u.displayName||'ضيف').slice(0,30),ts:Date.now(),uid:u.uid});
+      $('#jobTitle').value='';$('#jobCity').value='';$('#jobContact').value='';$('#jobText').value='';
+    }catch(e){alert('تعذر النشر — تحقق من الإنترنت.');}
+    $('#jobAdd').disabled=false;
+  };
   setMode('up');
   document.querySelector('[data-tl="comm"]').addEventListener('click',()=>{init();});
 })();
