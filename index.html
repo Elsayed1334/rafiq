@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -105,6 +105,14 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="cf7"><span class="hs-ic">💧</span><div><div class="hs-t">التدفقات النقدية — IAS 7</div><div class="hs-s">التشغيلية بالطريقة المباشرة وغير المباشرة جنبًا إلى جنب</div></div></div>
       <div class="card home-sec calc-card" data-c="warr"><span class="hs-ic">📋</span><div><div class="hs-t">IFRS 15 — الخطوات الخمس والضمانات</div><div class="hs-s">نموذج الخطوات الخمس ومحاسبة ضمان التأكيد وضمان الخدمة بالقيود</div></div></div>
       <div class="card home-sec calc-card" data-c="slb"><span class="hs-ic">🔄</span><div><div class="hs-t">البيع وإعادة الإيجار — IFRS 16</div><div class="hs-s">الربح المعترف به على الحقوق المنقولة فقط، مع القيود</div></div></div>
+      <div class="card home-sec calc-card" data-c="rnd"><span class="hs-ic">🧪</span><div><div class="hs-t">البحث والتطوير — IAS 38</div><div class="hs-s">ترسمل التطوير بمعاييره الستة ومصروف البحث، مع القيود</div></div></div>
+      <div class="card home-sec calc-card" data-c="sbp"><span class="hs-ic">🎁</span><div><div class="hs-t">خيارات أسهم الموظفين — IFRS 2</div><div class="hs-s">توزيع تكلفة المنحة على فترة الاستحقاق بجدول سنوي</div></div></div>
+      <div class="card home-sec calc-card" data-c="dbo"><span class="hs-ic">👴</span><div><div class="hs-t">مزايا محددة للموظفين — IAS 19</div><div class="hs-s">حركة الالتزام وصافيه بعد أصول الخطة، والقيود</div></div></div>
+      <div class="card home-sec calc-card" data-c="fxd"><span class="hs-ic">🪙</span><div><div class="hs-t">فروق تحويل العملات — IAS 21</div><div class="hs-s">البنود النقدية بسعر الإقفال وفروق الصرف عند التقارير والتسوية</div></div></div>
+      <div class="card home-sec calc-card" data-c="fvh"><span class="hs-ic">📏</span><div><div class="hs-t">القيمة العادلة — IFRS 13 / IFRS 7</div><div class="hs-s">هرم المستويات الثلاثة والإفصاحات المطلوبة لكل مستوى</div></div></div>
+      <div class="card home-sec calc-card" data-c="eps"><span class="hs-ic">📈</span><div><div class="hs-t">ربحية السهم — IAS 33</div><div class="hs-s">الأساسية والمخففة مع الخيارات والسندات القابلة للتحويل</div></div></div>
+      <div class="card home-sec calc-card" data-c="bc"><span class="hs-ic">🤝</span><div><div class="hs-t">تجميع الأعمال والشهرة — IFRS 3</div><div class="hs-s">المقابل وحقوق الأقلية وصافي الأصول المحددة → الشهرة أو ربح الشراء</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias8"><span class="hs-ic">🔁</span><div><div class="hs-t">تغيير السياسات والأخطاء — IAS 8</div><div class="hs-s">الأثر الرجعي والمستقبلي وإعادة عرض الأرباح المبقاة</div></div></div>
       <div class="card home-sec calc-card" data-c="zkt"><span class="hs-ic">🕌</span><div><div class="hs-t">زكاة المنشأة من الميزان</div><div class="hs-s">الوعاء الزكوي المبسط محسوبًا من ميزان المراجعة</div></div></div>
       <div class="card home-sec calc-card" data-c="loan"><span class="hs-ic">🏦</span><div><div class="hs-t">قروض وجدول سداد</div><div class="hs-s">القسط الشهري وجدول السداد الكامل بالفوائد</div></div></div>
     </div>
@@ -522,6 +530,119 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div id="lnResult"></div>
       </div>
     </div>
+
+    <div class="calc-view" id="calc-rnd" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">البحث والتطوير — IAS 38</div>
+        <div class="zk-row"><label>تكاليف مرحلة البحث</label><input type="number" inputmode="decimal" id="rdRes" placeholder="مثال: 80000"></div>
+        <div class="zk-row"><label>تكاليف التطوير المستوفية لمعايير الترسمل</label><input type="number" inputmode="decimal" id="rdDev" placeholder="مثال: 120000"></div>
+        <div class="zk-row"><label>العمر الإنتاجي للأصل المطور (سنوات)</label><input type="number" inputmode="numeric" id="rdLife" placeholder="مثال: 4"></div>
+        <button class="btn" id="rdCalc" style="width:100%;margin-top:6px">احسب والقيود</button>
+        <div id="rdResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-sbp" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">خيارات أسهم الموظفين — IFRS 2</div>
+        <div class="zk-row"><label>عدد الخيارات الممنوحة</label><input type="number" inputmode="numeric" id="sbOpts" placeholder="مثال: 1000"></div>
+        <div class="zk-row"><label>القيمة العادلة للخيار بتاريخ المنح</label><input type="number" inputmode="decimal" id="sbFv" placeholder="مثال: 20"></div>
+        <div class="zk-row"><label>فترة الاستحقاق (سنوات)</label><input type="number" inputmode="numeric" id="sbVest" placeholder="مثال: 3"></div>
+        <div class="zk-row"><label>النسبة المتوقع استحقاقها ٪</label><input type="number" inputmode="decimal" id="sbPct" placeholder="مثال: 90"></div>
+        <button class="btn" id="sbCalc" style="width:100%;margin-top:6px">جدول المصروف والقيود</button>
+        <div id="sbResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-dbo" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">مزايا محددة للموظفين — IAS 19</div>
+        <div class="zk-row"><label>القيمة الحالية للالتزام أول المدة</label><input type="number" inputmode="decimal" id="dbOpen" placeholder="مثال: 800000"></div>
+        <div class="zk-row"><label>تكلفة الخدمة الحالية للسنة</label><input type="number" inputmode="decimal" id="dbServ" placeholder="مثال: 50000"></div>
+        <div class="zk-row"><label>معدل الخصم ٪</label><input type="number" inputmode="decimal" id="dbRate" placeholder="مثال: 5"></div>
+        <div class="zk-row"><label>المنح المدفوعة خلال السنة</label><input type="number" inputmode="decimal" id="dbBen" placeholder="مثال: 30000"></div>
+        <div class="zk-row"><label>الخسائر الاكتوارية للسنة (سالب = أرباح)</label><input type="number" inputmode="decimal" id="dbAct" placeholder="مثال: 15000"></div>
+        <div class="zk-row"><label>القيمة العادلة لأصول الخطة</label><input type="number" inputmode="decimal" id="dbAsset" placeholder="مثال: 600000"></div>
+        <button class="btn" id="dbCalc" style="width:100%;margin-top:6px">حركة الالتزام والقيود</button>
+        <div id="dbResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-fxd" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">فروق تحويل العملات — IAS 21</div>
+        <div class="seg"><button class="seg-b active" data-t="ar">ذمم مدينة / أصل نقدي</button><button class="seg-b" data-t="ap">ذمم دائنة / التزام نقدي</button></div>
+        <div class="zk-row"><label>المبلغ بالعملة الأجنبية</label><input type="number" inputmode="decimal" id="fxAmt" placeholder="مثال: 10000"></div>
+        <div class="zk-row"><label>السعر بتاريخ العملية</label><input type="number" inputmode="decimal" id="fxR0" placeholder="مثال: 3.74"></div>
+        <div class="zk-row"><label>السعر بتاريخ التقارير</label><input type="number" inputmode="decimal" id="fxR1" placeholder="مثال: 3.76"></div>
+        <div class="zk-row"><label>السعر عند التسوية (اختياري)</label><input type="number" inputmode="decimal" id="fxR2" placeholder="مثال: 3.75"></div>
+        <button class="btn" id="fxdCalc" style="width:100%;margin-top:6px">احسب الفروق والقيود</button>
+        <div id="fxdResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-fvh" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">القيمة العادلة والإفصاحات — IFRS 13 / IFRS 7</div>
+        <div class="zk-row"><label>القيمة العادلة المقاسة للأصل أو الالتزام</label><input type="number" inputmode="decimal" id="fvVal" placeholder="مثال: 250000"></div>
+        <div class="zk-row"><label>أدنى مستوى جوهري لمدخلات التقييم</label>
+          <select id="fvLvl"><option value="1">مستوى 1 — أسعار معلنة في سوق نشط لأصول مماثلة</option><option value="2">مستوى 2 — مدخلات ملحوظة غير أسعار المستوى 1</option><option value="3">مستوى 3 — مدخلات غير ملحوظة (نماذج وتقديرات)</option></select></div>
+        <button class="btn" id="fvCalc" style="width:100%;margin-top:6px">التصنيف والإفصاحات المطلوبة</button>
+        <div id="fvResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-eps" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">ربحية السهم — IAS 33</div>
+        <div class="zk-row"><label>صافي الربح العائد للشركة</label><input type="number" inputmode="decimal" id="epProfit" placeholder="مثال: 1000000"></div>
+        <div class="zk-row"><label>توزيعات الأسهم الممتازة</label><input type="number" inputmode="decimal" id="epPref" placeholder="مثال: 0"></div>
+        <div class="zk-row"><label>المتوسط المرجح للأسهم العادية القائمة</label><input type="number" inputmode="decimal" id="epShares" placeholder="مثال: 200000"></div>
+        <div class="zk-row"><label>خيارات أسهم قائمة (عدد)</label><input type="number" inputmode="numeric" id="epOpts" placeholder="مثال: 10000"></div>
+        <div class="zk-row"><label>سعر تنفيذ الخيارات</label><input type="number" inputmode="decimal" id="epStrike" placeholder="مثال: 30"></div>
+        <div class="zk-row"><label>متوسط سعر السوق للسهم</label><input type="number" inputmode="decimal" id="epMkt" placeholder="مثال: 50"></div>
+        <div class="zk-row"><label>فائدة سندات قابلة للتحويل بعد الضريبة</label><input type="number" inputmode="decimal" id="epConvInt" placeholder="مثال: 20000"></div>
+        <div class="zk-row"><label>الأسهم الناتجة عن تحويل السندات</label><input type="number" inputmode="numeric" id="epConvSh" placeholder="مثال: 5000"></div>
+        <button class="btn" id="epCalc" style="width:100%;margin-top:6px">الأساسية والمخففة</button>
+        <div id="epResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-bc" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">تجميع الأعمال والشهرة — IFRS 3</div>
+        <div class="zk-row"><label>المقابل المنقول (المدفوع)</label><input type="number" inputmode="decimal" id="bcCons" placeholder="مثال: 900000"></div>
+        <div class="zk-row"><label>القيمة العادلة لصافي الأصول المحددة المقتناة</label><input type="number" inputmode="decimal" id="bcNet" placeholder="مثال: 700000"></div>
+        <div class="zk-row"><label>حصة الأقلية في صافي الأصول ٪</label><input type="number" inputmode="decimal" id="bcNciPct" placeholder="مثال: 20"></div>
+        <div class="zk-row"><label>قياس حقوق الأقلية</label>
+          <select id="bcNciMode"><option value="prop">بنسبتها من صافي الأصول المحددة</option><option value="fv">بالقيمة العادلة</option></select></div>
+        <div class="zk-row" id="bcNciFvRow" style="display:none"><label>القيمة العادلة لحقوق الأقلية</label><input type="number" inputmode="decimal" id="bcNciFv" placeholder="مثال: 150000"></div>
+        <div class="zk-row"><label>القيمة العادلة لحصة سابقة محتفظ بها (إن وجدت)</label><input type="number" inputmode="decimal" id="bcPrev" placeholder="مثال: 0"></div>
+        <button class="btn" id="bcCalc" style="width:100%;margin-top:6px">الشهرة والقيد</button>
+        <div id="bcResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias8" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">تغيير السياسات والأخطاء — IAS 8</div>
+        <div class="zk-row"><label>نوع المعالجة</label>
+          <select id="i8Kind"><option value="policy">تغيير سياسة محاسبية (بأثر رجعي)</option><option value="error">تصحيح خطأ في فترة سابقة (بأثر رجعي)</option><option value="est">تغيير تقدير محاسبي (بأثر مستقبلي)</option></select></div>
+        <div class="zk-row"><label>الأثر التراكمي قبل الضريبة (موجب = زيادة في الأرباح السابقة)</label><input type="number" inputmode="decimal" id="i8Eff" placeholder="مثال: 150000"></div>
+        <div class="zk-row"><label>معدل الضريبة ٪</label><input type="number" inputmode="decimal" id="i8Tax" placeholder="مثال: 20"></div>
+        <div class="zk-row"><label>الأرباح المبقاة الافتتاحية كما أعلنت سابقًا</label><input type="number" inputmode="decimal" id="i8RE" placeholder="مثال: 2000000"></div>
+        <button class="btn" id="i8Calc" style="width:100%;margin-top:6px">المعالجة والقيد</button>
+        <div id="i8Result"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ميزان المراجعة والقوائم -->
@@ -803,7 +924,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 6.0.0</p>
+      <p class="ver" id="verLine">الإصدار 6.1.0</p>
     </div>
   </section>
 
@@ -821,6 +942,6 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 <div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
 
 <script src="vendor/qrcode.min.js"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

@@ -1858,3 +1858,177 @@ $('#slCalc').onclick=()=>{
   $('#slResult').innerHTML=h;
 };
 addReportBar('slResult','calc-slb','البيع وإعادة الإيجار IFRS 16',()=>$('#slResult').innerText.trim()||null);
+
+/* ---------- v6.1: IAS 38 البحث والتطوير ---------- */
+$('#rdCalc').onclick=()=>{
+  const res=numVal('rdRes'),dev=numVal('rdDev'),life=numVal('rdLife');
+  if(res<=0&&dev<=0){$('#rdResult').innerHTML='<div class="zk-verdict">أدخل تكاليف البحث أو التطوير</div>';return;}
+  let h='<div class="res-box" style="margin-top:8px">';
+  if(res>0)h+='<div class="res-line"><span>تكاليف البحث (مصروف فوري)</span><b>'+fmt2(res)+' ريال</b></div>';
+  if(dev>0){
+    const am=life>0?dev/life:0;
+    h+='<div class="res-line"><span>تكاليف التطوير المرسملة (أصل غير ملموس)</span><b>'+fmt2(dev)+' ريال</b></div>';
+    if(life>0)h+='<div class="res-line"><span>الإهلاك السنوي (قسط ثابت)</span><b>'+fmt2(am)+' ريال</b></div>';
+  }
+  h+='</div><p class="src-list" style="margin-top:8px">القيود:<br>'+
+    (res>0?'من ح/ مصروف بحث '+fmt2(res)+' — إلى ح/ النقدية/الدائنون '+fmt2(res)+'<br>':'')+
+    (dev>0?'من ح/ أصول غير ملموسة — تكاليف تطوير '+fmt2(dev)+' — إلى ح/ النقدية/الدائنون '+fmt2(dev)+(life>0?'<br>سنويًا: من ح/ مصروف إهلاك '+fmt2(dev/life)+' — إلى ح/ مجمع إهلاك الأصول غير الملموسة '+fmt2(dev/life):''):'')+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IAS 38: كل تكاليف مرحلة البحث مصروف دائمًا لاستحالة إثبات منفعة مستقبلية. ولا تُرسمل تكاليف التطوير إلا باستيفاء المعايير الستة جميعًا: الجدوى الفنية للإتمام، والنية على الإتمام والاستخدام أو البيع، والقدرة على ذلك، وكيفية توليد منافع اقتصادية مستقبلية (سوق أو منفعة داخلية)، وتوافر الموارد الفنية والمالية، وإمكان قياس التكلفة باعتمادية. لا يجوز رسملة التدريب والإعلان وتكاليف البدء، والإهلاك يبدأ عند جاهزية الأصل للاستخدام ولا يُعاد رسملة مصروف سابق.</p>';
+  $('#rdResult').innerHTML=h;
+};
+addReportBar('rdResult','calc-rnd','البحث والتطوير IAS 38',()=>$('#rdResult').innerText.trim()||null);
+
+/* ---------- v6.1: IFRS 2 خيارات أسهم ---------- */
+$('#sbCalc').onclick=()=>{
+  const opts=numVal('sbOpts'),fv=numVal('sbFv'),vest=numVal('sbVest'),pct=numVal('sbPct')/100;
+  if(opts<=0||fv<=0||vest<=0){$('#sbResult').innerHTML='<div class="zk-verdict">أدخل عدد الخيارات والقيمة العادلة وفترة الاستحقاق</div>';return;}
+  const total=opts*fv*pct;
+  let rows='',prev=0;
+  for(let y=1;y<=Math.ceil(vest);y++){
+    const frac=Math.min(1,y/vest),cum=total*frac,exp=cum-prev;prev=cum;
+    rows+='<div class="res-line"><span>سنة '+arNum(y)+' — تراكمي '+fmt2(cum)+'</span><b>'+fmt2(exp)+' ريال</b></div>';
+  }
+  $('#sbResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>إجمالي تكلفة المنحة المتوقعة</span><b>'+fmt2(total)+' ريال</b></div>'+rows+'</div>'+
+    '<p class="src-list" style="margin-top:8px">قيد كل سنة:<br>من ح/ مصروف مكافآت مبنية على أسهم (مبلغ السنة)<br>إلى ح/ حقوق الملكية — احتياطي خيارات أسهم (بنفس المبلغ)</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IFRS 2: المنح المسددة بأسهم تُقاس بالقيمة العادلة لأدوات حقوق الملكية بتاريخ المنح ولا تُعاد قياسها بعده، وتوزع على فترة الاستحقاق مع تعديل تقدير عدد المستحق كل فترة (شروط الأداء السوقية لا تعدل التقدير). أما المسددة نقدًا فتُقاس كالتزام يُعاد قياسه بالعادلة في كل تاريخ تقارير حتى التسوية، والفرق في قائمة الدخل.</p>';
+};
+addReportBar('sbResult','calc-sbp','خيارات الأسهم IFRS 2',()=>$('#sbResult').innerText.trim()||null);
+
+/* ---------- v6.1: IAS 19 مزايا محددة ---------- */
+$('#dbCalc').onclick=()=>{
+  const open=numVal('dbOpen'),serv=numVal('dbServ'),rate=numVal('dbRate')/100,ben=numVal('dbBen'),act=numVal('dbAct'),assets=numVal('dbAsset');
+  if(open<=0){$('#dbResult').innerHTML='<div class="zk-verdict">أدخل التزام أول المدة</div>';return;}
+  const interest=open*rate, close=open+serv+interest-ben+act, net=close-assets;
+  $('#dbResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>الالتزام أول المدة</span><b>'+fmt2(open)+' ريال</b></div>'+
+    '<div class="res-line"><span>+ تكلفة الخدمة الحالية</span><b>'+fmt2(serv)+'</b></div>'+
+    '<div class="res-line"><span>+ تكلفة الفائدة ('+arNum(rate*100)+'٪)</span><b>'+fmt2(interest)+'</b></div>'+
+    '<div class="res-line"><span>− المنح المدفوعة</span><b>'+fmt2(ben)+'</b></div>'+
+    '<div class="res-line"><span>'+(act>=0?'+ خسائر اكتوارية':'− أرباح اكتوارية')+'</span><b>'+fmt2(Math.abs(act))+'</b></div>'+
+    '<div class="res-line"><span>الالتزام آخر المدة</span><b>'+fmt2(close)+' ريال</b></div>'+
+    '<div class="res-line"><span>− أصول الخطة بالقيمة العادلة</span><b>'+fmt2(assets)+'</b></div>'+
+    '<div class="res-line"><span>'+(net>=0?'صافي التزام مزايا محددة':'صافي أصل مزايا محددة')+'</span><b>'+fmt2(Math.abs(net))+' ريال</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">القيود:<br>من ح/ مصروف مزايا موظفين '+fmt2(serv+interest)+' — إلى ح/ التزام مزايا محددة '+fmt2(serv+interest)+'<br>من ح/ التزام مزايا محددة '+fmt2(ben)+' — إلى ح/ النقدية '+fmt2(ben)+'<br>'+
+    (act>=0?'من ح/ الدخل الشامل الآخر '+fmt2(act)+' — إلى ح/ التزام مزايا محددة '+fmt2(act):'من ح/ التزام مزايا محددة '+fmt2(-act)+' — إلى ح/ الدخل الشامل الآخر '+fmt2(-act))+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IAS 19: تكلفة الخدمة الحالية وصافي الفائدة في قائمة الدخل، أما إعادات القياس (الفروق الاكتوارية وعائد أصول الخطة الفعلي بخلاف الفائدة) ففي الدخل الشامل الآخر ولا تُرحَّل لقائمة الدخل لاحقًا. ويُخصم الالتزام بعائد سندات الشركات عالية الجودة بعملة ومدة الالتزام. هذا نموذج مبسط؛ التقييم الاكتواري الكامل يحتاج اختصاصي اكتواري (طريقة وحدة الائتمان المقدرة).</p>';
+};
+addReportBar('dbResult','calc-dbo','مزايا محددة IAS 19',()=>$('#dbResult').innerText.trim()||null);
+
+/* ---------- v6.1: IAS 21 فروق العملات ---------- */
+let fxKind='ar';
+$$('#calc-fxd .seg-b').forEach(b=>b.onclick=()=>{fxKind=b.dataset.t;$$('#calc-fxd .seg-b').forEach(x=>x.classList.toggle('active',x===b));});
+$('#fxdCalc').onclick=()=>{
+  const amt=numVal('fxAmt'),r0=numVal('fxR0'),r1=numVal('fxR1'),r2=numVal('fxR2');
+  if(amt<=0||r0<=0||r1<=0){$('#fxdResult').innerHTML='<div class="zk-verdict">أدخل المبلغ وسعري العملية والتقارير</div>';return;}
+  const v0=amt*r0,v1=amt*r1,d1=v1-v0;
+  const word=k=>fxKind==='ar'?(k>0?'ربح':'خسارة'):(k>0?'خسارة':'ربح');
+  const acct=fxKind==='ar'?'الذمم المدينة':'الذمم الدائنة';
+  let h='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>القيمة بتاريخ العملية</span><b>'+fmt2(v0)+' ريال</b></div>'+
+    '<div class="res-line"><span>القيمة بتاريخ التقارير (سعر الإقفال)</span><b>'+fmt2(v1)+' ريال</b></div>'+
+    '<div class="res-line"><span>'+word(d1)+' صرف عند التقارير</span><b>'+fmt2(Math.abs(d1))+' ريال</b></div>';
+  let ent=(d1>=0&&fxKind==='ar')||(d1<=0&&fxKind==='ap')
+    ?'من ح/ '+acct+' '+fmt2(Math.abs(d1))+' — إلى ح/ أرباح فروق عملات '+fmt2(Math.abs(d1))
+    :'من ح/ خسائر فروق عملات '+fmt2(Math.abs(d1))+' — إلى ح/ '+acct+' '+fmt2(Math.abs(d1));
+  if(r2>0){
+    const v2=amt*r2,d2=v2-v1;
+    h+='<div class="res-line"><span>القيمة عند التسوية</span><b>'+fmt2(v2)+' ريال</b></div>'+
+       '<div class="res-line"><span>'+word(d2)+' صرف عند التسوية</span><b>'+fmt2(Math.abs(d2))+' ريال</b></div>';
+    ent+='<br>'+(((d2>=0&&fxKind==='ar')||(d2<=0&&fxKind==='ap'))
+      ?'من ح/ '+acct+' '+fmt2(Math.abs(d2))+' — إلى ح/ أرباح فروق عملات '+fmt2(Math.abs(d2))
+      :'من ح/ خسائر فروق عملات '+fmt2(Math.abs(d2))+' — إلى ح/ '+acct+' '+fmt2(Math.abs(d2)));
+  }
+  h+='</div><p class="src-list" style="margin-top:8px">القيود:<br>'+ent+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IAS 21: تُقيد العملية مبدئيًا بسعر يومها. البنود النقدية (نقدية وذمم مدينة ودائنة وقروض) تُعاد ترجمتها بسعر الإقفال في كل تاريخ تقارير والفروق في قائمة الدخل؛ البنود غير النقدية بالتكلفة تبقى بسعر العملية، وغير النقدية بالقيمة العادلة تُترجم بسعر يوم التقييم. وتوجد معالجات خاصة لترجمة قوائم المنشآت الأجنبية (الفروق في الدخل الشامل الآخر).</p>';
+  $('#fxdResult').innerHTML=h;
+};
+addReportBar('fxdResult','calc-fxd','فروق العملات IAS 21',()=>$('#fxdResult').innerText.trim()||null);
+
+/* ---------- v6.1: IFRS 13 / IFRS 7 ---------- */
+$('#fvCalc').onclick=()=>{
+  const val=numVal('fvVal'),lvl=+$('#fvLvl').value;
+  if(val<=0){$('#fvResult').innerHTML='<div class="zk-verdict">أدخل القيمة العادلة المقاسة</div>';return;}
+  const names={1:'مستوى 1 — أسعار معلنة (غير معدلة) في أسواق نشطة لأصول أو التزامات مماثلة',2:'مستوى 2 — مدخلات ملحوظة مباشرة أو غير مباشرة غير أسعار المستوى 1',3:'مستوى 3 — مدخلات غير ملحوظة (نماذج داخلية وتقديرات)'};
+  let disc='<li>تصنيف كل قياس متكرر وغير متكرر ضمن مستويات الهرم، وسبب أي نقل بين المستويات وتوقيته.</li><li>تقنيات التقييم المستخدمة والمدخلات، وأي تغيير في التقنية وسببه.</li>';
+  if(lvl===3)disc+='<li>جدول حركة افتتاحي إلى ختامي للمستوى 3 (مشتريات ومبيعات وأرباح وخسائر محققة وغير محققة).</li><li>تحليل حساسية المدخلات غير الملحوظة الجوهرية، ووصف العلاقات بين المدخلات.</li><li>الأرباح والخسائر غير المحققة وموضع إثباتها في قائمة الدخل أو الدخل الشامل الآخر.</li>';
+  if(lvl===2)disc+='<li>وصف المدخلات الملحوظة المعتمدة (أسعار أصول مشابهة، منحنيات عوائد، أسعار صرف).</li>';
+  $('#fvResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>القيمة العادلة المقاسة</span><b>'+fmt2(val)+' ريال</b></div>'+
+    '<div class="res-line"><span>التصنيف في هرم القيمة العادلة</span><b>'+names[lvl]+'</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">إفصاحات IFRS 13 المطلوبة:</p><div class="guide-li">'+disc.split('</li>').filter(Boolean).map(s=>s.replace('<li>','')).join('</div><div class="guide-li">')+'</div>'+
+    '<p class="src-list" style="margin-top:6px">IFRS 7 (الأدوات المالية) يضيف: القيم الدفترية لكل فئة (بالتكلفة المطفأة / بالعادلة عبر الدخل / عبر الدخل الشامل)، وإفصاحات مخاطر الائتمان (التعريض الأقصى وجودة الضمانات والخسائر المتوقعة وفق IFRS 9)، ومخاطر السيولة (تحليل استحقاقات تعاقدية)، ومخاطر السوق (تحليل حساسية للفائدة والعملة والأسعار). ويُصنَّف القياس كله بأدنى مستوى جوهري لمدخلاته — وجود مدخل مستوى 3 جوهري يجعل القياس كله مستوى 3.</p>';
+};
+addReportBar('fvResult','calc-fvh','القيمة العادلة IFRS 13',()=>$('#fvResult').innerText.trim()||null);
+
+/* ---------- v6.1: IAS 33 ربحية السهم ---------- */
+$('#epCalc').onclick=()=>{
+  const profit=numVal('epProfit'),pref=numVal('epPref'),sh=numVal('epShares');
+  const opts=numVal('epOpts'),strike=numVal('epStrike'),mkt=numVal('epMkt');
+  const convInt=numVal('epConvInt'),convSh=numVal('epConvSh');
+  if(profit<=0||sh<=0){$('#epResult').innerHTML='<div class="zk-verdict">أدخل صافي الربح والمتوسط المرجح للأسهم</div>';return;}
+  const num0=profit-pref, basic=num0/sh;
+  let num1=num0, den1=sh, notes=[];
+  if(opts>0&&strike>0&&mkt>0){
+    if(mkt>strike){const inc=opts*(mkt-strike)/mkt;den1+=inc;notes.push('أسهم الخيارات المضافة (طريقة أسهم الخزينة): '+arNum(Math.round(inc*100)/100));}
+    else notes.push('الخيارات خارج النقد (سعر السوق أقل من التنفيذ) فلا تدخل المخففة — مضادة للتخفيف.');
+  }
+  if(convInt>0&&convSh>0){num1+=convInt;den1+=convSh;notes.push('السندات القابلة للتحويل: رد فائدة '+fmt2(convInt)+' بعد الضريبة وإضافة '+arNum(convSh)+' سهمًا.');}
+  const diluted=num1/den1;
+  if(diluted>basic)notes.push('الناتج المخفف أعلى من الأساسية — الأدوات مضادة للتخفيف وتُستبعد؛ تُعلن المخففة مساوية للأساسية.');
+  $('#epResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>ربحية السهم الأساسية</span><b>'+arNum((Math.round(basic*100)/100).toFixed(2))+' ريال</b></div>'+
+    '<div class="res-line"><span>= ('+fmt2(profit)+' − '+fmt2(pref)+') ÷ '+arNum(sh)+'</span><b></b></div>'+
+    '<div class="res-line"><span>ربحية السهم المخففة</span><b>'+arNum((Math.round(Math.min(diluted,basic)*100)/100).toFixed(2))+' ريال</b></div>'+
+    '<div class="res-line"><span>= '+fmt2(num1)+' ÷ '+arNum(den1)+'</span><b></b></div></div>'+
+    (notes.length?'<p class="src-list" style="margin-top:8px">'+notes.join('<br>')+'</p>':'')+
+    '<p class="src-list" style="margin-top:6px">وفق IAS 33: الأساسية = الربح العائد لحملة الأسهم العادية (بعد الممتازة) ÷ المتوسط المرجح لعدد الأسهم القائمة خلال الفترة. المخففة تفترض تحويل كل أداة مخففة محتملة: الخيارات بطريقة أسهم الخزينة (الجزء المجاني فقط يضاف)، والسندات القابلة للتحويل برد فائدتها بعد الضريبة وإضافة أسهمها. تُستبعد الأدوات المضادة للتخفيف، ويُعاد حساب الأسهم عن المنح المجانية والتجزئة بأثر رجعي.</p>';
+};
+addReportBar('epResult','calc-eps','ربحية السهم IAS 33',()=>$('#epResult').innerText.trim()||null);
+
+/* ---------- v6.1: IFRS 3 تجميع الأعمال ---------- */
+$('#bcNciMode').onchange=()=>{$('#bcNciFvRow').style.display=$('#bcNciMode').value==='fv'?'':'none';};
+$('#bcCalc').onclick=()=>{
+  const cons=numVal('bcCons'),net=numVal('bcNet'),pct=numVal('bcNciPct')/100,prev=numVal('bcPrev');
+  const mode=$('#bcNciMode').value,nci=mode==='fv'?numVal('bcNciFv'):net*pct;
+  if(cons<=0||net<=0){$('#bcResult').innerHTML='<div class="zk-verdict">أدخل المقابل وصافي الأصول المحددة</div>';return;}
+  const gw=cons+nci+prev-net;
+  let h='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>المقابل المنقول</span><b>'+fmt2(cons)+'</b></div>'+
+    '<div class="res-line"><span>+ حقوق الأقلية ('+(mode==='fv'?'بالقيمة العادلة':'بنسبة '+arNum(pct*100)+'٪ من الصافي')+')</span><b>'+fmt2(nci)+'</b></div>'+
+    (prev>0?'<div class="res-line"><span>+ حصة سابقة بالقيمة العادلة</span><b>'+fmt2(prev)+'</b></div>':'')+
+    '<div class="res-line"><span>− صافي الأصول المحددة بالعادلة</span><b>'+fmt2(net)+'</b></div>'+
+    (gw>=0
+      ?'<div class="res-line"><span>الشهرة</span><b>'+fmt2(gw)+' ريال</b></div>'
+      :'<div class="res-line"><span>ربح شراء بخس (في قائمة الدخل بعد إعادة المراجعة)</span><b>'+fmt2(-gw)+' ريال</b></div>')+'</div>'+
+    '<p class="src-list" style="margin-top:8px">القيد (في قوائم المشتري الموحدة):<br>من ح/ الأصول المحددة المقتناة (بالقيمة العادلة)'+(gw>=0?'<br>من ح/ الشهرة '+fmt2(gw):'')+'<br>إلى ح/ الالتزامات المنتقلة (بالقيمة العادلة)<br>إلى ح/ النقدية/المقابل '+fmt2(cons)+'<br>إلى ح/ حقوق الأقلية '+fmt2(nci)+(gw<0?'<br>إلى ح/ ربح شراء بخس '+fmt2(-gw):'')+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IFRS 3: تُقاس الأصول المحددة المقتناة والالتزامات المنتقلة بالقيمة العادلة بتاريخ الاستحواذ، والشهرة = المقابل + حقوق الأقلية + الحصة السابقة − صافي الأصول المحددة. يجوز قياس حقوق الأقلية لكل عملية على حدة بالعادلة أو بالحصة النسبية. تكاليف الاستحواذ (استشارات وعناية واجبة) مصروف عند حدوثها ولا تدخل في المقابل. وإذا سالبة الحسبة يعاد التحقق من القياس، فإن بقيت أُثبتت ربح شراء بخس في قائمة الدخل. الشهرة لا تُهلك بل تُختبر للهبوط سنويًا وفق IAS 36.</p>';
+  $('#bcResult').innerHTML=h;
+};
+addReportBar('bcResult','calc-bc','تجميع الأعمال IFRS 3',()=>$('#bcResult').innerText.trim()||null);
+
+/* ---------- v6.1: IAS 8 سياسات وأخطاء ---------- */
+$('#i8Calc').onclick=()=>{
+  const kind=$('#i8Kind').value,eff=numVal('i8Eff'),tax=numVal('i8Tax')/100,re=numVal('i8RE');
+  const afterTax=eff*(1-tax);
+  const kname={policy:'تغيير سياسة محاسبية',error:'تصحيح خطأ في فترة سابقة',est:'تغيير تقدير محاسبي'}[kind];
+  let h='';
+  if(kind==='est'){
+    h='<div class="res-box" style="margin-top:8px"><div class="res-line"><span>المعالجة</span><b>بأثر مستقبلي — لا تعديل للأرباح المبقاة الافتتاحية</b></div></div>'+
+      '<p class="src-list" style="margin-top:8px">يُعترف بأثر تغيير التقدير في قائمة دخل الفترة الحالية (وفترات مستقبلية إن كان التغيير يؤثر فيها)، دون إعادة عرض الأرقام المقارنة. يُفصح عن طبيعة التغيير ومقدار أثره على الفترة الحالية، وعن أثره المستقبلي ما لم يكن تقديره غير عملي.</p>';
+  }else{
+    const rest=re+afterTax;
+    h='<div class="res-box" style="margin-top:8px">'+
+      '<div class="res-line"><span>الأثر التراكمي قبل الضريبة</span><b>'+fmt2(eff)+' ريال</b></div>'+
+      '<div class="res-line"><span>الأثر الضريبي ('+arNum(tax*100)+'٪)</span><b>'+fmt2(eff*tax)+' ريال</b></div>'+
+      '<div class="res-line"><span>الأثر بعد الضريبة</span><b>'+fmt2(afterTax)+' ريال</b></div>'+
+      '<div class="res-line"><span>الأرباح المبقاة الافتتاحية بعد إعادة العرض</span><b>'+fmt2(rest)+' ريال</b></div></div>'+
+      '<p class="src-list" style="margin-top:8px">القيد (عند الافتتاح):<br>'+(afterTax>=0
+        ?'من ح/ البند المتأثر (أصل/التزام) '+fmt2(eff)+'<br>إلى ح/ الأرباح المبقاة '+fmt2(afterTax)+'<br>إلى ح/ ضريبة الدخل المؤجلة/المستحقة '+fmt2(eff*tax)
+        :'من ح/ الأرباح المبقاة '+fmt2(-afterTax)+'<br>من ح/ ضريبة الدخل المؤجلة/المستحقة '+fmt2(-eff*tax)+'<br>إلى ح/ البند المتأثر (أصل/التزام) '+fmt2(-eff))+'</p>'+
+      '<p class="src-list" style="margin-top:6px">تُعاد عرض الأرقام المقارنة لأقدم فترة معروضة عمليًا، ويُعرض عمود ثالث للمركز المالي الافتتاحي إذا كان للأثر تأثير جوهري عليه.</p>';
+  }
+  h+='<p class="src-list" style="margin-top:6px">وفق IAS 8: تغيير السياسة (اختياريًا لتحسين الاعتمادية أو إلزاميًا بمعيار جديد) وتصحيح الأخطاء الجوهرية يعالجان بأثر رجعي بتعديل الأرصدة الافتتاحية وإعادة عرض المقارنات. أما تغييرات التقدير (عمر إنتاجي، نسب تحصيل، قيم متبقية) فبأثر مستقبلي دون إعادة عرض. النوع: '+kname+'.</p>';
+  $('#i8Result').innerHTML=h;
+};
+addReportBar('i8Result','calc-ias8','IAS 8 سياسات وأخطاء',()=>$('#i8Result').innerText.trim()||null);
