@@ -1809,3 +1809,52 @@ $('#c7Calc').onclick=()=>{
 };
 addReportBar('c7Result','calc-cf7','التدفقات النقدية IAS 7',()=>$('#c7Result').innerText.trim()||null);
 addReportBar('lsResult','calc-lease','عقد الإيجار IFRS 16',()=>$('#lsResult').innerText.trim()||null);
+
+/* ---------- v6: IFRS 15 ضمانات ---------- */
+let wrType='ass';
+$$('#calc-warr .seg-b').forEach(b=>b.onclick=()=>{
+  wrType=b.dataset.t;
+  $$('#calc-warr .seg-b').forEach(x=>x.classList.toggle('active',x===b));
+  $('#wrAssRow').style.display=wrType==='ass'?'':'none';
+  $('#wrSrvRow').style.display=wrType==='srv'?'':'none';
+  $('#wrYrsRow').style.display=wrType==='srv'?'':'none';
+});
+$('#wrCalc').onclick=()=>{
+  if(wrType==='ass'){
+    const c=numVal('wrCost');
+    if(c<=0){$('#wrResult').innerHTML='<div class="zk-verdict">أدخل تكاليف الإصلاح المتوقعة</div>';return;}
+    $('#wrResult').innerHTML='<div class="res-box" style="margin-top:8px"><div class="res-line"><span>مخصص الضمان المطلوب</span><b>'+fmt2(c)+' ريال</b></div></div>'+
+      '<p class="src-list" style="margin-top:8px">ضمان التأكيد (assurance-type): يضمن أن المنتج مطابق للمواصفات المتفق عليها، فلا يُعد التزام أداء منفصلًا ويعالج بمخصص وفق IAS 37. القيد عند البيع:<br>من ح/ مصروف الضمان '+fmt2(c)+'<br>إلى ح/ مخصص الضمان '+fmt2(c)+'<br>وعند تنفيذ إصلاحات فعلية: من ح/ مخصص الضمان إلى ح/ النقدية/المخزون.</p>';
+  }else{
+    const p=numVal('wrPrice'),y=numVal('wrYrs');
+    if(p<=0||y<=0){$('#wrResult').innerHTML='<div class="zk-verdict">أدخل سعر الضمان ومدته</div>';return;}
+    const perYear=p/y;
+    $('#wrResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+      '<div class="res-line"><span>التزام تعاقدي مؤجل (يُعترف به إيرادًا على مدة الضمان)</span><b>'+fmt2(p)+' ريال</b></div>'+
+      '<div class="res-line"><span>إيراد كل سنة</span><b>'+fmt2(perYear)+' ريال</b></div></div>'+
+      '<p class="src-list" style="margin-top:8px">ضمان الخدمة (service-type): يقدم خدمة إضافية تتجاوز التأكيد، فيُعد التزام أداء منفصلًا، ويُخصص له جزء من سعر المعاملة ويؤجل. القيد عند البيع:<br>من ح/ النقدية '+fmt2(p)+'<br>إلى ح/ التزام تعاقدي — إيراد ضمان مؤجل '+fmt2(p)+'<br>وسنويًا: من ح/ التزام تعاقدي '+fmt2(perYear)+' إلى ح/ إيراد خدمة الضمان '+fmt2(perYear)+'</p>';
+  }
+};
+addReportBar('wrResult','calc-warr','ضمانات IFRS 15',()=>$('#wrResult').innerText.trim()||null);
+
+/* ---------- v6: IFRS 16 بيع وإعادة إيجار ---------- */
+$('#slCalc').onclick=()=>{
+  const carry=numVal('slCarry'),fv=numVal('slFv'),price=numVal('slPrice'),pv=numVal('slPv');
+  if(carry<=0||fv<=0||price<=0||pv<=0){$('#slResult').innerHTML='<div class="zk-verdict">أدخل كل الحقول</div>';return;}
+  if(pv>=fv){$('#slResult').innerHTML='<div class="zk-verdict">القيمة الحالية لدفعات إعادة الإيجار يجب أن تكون أقل من القيمة العادلة (وإلا لم تنتقل حقوق)</div>';return;}
+  const gainTotal=fv-carry;
+  const rouRetain=carry*pv/fv;
+  const gainRec=gainTotal*(fv-pv)/fv;
+  const diff=price-fv;
+  let h='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>إجمالي الربح (العادلة − الدفترية)</span><b>'+fmt2(gainTotal)+' ريال</b></div>'+
+    '<div class="res-line"><span>أصل حق الاستخدام المحتفظ به ('+fmt2(carry)+' × '+fmt2(pv)+'/'+fmt2(fv)+')</span><b>'+fmt2(rouRetain)+' ريال</b></div>'+
+    '<div class="res-line"><span>الربح المعترف به على الحقوق المنقولة فقط</span><b>'+fmt2(gainRec)+' ريال</b></div></div>';
+  if(Math.abs(diff)>0.005){
+    h+='<p class="src-list" style="margin-top:8px">سعر البيع '+(diff>0?'أعلى':'أقل')+' من القيمة العادلة بمقدار '+fmt2(Math.abs(diff))+' ريال: وفق IFRS 16 تُعدل الشروط غير السوقية — '+(diff>0?'الزيادة تعامل كتمويل إضافي (التزام مالي) وليست ربح بيع':'النقص يعامل كدفعة إيجار مقدمة')+' — وتُقاس عملية البيع بالقيمة العادلة.</p>';
+  }
+  h+='<p class="src-list" style="margin-top:8px">القيد (عند البيع بالقيمة العادلة):<br>من ح/ النقدية '+fmt2(fv)+'<br>من ح/ أصل حق الاستخدام '+fmt2(rouRetain)+'<br>إلى ح/ الأصل (القيمة الدفترية) '+fmt2(carry)+'<br>إلى ح/ التزام عقد إعادة الإيجار '+fmt2(pv)+'<br>إلى ح/ ربح بيع وإعادة إيجار '+fmt2(gainRec)+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IFRS 16: إذا كان نقل الأصل «بيعًا» وفق IFRS 15، يقيس البائع-المستأجر حق الاستخدام المحتفظ به بنسبة القيمة الدفترية، ويعترف بالربح على الحقوق المنقولة للمشتري فقط. وإن لم يكن النقل بيعًا، يبقى الأصل في دفاتره ويعامل المقبوض كتمويل (IFRS 9).</p>';
+  $('#slResult').innerHTML=h;
+};
+addReportBar('slResult','calc-slb','البيع وإعادة الإيجار IFRS 16',()=>$('#slResult').innerText.trim()||null);

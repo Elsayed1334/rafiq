@@ -103,6 +103,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="dtax"><span class="hs-ic">🧮</span><div><div class="hs-t">الضرائب المؤجلة — IAS 12</div><div class="hs-s">الفروق المؤقتة بين الدفترية والأساس الضريبي وأصل/التزام الضريبة</div></div></div>
       <div class="card home-sec calc-card" data-c="imp"><span class="hs-ic">🔍</span><div><div class="hs-t">اختبار هبوط القيمة — IAS 36</div><div class="hs-s">المبلغ القابل للاسترداد: الأعلى من العادلة ناقص البيع والقيمة الاستخدامية</div></div></div>
       <div class="card home-sec calc-card" data-c="cf7"><span class="hs-ic">💧</span><div><div class="hs-t">التدفقات النقدية — IAS 7</div><div class="hs-s">التشغيلية بالطريقة المباشرة وغير المباشرة جنبًا إلى جنب</div></div></div>
+      <div class="card home-sec calc-card" data-c="warr"><span class="hs-ic">📋</span><div><div class="hs-t">IFRS 15 — الخطوات الخمس والضمانات</div><div class="hs-s">نموذج الخطوات الخمس ومحاسبة ضمان التأكيد وضمان الخدمة بالقيود</div></div></div>
+      <div class="card home-sec calc-card" data-c="slb"><span class="hs-ic">🔄</span><div><div class="hs-t">البيع وإعادة الإيجار — IFRS 16</div><div class="hs-s">الربح المعترف به على الحقوق المنقولة فقط، مع القيود</div></div></div>
       <div class="card home-sec calc-card" data-c="zkt"><span class="hs-ic">🕌</span><div><div class="hs-t">زكاة المنشأة من الميزان</div><div class="hs-s">الوعاء الزكوي المبسط محسوبًا من ميزان المراجعة</div></div></div>
       <div class="card home-sec calc-card" data-c="loan"><span class="hs-ic">🏦</span><div><div class="hs-t">قروض وجدول سداد</div><div class="hs-s">القسط الشهري وجدول السداد الكامل بالفوائد</div></div></div>
     </div>
@@ -440,6 +442,36 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div class="zk-row"><label>التغير في الموردين (+ زيادة / − نقص)</label><input type="number" inputmode="decimal" id="c7DAp" placeholder="0"></div>
         <button class="btn" id="c7Calc" style="width:100%;margin-top:6px">أصدر الطريقتين</button>
         <div id="c7Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-warr" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">نموذج الخطوات الخمس — IFRS 15</div>
+        <p class="src-list" style="margin-bottom:4px">١) تحديد العقد مع العميل. ٢) تحديد التزامات الأداء في العقد. ٣) تحديد سعر المعاملة. ٤) تخصيص السعر على التزامات الأداء بنسبة أسعار البيع المستقلة. ٥) الاعتراف بالإيراد عند (أو أثناء) الوفاء بكل التزام أداء.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">محاسبة الضمانات</div>
+        <div class="seg"><button class="seg-b active" data-t="ass">ضمان تأكيد (جودة المنتج)</button><button class="seg-b" data-t="srv">ضمان خدمة (منفصل مدفوع)</button></div>
+        <div class="zk-row" id="wrAssRow"><label>تكاليف الإصلاح المتوقعة خلال فترة الضمان</label><input type="number" inputmode="decimal" id="wrCost" placeholder="مثال: 15000"></div>
+        <div class="zk-row" id="wrSrvRow" style="display:none"><label>سعر بيع الضمان المنفصل (أو حصته المخصصة من سعر المعاملة)</label><input type="number" inputmode="decimal" id="wrPrice" placeholder="مثال: 20000"></div>
+        <div class="zk-row" id="wrYrsRow" style="display:none"><label>مدة ضمان الخدمة (سنوات)</label><input type="number" inputmode="numeric" id="wrYrs" placeholder="مثال: 2"></div>
+        <button class="btn" id="wrCalc" style="width:100%;margin-top:6px">القيد المحاسبي</button>
+        <div id="wrResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-slb" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">البيع وإعادة الإيجار — IFRS 16</div>
+        <div class="zk-row"><label>القيمة الدفترية للأصل قبل البيع</label><input type="number" inputmode="decimal" id="slCarry" placeholder="مثال: 500000"></div>
+        <div class="zk-row"><label>القيمة العادلة للأصل</label><input type="number" inputmode="decimal" id="slFv" placeholder="مثال: 800000"></div>
+        <div class="zk-row"><label>سعر البيع الفعلي</label><input type="number" inputmode="decimal" id="slPrice" placeholder="مثال: 800000"></div>
+        <div class="zk-row"><label>القيمة الحالية لدفعات إعادة الإيجار</label><input type="number" inputmode="decimal" id="slPv" placeholder="مثال: 300000"></div>
+        <button class="btn" id="slCalc" style="width:100%;margin-top:6px">احسب والقيد</button>
+        <div id="slResult"></div>
       </div>
     </div>
 
