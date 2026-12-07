@@ -785,6 +785,7 @@ const TAXCAL=[
  {id:'zit',t:'إقرار الزكاة / ضريبة الدخل (سنوي)',d:'خلال ١٢٠ يومًا من نهاية السنة المالية (٣٠ أبريل لسنة تنتهي ٣١ ديسمبر)',
   dates:y=>[y+'-04-30']}
 ];
+function tcISO(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
 const tcGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_taxcal')||'{}')}catch(e){return{}}};
 const tcSave=o=>localStorage.setItem('rafiq_taxcal',JSON.stringify(o));
 function tcNext(item){
@@ -802,7 +803,7 @@ function tcNext(item){
   }
   cands.sort((a,b)=>a-b);
   for(const d of cands){
-    const key=item.id+'|'+d.toISOString().slice(0,10);
+    const key=item.id+'|'+tcISO(d);
     if(!done[key]&&d>=now)return {date:d,key};
   }
   return null;
@@ -811,7 +812,7 @@ function taxPending(){
   const over=[],soon=[];
   TAXCAL.forEach(it=>{
     const n=tcNext(it);if(!n)return;
-    const dl=daysLeft(n.date.toISOString().slice(0,10));
+    const dl=daysLeft(tcISO(n.date));
     if(dl<=3)over.push(it.t);else if(dl<=15)soon.push(it.t);
   });
   return {over,soon};
@@ -821,7 +822,7 @@ function renderTaxCal(){
   $('#taxCal').innerHTML=TAXCAL.map(it=>{
     const n=tcNext(it);
     if(!n)return '';
-    const iso=n.date.toISOString().slice(0,10),dl=daysLeft(iso);
+    const iso=tcISO(n.date),dl=daysLeft(iso);
     return '<div class="doc-card" style="align-items:center">'+
       '<div class="doc-info"><div class="doc-t">'+it.t+'</div>'+
       '<div class="doc-s">'+it.d+'</div>'+
