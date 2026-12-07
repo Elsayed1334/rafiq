@@ -119,6 +119,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="ias20"><span class="hs-ic">🏛️</span><div><div class="hs-t">المنح الحكومية — IAS 20</div><div class="hs-s">منح الأصول والدخل بالطريقتين، مع القيود</div></div></div>
       <div class="card home-sec calc-card" data-c="ias10"><span class="hs-ic">📅</span><div><div class="hs-t">الأحداث اللاحقة — IAS 10</div><div class="hs-s">تصنيف معدِّلة أو غير معدِّلة مع المعالجة والإفصاح</div></div></div>
       <div class="card home-sec calc-card" data-c="ratios"><span class="hs-ic">📊</span><div><div class="hs-t">النسب المالية مع التفسير</div><div class="hs-s">٩ نسب بفترتين للمقارنة مع تفسير نصي لكل نسبة</div></div></div>
+      <div class="card home-sec calc-card" data-c="vat"><span class="hs-ic">🧾</span><div><div class="hs-t">إقرار ض.ق.م الشهري</div><div class="hs-s">صناديق الإقرار من فواتير وثائقي ويدويًا، مع القيد وتاريخ الاستحقاق</div></div></div>
+      <div class="card home-sec calc-card" data-c="dl"><span class="hs-ic">⏰</span><div><div class="hs-t">تقويم المواعيد الضريبية <span class="nav-badge" id="dlBadge" style="display:none"></span></div><div class="hs-s">ض.ق.م والاستقطاع والتأمينات والزكاة — القادم أولًا مع تنبيه</div></div></div>
       <div class="card home-sec calc-card" data-c="zkt"><span class="hs-ic">🕌</span><div><div class="hs-t">زكاة المنشأة من الميزان</div><div class="hs-s">الوعاء الزكوي المبسط محسوبًا من ميزان المراجعة</div></div></div>
       <div class="card home-sec calc-card" data-c="loan"><span class="hs-ic">🏦</span><div><div class="hs-t">قروض وجدول سداد</div><div class="hs-s">القسط الشهري وجدول السداد الكامل بالفوائد</div></div></div>
     </div>
@@ -762,6 +764,38 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div id="raResult"></div>
       </div>
     </div>
+
+    <div class="calc-view" id="calc-vat" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">إقرار ضريبة القيمة المضافة الشهري</div>
+        <div class="zk-row"><label>شهر الإقرار</label><input type="month" id="vatMonth"></div>
+        <div class="zk-row"><label>إجمالي فواتير المبيعات للشهر (شاملة الضريبة، اتركها فارغة لسحبها من فواتير العملاء المحفوظة)</label><input type="number" inputmode="decimal" id="vatSalesAuto" placeholder="تلقائي من وثائقي"></div>
+        <div class="card-title" style="margin-top:6px">المبيعات</div>
+        <div class="zk-row"><label>مبيعات خاضعة لنسبة صفرية (صافي)</label><input type="number" inputmode="decimal" id="vatSZero" placeholder="0"></div>
+        <div class="zk-row"><label>مبيعات معفاة (صافي)</label><input type="number" inputmode="decimal" id="vatSEx" placeholder="0"></div>
+        <div class="zk-row"><label>تعديلات على المبيعات الخاضعة (+/− صافي)</label><input type="number" inputmode="decimal" id="vatSAdj" placeholder="0"></div>
+        <div class="card-title" style="margin-top:6px">المشتريات</div>
+        <div class="zk-row"><label>إجمالي فواتير المشتريات للشهر (شاملة الضريبة، اتركها فارغة لسحبها من فواتير الموردين)</label><input type="number" inputmode="decimal" id="vatPurAuto" placeholder="تلقائي من وثائقي"></div>
+        <div class="zk-row"><label>مشتريات خاضعة لنسبة صفرية أو معفاة (صافي)</label><input type="number" inputmode="decimal" id="vatPZero" placeholder="0"></div>
+        <div class="zk-row"><label>استيرادات خاضعة للضريبة عبر الحساب العكسي (صافي)</label><input type="number" inputmode="decimal" id="vatImp" placeholder="0"></div>
+        <div class="zk-row"><label>تعديلات على المشتريات الخاضعة (+/− صافي)</label><input type="number" inputmode="decimal" id="vatPAdj" placeholder="0"></div>
+        <button class="btn" id="vatCalc" style="width:100%;margin-top:6px">احسب الإقرار</button>
+        <div id="vatResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-dl" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">تقويم المواعيد الضريبية والتأمينات</div>
+        <div class="zk-row"><label>دورية إقرار ض.ق.م</label>
+          <select id="dlVatFreq"><option value="m">شهري (إيرادات تتجاوز 40 مليون)</option><option value="q">ربع سنوي</option></select></div>
+        <div class="zk-row"><label>نهاية السنة المالية (شهر-يوم)</label><input type="text" id="dlFyEnd" placeholder="12-31" value="12-31"></div>
+        <button class="btn" id="dlCalc" style="width:100%;margin-top:6px">اعرض المواعيد القادمة</button>
+        <div id="dlResult"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ميزان المراجعة والقوائم -->
@@ -772,8 +806,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="tb-form">
         <input type="date" id="jeDate">
         <div class="tb-nums">
-          <input type="text" id="jeDrName" placeholder="حساب مدين (من ح/)">
-          <input type="text" id="jeCrName" placeholder="حساب دائن (إلى ح/)">
+          <input type="text" id="jeDrName" list="coaData" placeholder="حساب مدين (من ح/)">
+          <input type="text" id="jeCrName" list="coaData" placeholder="حساب دائن (إلى ح/)">
         </div>
         <div class="tb-nums">
           <select id="jeDrCls"></select>
@@ -802,7 +836,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card-title">ميزان المراجعة</div>
       <p class="src-list">أضف حسابات ميزان المراجعة، وسيُصدر التطبيق منها قوائم الدخل والمركز المالي والتغير في حقوق الملكية والتدفقات النقدية المبسطة. تُحفظ البيانات على جهازك فقط.</p>
       <div class="tb-form">
-        <input type="text" id="tbName" placeholder="اسم الحساب (مثال: النقدية بالصندوق)">
+        <input type="text" id="tbName" list="coaData" placeholder="اسم الحساب (مثال: النقدية بالصندوق)">
         <select id="tbCls"></select>
         <div class="tb-nums">
           <input type="number" inputmode="decimal" id="tbDr" placeholder="مدين">
@@ -815,6 +849,14 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <button class="btn ghost" id="tbClear">مسح الكل</button>
       </div>
     </div>
+        <div class="card">
+      <div class="card-title">استيراد ميزان المراجعة من Excel / CSV</div>
+      <p class="src-list">ملف بثلاثة أعمدة: اسم الحساب، مدين، دائن (بعناوين عربية أو إنجليزية أو بدون). بعد الاستيراد تُصدر القوائم تلقائيًا.</p>
+      <input type="file" id="tbImpFile" accept=".xlsx,.xls,.csv,.txt" style="width:100%;margin-bottom:6px">
+      <button class="btn" id="tbImpBtn" style="width:100%">قراءة الملف ومعاينته</button>
+      <div id="tbImpPrev"></div>
+      <datalist id="coaData"></datalist>
+    </div>
     <div class="card" id="tbTableCard" style="display:none">
       <div class="card-title">الحسابات المدخلة</div>
       <div id="tbTable"></div>
@@ -822,6 +864,16 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <button class="btn" id="tbMake" style="width:100%;margin-top:10px">إصدار القوائم المالية</button>
     </div>
 
+        <div class="card">
+      <div class="card-title">دليل الحسابات</div>
+      <p class="src-list">دليل جاهز قابل للتعديل والإضافة — يقترح أسماء الحسابات في القيود والميزان.</p>
+      <div class="tb-form">
+        <div class="tb-nums"><input type="text" id="coaCode" placeholder="الكود"><input type="text" id="coaName" placeholder="اسم الحساب"></div>
+        <select id="coaCls"></select>
+        <button class="btn" id="coaAdd" style="width:100%">إضافة الحساب</button>
+      </div>
+      <div id="coaList"></div>
+    </div>
     <div id="stmtWrap" style="display:none">
       <div class="card">
         <div class="card-title">بيانات إضافية للتدفقات النقدية</div>
@@ -895,6 +947,15 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
   <!-- أدوات -->
   <section class="view" id="view-tools">
     <div id="toolsListWrap">
+      <div class="card" id="coCard">
+        <div class="card-title">الشركات (أكثر من منشأة بنفس التطبيق)</div>
+        <p class="src-list">النشطة الآن: <b id="coActiveName"></b>. لكل شركة بياناتها المنفصلة كاملة: ميزان وقيود وفواتير ورواتب وأصول.</p>
+        <div class="tb-form">
+          <input type="text" id="coName" placeholder="اسم الشركة الجديدة">
+          <button class="btn" id="coAdd" style="width:100%">إضافة والتبديل إليها</button>
+        </div>
+        <div id="coList"></div>
+      </div>
       <div class="card home-sec tool-card" data-tl="cust"><span class="hs-ic">🤝</span><div><div class="hs-t">العملاء والموردون</div><div class="hs-s">فواتير، أعمار ذمم، ومتابعة تحصيل</div></div></div>
       <div class="card home-sec tool-card" data-tl="tpl"><span class="hs-ic">📄</span><div><div class="hs-t">قوالب جاهزة</div><div class="hs-s">عرض سعر، سند قبض وصرف، خطاب تذكير — قابلة للطباعة</div></div></div>
       <div class="card home-sec tool-card" data-tl="audit"><span class="hs-ic">🔍</span><div><div class="hs-t">قوائم المراجعة الداخلية</div><div class="hs-s">جرد، نقدية، مشتريات — بنود جاهزة تشطبها</div></div></div>

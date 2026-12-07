@@ -2,6 +2,12 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const arNum=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const numVal=id=>{const v=parseFloat($(id.startsWith('#')?id:'#'+id).value);return isNaN(v)?0:v;};
+
+/* تعدد الشركات: مفاتيح بيانات المنشأة تُحفظ باسم الشركة النشطة */
+const CO_KEYS=['rafiq_tb','rafiq_journal','rafiq_ledger','rafiq_docs','rafiq_payroll','rafiq_taxcal','rafiq_budget','rafiq_parties','rafiq_inv','rafiq_company','rafiq_assets','rafiq_months','rafiq_audit','rafiq_coa'];
+const coActiveId=()=>localStorage.getItem('rafiq_active_co')||'default';
+const coKey=k=>(CO_KEYS.indexOf(k)>=0&&coActiveId()!=='default')?'rafiq_co_'+coActiveId()+'__'+k:k;
+const LS={getItem:k=>localStorage.getItem(coKey(k)),setItem:(k,v)=>localStorage.setItem(coKey(k),v)};
 const fmt=n=>arNum(Math.round(n).toLocaleString('en-US'))+' ريال';
 const fmt2=n=>arNum((Math.round(n*100)/100).toLocaleString('en-US'));
 
@@ -354,8 +360,8 @@ const TBCLS=[
 ];
 $('#tbCls').innerHTML=TBCLS.map((c,i)=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('');
 
-const tbGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_tb')||'[]')}catch(e){return[]}};
-const tbSave=r=>localStorage.setItem('rafiq_tb',JSON.stringify(r));
+const tbGet=()=>{try{return JSON.parse(LS.getItem('rafiq_tb')||'[]')}catch(e){return[]}};
+const tbSave=r=>LS.setItem('rafiq_tb',JSON.stringify(r));
 
 function renderTb(){
   const rows=tbGet();
@@ -506,8 +512,8 @@ renderTb();
 const DCTYPES={iqama:['🪪','إقامة'],cr:['📋','سجل تجاري'],license:['🏪','رخصة بلدية / تجارية'],
   pro:['🎓','رخصة مهنية'],med:['🩺','تأمين طبي'],gosi:['🛡️','التأمينات الاجتماعية'],
   zatca:['🧾','شهادة زكاة / ضريبة'],passport:['🛂','جواز سفر'],other:['📄','أخرى']};
-const dcGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_docs')||'[]')}catch(e){return[]}};
-const dcSave=r=>localStorage.setItem('rafiq_docs',JSON.stringify(r));
+const dcGet=()=>{try{return JSON.parse(LS.getItem('rafiq_docs')||'[]')}catch(e){return[]}};
+const dcSave=r=>LS.setItem('rafiq_docs',JSON.stringify(r));
 let dcImgData=null;
 
 $('#dcImg').onchange=e=>{
@@ -753,8 +759,8 @@ $('#rcCalc').onclick=()=>{
 };
 
 /* ---------- v2: الرواتب ---------- */
-const prGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_payroll')||'[]')}catch(e){return[]}};
-const prSave=r=>localStorage.setItem('rafiq_payroll',JSON.stringify(r));
+const prGet=()=>{try{return JSON.parse(LS.getItem('rafiq_payroll')||'[]')}catch(e){return[]}};
+const prSave=r=>LS.setItem('rafiq_payroll',JSON.stringify(r));
 function prRow(o){
   const gosiBase=Math.min(o.basic+o.hous,45000);
   const emp=+(gosiBase*0.0975).toFixed(2), er=+(gosiBase*0.1175).toFixed(2);
@@ -821,8 +827,8 @@ const TAXCAL=[
   dates:y=>[y+'-04-30']}
 ];
 function tcISO(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
-const tcGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_taxcal')||'{}')}catch(e){return{}}};
-const tcSave=o=>localStorage.setItem('rafiq_taxcal',JSON.stringify(o));
+const tcGet=()=>{try{return JSON.parse(LS.getItem('rafiq_taxcal')||'{}')}catch(e){return{}}};
+const tcSave=o=>LS.setItem('rafiq_taxcal',JSON.stringify(o));
 function tcNext(item){
   const done=tcGet();
   const now=new Date();now.setHours(0,0,0,0);
@@ -917,8 +923,8 @@ $('#inMake').onclick=()=>{
 };
 
 /* ---------- v2: قيد يومية سريع ---------- */
-const jeGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_journal')||'[]')}catch(e){return[]}};
-const jeSave=r=>localStorage.setItem('rafiq_journal',JSON.stringify(r));
+const jeGet=()=>{try{return JSON.parse(LS.getItem('rafiq_journal')||'[]')}catch(e){return[]}};
+const jeSave=r=>LS.setItem('rafiq_journal',JSON.stringify(r));
 const clsOpts=TBCLS.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('');
 $('#jeDrCls').innerHTML=clsOpts;$('#jeCrCls').innerHTML=clsOpts;
 $('#jeCrCls').value='rev';
@@ -967,8 +973,8 @@ renderJe();
 renderDocAlerts();
 
 /* ---------- v3: دفتر الأستاذ وكشف الحساب ---------- */
-const lgGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_ledger')||'[]')}catch(e){return[]}};
-const lgSave=r=>localStorage.setItem('rafiq_ledger',JSON.stringify(r));
+const lgGet=()=>{try{return JSON.parse(LS.getItem('rafiq_ledger')||'[]')}catch(e){return[]}};
+const lgSave=r=>LS.setItem('rafiq_ledger',JSON.stringify(r));
 function renderLgAccs(){
   const names=[...new Set(lgGet().flatMap(e=>[e.drName,e.crName]))];
   $('#lgAcc').innerHTML=names.length?names.map(n=>'<option>'+n+'</option>').join(''):'<option value="">لا قيود مرحّلة بعد</option>';
@@ -990,8 +996,8 @@ $('#lgShow').onclick=()=>{
 renderLgAccs();
 
 /* ---------- v3: الموازنة مقابل الفعلي ---------- */
-const bgGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_budget')||'{}')}catch(e){return{}}};
-const bgSave=o=>localStorage.setItem('rafiq_budget',JSON.stringify(o));
+const bgGet=()=>{try{return JSON.parse(LS.getItem('rafiq_budget')||'{}')}catch(e){return{}}};
+const bgSave=o=>LS.setItem('rafiq_budget',JSON.stringify(o));
 function stmtBg(s){
   const a=s.a,bg=bgGet();
   const items=[
@@ -1085,10 +1091,10 @@ $('#lnCalc').onclick=()=>{
 };
 
 /* ---------- v3: العملاء والموردون وأعمار الذمم ---------- */
-const cuGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_parties')||'[]')}catch(e){return[]}};
-const cuSave=r=>localStorage.setItem('rafiq_parties',JSON.stringify(r));
-const ciGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_inv')||'[]')}catch(e){return[]}};
-const ciSave=r=>localStorage.setItem('rafiq_inv',JSON.stringify(r));
+const cuGet=()=>{try{return JSON.parse(LS.getItem('rafiq_parties')||'[]')}catch(e){return[]}};
+const cuSave=r=>LS.setItem('rafiq_parties',JSON.stringify(r));
+const ciGet=()=>{try{return JSON.parse(LS.getItem('rafiq_inv')||'[]')}catch(e){return[]}};
+const ciSave=r=>LS.setItem('rafiq_inv',JSON.stringify(r));
 let cuType='cust', cuSel=null;
 $$('#tool-cust .seg-b').forEach(b=>b.onclick=()=>{
   cuType=b.dataset.t;
@@ -1171,8 +1177,8 @@ $('#ciAdd').onclick=()=>{
 renderCu();
 
 /* ---------- v3: القوالب الجاهزة وبيانات المنشأة ---------- */
-const coGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_company')||'{}')}catch(e){return{}}};
-const coSave=o=>localStorage.setItem('rafiq_company',JSON.stringify(o));
+const coGet=()=>{try{return JSON.parse(LS.getItem('rafiq_company')||'{}')}catch(e){return{}}};
+const coSave=o=>LS.setItem('rafiq_company',JSON.stringify(o));
 (function(){const c=coGet();['coName','coVat','coCr','coAddr'].forEach(id=>{$('#'+id).value=c[id]||'';});if(c.coLogo)$('#coLogoPrev').innerHTML='<img src="'+c.coLogo+'" style="max-height:56px;border-radius:8px">';})();
 $('#coSave').onclick=()=>{
   const c=coGet();['coName','coVat','coCr','coAddr'].forEach(id=>c[id]=$('#'+id).value.trim());
@@ -1297,8 +1303,8 @@ const AUDIT={
  purch:['مطابقة فواتير الشراء مع أوامر الشراء ومحاضر الاستلام','مراجعة اعتماد فواتير الموردين من المخولين','التأكد من تسجيل ضريبة المدخلات على مشتريات تستحقها فقط','مطابقة كشوف حسابات الموردين مع الأرصدة الدفترية','مراجعة مرتجعات المشتريات وإشعارات الدائن','فحص مشتريات آخر الفترة (الفصل الزمني cutoff)']
 };
 let auType='inv';
-const auGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_audit')||'{}')}catch(e){return{}}};
-const auSave=o=>localStorage.setItem('rafiq_audit',JSON.stringify(o));
+const auGet=()=>{try{return JSON.parse(LS.getItem('rafiq_audit')||'{}')}catch(e){return{}}};
+const auSave=o=>LS.setItem('rafiq_audit',JSON.stringify(o));
 function renderAu(){
   const done=auGet()[auType]||[];
   const items=AUDIT[auType];
@@ -1323,8 +1329,8 @@ $('#auReset').onclick=()=>{const o=auGet();o[auType]=[];auSave(o);renderAu();};
 renderAu();
 
 /* ---------- v3: سجل الأصول الثابتة ---------- */
-const faGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_assets')||'[]')}catch(e){return[]}};
-const faSave=r=>localStorage.setItem('rafiq_assets',JSON.stringify(r));
+const faGet=()=>{try{return JSON.parse(LS.getItem('rafiq_assets')||'[]')}catch(e){return[]}};
+const faSave=r=>LS.setItem('rafiq_assets',JSON.stringify(r));
 $('#faAdd').onclick=()=>{
   const name=$('#faName').value.trim(),cost=numVal('faCost'),salv=numVal('faSalv'),life=numVal('faLife');
   if(!name||cost<=0||life<=0){alert('أدخل اسم الأصل والتكلفة والعمر');return;}
@@ -1357,8 +1363,8 @@ function renderFa(){
 renderFa();
 
 /* ---------- v3: تحليل الأشهر ---------- */
-const moGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_months')||'[]')}catch(e){return[]}};
-const moSave=r=>localStorage.setItem('rafiq_months',JSON.stringify(r));
+const moGet=()=>{try{return JSON.parse(LS.getItem('rafiq_months')||'[]')}catch(e){return[]}};
+const moSave=r=>LS.setItem('rafiq_months',JSON.stringify(r));
 $('#moAdd').onclick=()=>{
   const lbl=$('#moLbl').value.trim();
   if(!lbl){$('#moLbl').focus();return;}
@@ -1396,7 +1402,7 @@ renderMo();
 const BKKEYS=['rafiq_tb','rafiq_journal','rafiq_ledger','rafiq_docs','rafiq_payroll','rafiq_taxcal','rafiq_budget','rafiq_parties','rafiq_inv','rafiq_company','rafiq_assets','rafiq_months','rafiq_audit'];
 $('#bkExport').onclick=()=>{
   const data={app:'rafiq-backup',ver:3,date:new Date().toISOString()};
-  BKKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null){try{data[k]=JSON.parse(v)}catch(e){}}});
+  BKKEYS.forEach(k=>{const v=LS.getItem(k);if(v!==null){try{data[k]=JSON.parse(v)}catch(e){}}});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   a.download='rafiq-backup-'+new Date().toISOString().slice(0,10)+'.json';
@@ -1411,7 +1417,7 @@ $('#bkFile').onchange=e=>{
       const data=JSON.parse(rd.result);
       if(data.app!=='rafiq-backup')throw new Error('bad');
       if(!confirm('استبدال كل البيانات الحالية بالنسخة الاحتياطية بتاريخ '+arNum((data.date||'').slice(0,10))+'؟'))return;
-      BKKEYS.forEach(k=>{if(data[k]!==undefined)localStorage.setItem(k,JSON.stringify(data[k]));});
+      BKKEYS.forEach(k=>{if(data[k]!==undefined)LS.setItem(k,JSON.stringify(data[k]));});
       location.reload();
     }catch(err){
       $('#bkMsg').innerHTML='<p class="src-list" style="color:var(--bad);margin-top:8px">الملف ليس نسخة احتياطية صالحة من التطبيق.</p>';
@@ -1517,12 +1523,12 @@ $('#quizBack').onclick=()=>{$('#quizDetail').style.display='none';$('#guidesList
 
 /* ---------- v4: الوضع النهاري/الليلي ---------- */
 function applyTheme(){
-  const t=localStorage.getItem('rafiq_theme')||'dark';
+  const t=LS.getItem('rafiq_theme')||'dark';
   document.body.classList.toggle('light',t==='light');
   $('#themeBtn').textContent=t==='light'?'🌙':'🌞';
 }
 $('#themeBtn').onclick=()=>{
-  localStorage.setItem('rafiq_theme',document.body.classList.contains('light')?'dark':'light');
+  LS.setItem('rafiq_theme',document.body.classList.contains('light')?'dark':'light');
   applyTheme();
 };
 applyTheme();
@@ -1590,7 +1596,7 @@ $('#cfOci').oninput=()=>{if(curStmt==='is')renderStmt();};
 
 /* ---------- v5: محول العملات بأسعار حية ---------- */
 const FX_CURS=[['SAR','ريال سعودي'],['USD','دولار أمريكي'],['EUR','يورو'],['GBP','جنيه إسترليني'],['AED','درهم إماراتي'],['KWD','دينار كويتي'],['BHD','دينار بحريني'],['QAR','ريال قطري'],['OMR','ريال عماني'],['EGP','جنيه مصري'],['JOD','دينار أردني'],['INR','روبية هندية'],['PKR','روبية باكستانية'],['PHP','بيزو فلبيني'],['CNY','يوان صيني'],['JPY','ين ياباني'],['TRY','ليرة تركية'],['CHF','فرنك سويسري'],['CAD','دولار كندي'],['AUD','دولار أسترالي']];
-const fxGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_fx')||'null')}catch(e){return null}};
+const fxGet=()=>{try{return JSON.parse(LS.getItem('rafiq_fx')||'null')}catch(e){return null}};
 (function(){
   const opts=FX_CURS.map(([c,n])=>'<option value="'+c+'">'+c+' — '+n+'</option>').join('');
   $('#fxFrom').innerHTML=opts;$('#fxTo').innerHTML=opts;
@@ -1603,7 +1609,7 @@ async function fxLoad(force){
     if(!r.ok)throw 0;
     const j=await r.json();
     if(!j||!j.rates||!j.rates.SAR)throw 0;
-    localStorage.setItem('rafiq_fx',JSON.stringify({rates:j.rates,time:j.time_last_update_utc||''}));
+    LS.setItem('rafiq_fx',JSON.stringify({rates:j.rates,time:j.time_last_update_utc||''}));
     note.textContent='أسعار محدثة الآن بتاريخ '+arNum(j.time_last_update_utc||'')+' — المصدر: open.er-api.com (تحديث يومي)';
     note.style.color='var(--ok)';
     return true;
@@ -2195,3 +2201,287 @@ $('#raCalc').onclick=()=>{
     '<p class="src-list" style="margin-top:6px">القراءة مع المقارنة: ▲/▼ تعكس اتجاه الفترة الحالية عن السابقة. التفسير قواعد استرشادية عامة ويختلف المعيار المقبول باختلاف القطاع؛ قارن أيضًا بمتوسط النشاط. النسب المحسوبة على أرقامك المدخلة كما هي.</p>';
 };
 addReportBar('raResult','calc-ratios','النسب المالية',()=>$('#raResult').innerText.trim()||null);
+
+/* ---------- v7.1: استيراد ميزان المراجعة من Excel/CSV ---------- */
+function guessCls(name){
+  const n=name||'';
+  const m=[
+    [/نقد|صندوق|بنك/,'cash'],[/عميل|مدينون|ذمم مدينة/,'ar'],[/مخزون|بضاعة/,'inv'],
+    [/مقدم|مدفوع مقدما|أصول متداولة أخرى/,'prepaid'],[/أصل ثابت|عقار|مبنى|آلات|معدات|أثاث|سيارات|أراضي/,'fa'],
+    [/مجمع إهلاك|إهلاك متراكم/,'accdep'],[/مورد|دائنون|ذمم دائنة/,'ap'],
+    [/مستحق|مخصص|ضريبة|زكاة|تأمينات|خصوم متداولة/,'accrued'],[/قرض|سندات|تمويل|طويل/,'loan'],
+    [/رأس المال|راس المال/,'capital'],[/أرباح مرحلة|مرحلة/,'retained'],[/مسحوبات|جاري/,'draw'],
+    [/إيراد|مبيعات|دخل النشاط/,'rev'],[/تكلفة|بضاعة مباعة/,'cogs'],
+    [/راتب|رواتب|إيجار|كهرب|مصروف|مصاريف/,'exp'],[/إيرادات أخرى|دخل آخر/,'otherrev']
+  ];
+  for(const [re,c] of m) if(re.test(n)) return c;
+  return 'exp';
+}
+let impRows=[];
+$('#tbImpBtn').onclick=()=>{
+  const f=$('#tbImpFile').files[0];
+  if(!f){alert('اختر ملف Excel أو CSV أولًا');return;}
+  const done=rows=>{
+    rows=rows.filter(r=>r.length&&r.some(c=>String(c).trim()!==''));
+    // ابحث عن صف العناوين
+    let hi=rows.findIndex(r=>r.some(c=>/حساب|account/i.test(String(c))));
+    let nameCol=0,drCol=1,crCol=2,start=0;
+    if(hi>=0){
+      const h=rows[hi].map(c=>String(c).trim());
+      const fi=re=>h.findIndex(c=>re.test(c));
+      nameCol=fi(/حساب|account|البيان|اسم/i); if(nameCol<0)nameCol=0;
+      drCol=fi(/مدين|debit/i); crCol=fi(/دائن|credit/i);
+      if(drCol<0)drCol=nameCol+1; if(crCol<0)crCol=nameCol+2;
+      start=hi+1;
+    }
+    impRows=[];
+    for(let i=start;i<rows.length;i++){
+      const r=rows[i],name=String(r[nameCol]||'').trim();
+      if(!name)continue;
+      let dr=parseFloat(String(r[drCol]).replace(/[,٬]/g,''))||0;
+      let cr=parseFloat(String(r[crCol]).replace(/[,٬]/g,''))||0;
+      if(/إجمالي|total/i.test(name))continue;
+      impRows.push({name,cls:guessCls(name),dr,cr});
+    }
+    if(!impRows.length){$('#tbImpPrev').innerHTML='<div class="zk-verdict">لم أجد صفوف حسابات في الملف — تأكد أن الأعمدة: الحساب، مدين، دائن</div>';return;}
+    $('#tbImpPrev').innerHTML='<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>الحساب</th><th>التصنيف</th><th>مدين</th><th>دائن</th></tr>'+
+      impRows.map((r,i)=>'<tr><td>'+r.name+'</td><td><select data-imp="'+i+'" class="imp-cls">'+TBCLS.map(c=>'<option value="'+c[0]+'"'+(c[0]===r.cls?' selected':'')+'>'+c[1]+'</option>').join('')+'</select></td><td>'+fmt2(r.dr)+'</td><td>'+fmt2(r.cr)+'</td></tr>').join('')+
+      '</table></div><button class="btn" id="tbImpGo" style="width:100%;margin-top:8px">استيراد '+arNum(impRows.length)+' حسابًا وإصدار القوائم</button>';
+    $$('.imp-cls').forEach(s=>s.onchange=()=>{impRows[+s.dataset.imp].cls=s.value;});
+    $('#tbImpGo').onclick=()=>{
+      if(tbGet().length&&!confirm('استبدال حسابات الميزان الحالية بالمستوردة؟'))return;
+      tbSave(impRows.map(r=>({name:r.name,cls:r.cls,dr:r.dr,cr:r.cr})));
+      renderTb();
+      $('#tbImpPrev').innerHTML='';$('#tbImpFile').value='';
+      const mk=$('#tbMake');if(mk)mk.click();
+      showView('tb');
+      window.scrollTo(0,0);
+    };
+  };
+  const rd=new FileReader();
+  if(/\.(csv|txt)$/i.test(f.name)){
+    rd.onload=()=>{
+      const txt=rd.result;
+      const delim=(txt.slice(0,2000).match(/;/g)||[]).length>(txt.slice(0,2000).match(/,/g)||[]).length?';':',';
+      done(txt.split(/\r?\n/).map(l=>l.split(delim).map(c=>c.replace(/^"|"$/g,'').trim())));
+    };
+    rd.readAsText(f,'utf-8');
+  }else{
+    rd.onload=()=>{
+      try{
+        const wb=XLSX.read(rd.result,{type:'array'});
+        const ws=wb.Sheets[wb.SheetNames[0]];
+        done(XLSX.utils.sheet_to_json(ws,{header:1,raw:true}));
+      }catch(e){alert('تعذر قراءة الملف: '+e.message);}
+    };
+    rd.readAsArrayBuffer(f);
+  }
+};
+
+/* ---------- v7.1: دليل الحسابات ---------- */
+const coaGet=()=>{try{return JSON.parse(localStorage.getItem('rafiq_coa')||'[]')}catch(e){return[]}};
+const coaSave=r=>localStorage.setItem('rafiq_coa',JSON.stringify(r));
+const COA_SEED=[
+  ['1010','النقدية بالصندوق','cash'],['1020','النقدية لدى البنك','cash'],
+  ['1100','العملاء (ذمم مدينة)','ar'],['1200','المخزون','inv'],['1300','مصروفات مدفوعة مقدمًا','prepaid'],
+  ['1500','الأصول الثابتة','fa'],['1590','مجمع إهلاك الأصول','accdep'],
+  ['2010','الموردون (ذمم دائنة)','ap'],['2020','مصروفات مستحقة','accrued'],['2030','ض.ق.م مستحقة السداد','accrued'],
+  ['2100','قروض طويلة الأجل','loan'],
+  ['3010','رأس المال','capital'],['3020','أرباح مرحلة','retained'],['3030','مسحوبات / جاري المالك','draw'],
+  ['4010','إيرادات النشاط','rev'],['4900','إيرادات أخرى','otherrev'],
+  ['5010','تكلفة المبيعات','cogs'],['5100','رواتب وأجور','exp'],['5200','إيجارات','exp'],['5300','مصاريف عمومية وإدارية','exp'],['5900','مصروفات أخرى','otherexp']
+];
+let coaEdit=-1;
+function renderCoa(){
+  let r=coaGet();
+  if(!r.length){r=COA_SEED.map((a,i)=>({id:i+1,code:a[0],name:a[1],cls:a[2]}));coaSave(r);}
+  $('#coaList').innerHTML='<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>الكود</th><th>الحساب</th><th>التصنيف</th><th></th></tr>'+
+    r.map((a,i)=>{
+      const cls=TBCLS.find(c=>c[0]===a.cls);
+      return '<tr><td>'+arNum(a.code)+'</td><td>'+a.name+'</td><td>'+(cls?cls[1]:a.cls)+'</td>'+
+        '<td><button class="tb-row-del" data-coaed="'+i+'">✏️</button> <button class="tb-row-del" data-coadel="'+i+'">✕</button></td></tr>';
+    }).join('')+'</table></div>';
+  $('#coaData').innerHTML=r.map(a=>'<option value="'+a.name+'"></option>').join('');
+  $$('[data-coaed]').forEach(b=>b.onclick=()=>{
+    coaEdit=+b.dataset.coaed;const a=coaGet()[coaEdit];
+    $('#coaCode').value=a.code;$('#coaName').value=a.name;$('#coaCls').value=a.cls;
+    $('#coaAdd').textContent='حفظ التعديل';
+  });
+  $$('[data-coadel]').forEach(b=>b.onclick=()=>{
+    if(!confirm('حذف الحساب من الدليل؟'))return;
+    const r2=coaGet();r2.splice(+b.dataset.coadel,1);coaSave(r2);renderCoa();
+  });
+}
+$('#coaCls').innerHTML=TBCLS.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('');
+$('#coaAdd').onclick=()=>{
+  const code=$('#coaCode').value.trim(),name=$('#coaName').value.trim();
+  if(!code||!name)return;
+  const r=coaGet();
+  if(coaEdit>=0){r[coaEdit]={...r[coaEdit],code,name,cls:$('#coaCls').value};coaEdit=-1;$('#coaAdd').textContent='إضافة الحساب';}
+  else r.push({id:Date.now(),code,name,cls:$('#coaCls').value});
+  coaSave(r);$('#coaCode').value='';$('#coaName').value='';renderCoa();
+};
+
+/* ---------- v7.1: تعديل القيود ---------- */
+let jeEdit=-1;
+const origRenderJe=renderJe;
+renderJe=function(){
+  origRenderJe();
+  $$('#jeList .doc-card').forEach((card,i)=>{
+    const btn=document.createElement('button');
+    btn.className='doc-del';btn.textContent='✏️';btn.title='تعديل';
+    btn.onclick=()=>{
+      jeEdit=i;const j=jeGet()[i];
+      $('#jeDate').value=j.date||'';$('#jeDrName').value=j.drName;$('#jeCrName').value=j.crName;
+      $('#jeDrCls').value=j.drCls;$('#jeCrCls').value=j.crCls;$('#jeAmt').value=j.amt;$('#jeNote').value=j.note||'';
+      $('#jeAdd').textContent='حفظ التعديل';
+      showView('tb');window.scrollTo(0,0);
+    };
+    card.querySelector('div').appendChild(btn);
+  });
+};
+$('#jeAdd').onclick=()=>{
+  const dr=$('#jeDrName').value.trim(),cr=$('#jeCrName').value.trim(),amt=numVal('jeAmt');
+  if(!dr||!cr||amt<=0){alert('أدخل الحساب المدين والدائن والمبلغ');return;}
+  const r=jeGet();
+  const obj={date:$('#jeDate').value,drName:dr,crName:cr,drCls:$('#jeDrCls').value,crCls:$('#jeCrCls').value,amt,note:$('#jeNote').value.trim()};
+  if(jeEdit>=0){r[jeEdit]={...r[jeEdit],...obj};jeEdit=-1;$('#jeAdd').textContent='تسجيل القيد';}
+  else r.push({id:Date.now(),...obj});
+  jeSave(r);
+  $('#jeDrName').value='';$('#jeCrName').value='';$('#jeAmt').value='';$('#jeNote').value='';
+  renderJe();
+};
+renderJe();
+
+/* ---------- v7.1: إقرار ض.ق.م ---------- */
+$('#vatCalc').onclick=()=>{
+  const month=$('#vatMonth').value||new Date().toISOString().slice(0,7);
+  // سحب تلقائي من فواتير وثائقي
+  const parties=cuGet();
+  const invs=ciGet().filter(i=>(i.due||i.date||'').slice(0,7)===month);
+  let salesAuto=0,purAuto=0;
+  invs.forEach(i=>{
+    const p=parties.find(x=>x.id===i.partyId);
+    if(p&&p.type==='supp')purAuto+=+i.amt;else salesAuto+=+i.amt;
+  });
+  const sGross=numVal('vatSalesAuto')||salesAuto;
+  const pGross=numVal('vatPurAuto')||purAuto;
+  const sNet=sGross/1.15, pNet=pGross/1.15;
+  const sAdj=numVal('vatSAdj'), pAdj=numVal('vatPAdj');
+  const sBase=sNet+sAdj, pBase=pNet+pAdj;
+  const sVat=sBase*0.15, pVat=pBase*0.15;
+  const imp=numVal('vatImp'), impVat=imp*0.15;
+  const sZero=numVal('vatSZero'), sEx=numVal('vatSEx'), pZero=numVal('vatPZero');
+  const totSales=sBase+sZero+sEx, totPur=pBase+imp+pZero;
+  const outVat=sVat, inVat=pVat+impVat;
+  const net=outVat-inVat;
+  const row=(l,a,b)=>'<div class="res-line"><span>'+l+'</span><b>'+(a!==null?fmt2(a):'')+(b!==null?' — ضريبة '+fmt2(b):'')+'</b></div>';
+  const [y,m]=month.split('-');
+  const due=new Date(+y,+m,0); // آخر يوم بالشهر التالي
+  const dueStr=due.getFullYear()+'-'+String(due.getMonth()+1).padStart(2,'0')+'-'+String(due.getDate()).padStart(2,'0');
+  $('#vatResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span><b>المبيعات</b></span><b></b></div>'+
+    row('خاضعة للنسبة الأساسية 15٪ (صافي)',sBase,sVat)+
+    row('خاضعة لنسبة صفرية',sZero,0)+
+    row('معفاة',sEx,null)+
+    row('<b>إجمالي المبيعات</b>',totSales,null)+
+    '<div class="res-line"><span><b>المشتريات</b></span><b></b></div>'+
+    row('خاضعة للنسبة الأساسية 15٪ (صافي)',pBase,pVat)+
+    row('استيرادات بالحساب العكسي',imp,impVat)+
+    row('صفرية / معفاة',pZero,0)+
+    row('<b>إجمالي المشتريات</b>',totPur,null)+
+    '<div class="res-line"><span>إجمالي ضريبة المخرجات</span><b>'+fmt2(outVat)+'</b></div>'+
+    '<div class="res-line"><span>إجمالي ضريبة المدخلات القابلة للخصم</span><b>'+fmt2(inVat)+'</b></div>'+
+    '<div class="res-line"><span>'+(net>=0?'صافي الضريبة المستحقة للهيئة':'فائض قابل للاسترداد/الترحيل')+'</span><b style="color:'+(net>=0?'var(--gold)':'var(--ok)')+'">'+fmt2(Math.abs(net))+' ريال</b></div>'+
+    '<div class="res-line"><span>آخر موعد للتقديم والسداد</span><b>'+arNum(dueStr)+'</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">القيد عند الإقرار'+(net>=0?' (مستحق)':' (فائض)')+':<br>من ح/ ض.ق.م على المبيعات (مخرجات) '+fmt2(outVat)+'<br>إلى ح/ ض.ق.م على المشتريات (مدخلات) '+fmt2(inVat)+'<br>'+(net>=0?'إلى ح/ ض.ق.م مستحقة للهيئة '+fmt2(net):'من ح/ ض.ق.م قابلة للاسترداد '+fmt2(-net))+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق نظام ض.ق.م ولائحته التنفيذية: الإقرار شهري لمن تتجاوز إيراداته 40 مليون ريال وربع سنوي لغيره، ويقدم ويسدد بحد أقصى آخر يوم من الشهر التالي لنهاية الفترة عبر منصة زاتكا. الفواتير المسحوبة من «وثائقي» عامولت كمبالغ شاملة ضريبة 15٪ فحُسب الصافي بقسمتها على 1.15؛ عدّلها يدويًا إن كانت غير شاملة. الاستيرادات عبر الحساب العكسي تظهر في المخرجات والمدخلات معًا فلا يتغير الصافي. هذا جدول مساعد للإعداد ولا يغني عن الإقرار الرسمي.</p>';
+};
+addReportBar('vatResult','calc-vat','إقرار ض.ق.م',()=>$('#vatResult').innerText.trim()||null);
+
+/* ---------- v7.1: تقويم المواعيد ---------- */
+function computeDl(){
+  const freq=$('#dlVatFreq').value;
+  const fy=$('#dlFyEnd').value||'12-31';
+  const now=new Date();now.setHours(0,0,0,0);
+  const items=[];
+  const add=(label,date,note)=>{
+    const days=Math.round((date-now)/86400000);
+    if(days>=0)items.push({label,date,days,note});
+  };
+  const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  for(let k=0;k<6;k++){
+    const d=new Date(now.getFullYear(),now.getMonth()+k,1);
+    if(freq==='m'){
+      add('إقرار وسداد ض.ق.م — شهر '+dstr(new Date(d.getFullYear(),d.getMonth(),1)).slice(0,7),new Date(d.getFullYear(),d.getMonth()+1,0),'آخر يوم من الشهر التالي');
+    }else if(d.getMonth()%3===0){
+      const qe=new Date(d.getFullYear(),d.getMonth(),0);
+      add('إقرار وسداد ض.ق.م — الربع المنتهي '+dstr(qe),new Date(d.getFullYear(),d.getMonth()+1,0),'آخر يوم من الشهر التالي لنهاية الربع');
+    }
+  }
+  for(let k=0;k<3;k++){
+    add('إقرار ضريبة الاستقطاع — عن الشهر السابق',new Date(now.getFullYear(),now.getMonth()+k,10),'خلال أول 10 أيام من الشهر التالي');
+  }
+  for(let k=0;k<3;k++){
+    add('اشتراكات التأمينات الاجتماعية (GOSI)',new Date(now.getFullYear(),now.getMonth()+k,15),'بحلول 15 من الشهر التالي');
+  }
+  {
+    const parts=fy.split('-'),fm=+parts[0]||12,fd=+parts[1]||31;
+    let end=new Date(now.getFullYear(),fm-1,fd);
+    if(end<now)end=new Date(now.getFullYear()+1,fm-1,fd);
+    const due=new Date(end);due.setDate(due.getDate()+120);
+    add('إقرار الزكاة / ضريبة الدخل — عن السنة المنتهية '+dstr(end),due,'خلال 120 يومًا من نهاية السنة المالية');
+  }
+  items.sort((a,b)=>a.date-b.date);
+  return {items,dstr};
+}
+function dlRenderBadge(items){
+  const n=items.filter(i=>i.days<=10).length;
+  const b=$('#dlBadge');
+  if(b){b.style.display=n?'':'none';if(n)b.textContent=arNum(n);}
+}
+$('#dlCalc').onclick=()=>{
+  const {items,dstr}=computeDl();
+  dlRenderBadge(items);
+  $('#dlResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    items.map(it=>'<div class="res-line"><span>'+it.label+'<br><small>'+it.note+'</small></span><b style="color:'+(it.days<=10?'var(--bad)':'var(--gold)')+'">'+arNum(dstr(it.date))+(it.days<=10?' ⚠️':'')+'<br><small>بعد '+arNum(it.days)+' يوم</small></b></div>').join('')+'</div>'+
+    '<p class="src-list" style="margin-top:6px">مواعيد زاتكا والتأمينات المعمول بها: ض.ق.م بآخر الشهر التالي للفترة، الاستقطاع خلال أول 10 أيام، التأمينات بحلول 15، والزكاة/الدخل خلال 120 يومًا من نهاية السنة. المواعيد خلال 10 أيام أو أقل تظهر بالأحمر مع عدّاد تنبيه على بطاقة الحاسبة في قائمة الحاسبات. تحقق دائمًا من إشعارات منصة زاتكا لحسابك.</p>';
+};
+try{dlRenderBadge(computeDl().items);}catch(e){}
+addReportBar('dlResult','calc-dl','تقويم المواعيد',()=>$('#dlResult').innerText.trim()||null);
+
+/* ---------- v7.1: تعدد الشركات ---------- */
+function coListGet(){try{return JSON.parse(localStorage.getItem('rafiq_cos')||'[]')}catch(e){return[]}}
+function coListSave(r){localStorage.setItem('rafiq_cos',JSON.stringify(r))}
+function renderCos(){
+  const list=coListGet(),act=coActiveId();
+  const all=[{id:'default',name:'الشركة الافتراضية'}].concat(list);
+  const cur=all.find(c=>c.id===act);
+  $('#coActiveName').textContent=cur?cur.name:'';
+  $('#coList').innerHTML=all.map(c=>
+    '<div class="card doc-card"><div class="doc-info"><div class="doc-t">'+c.name+(c.id===act?' ✓':'')+'</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:4px">'+
+    (c.id!==act?'<button class="btn ghost" data-cosw="'+c.id+'">تبديل إليها</button>':'')+
+    (c.id!=='default'&&c.id!==act?'<button class="doc-del" data-codel="'+c.id+'">🗑</button>':'')+
+    '</div></div>').join('');
+  $$('[data-cosw]').forEach(b=>b.onclick=()=>{
+    localStorage.setItem('rafiq_active_co',b.dataset.cosw);
+    location.reload();
+  });
+  $$('[data-codel]').forEach(b=>b.onclick=()=>{
+    if(!confirm('حذف الشركة وكل بياناتها نهائيًا؟'))return;
+    const id=b.dataset.codel;
+    CO_KEYS.forEach(k=>localStorage.removeItem('rafiq_co_'+id+'__'+k));
+    coListSave(coListGet().filter(c=>String(c.id)!==id));
+    renderCos();
+  });
+}
+$('#coAdd').onclick=()=>{
+  const name=$('#coName').value.trim();
+  if(!name)return;
+  const id='c'+Date.now();
+  const r=coListGet();r.push({id,name});coListSave(r);
+  localStorage.setItem('rafiq_active_co',id);
+  location.reload();
+};
+renderCos();
