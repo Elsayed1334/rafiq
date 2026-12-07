@@ -577,7 +577,9 @@ function renderDocAlerts(){
   const gone=r.filter(d=>daysLeft(d.exp)<0);
   let tax={over:[],soon:[]};
   try{tax=typeof taxPending==='function'?taxPending():tax;}catch(e){}
-  const n=exp.length+gone.length+tax.over.length+tax.soon.length;
+  let tsk={over:[],soon:[]};
+  try{tsk=typeof taskPending==='function'?taskPending():tsk;}catch(e){}
+  const n=exp.length+gone.length+tax.over.length+tax.soon.length+tsk.over.length+tsk.soon.length;
   const badge=$('#docBadge');
   badge.style.display=n?'':'none';badge.textContent=arNum(n);
   const box=$('#docAlert');
@@ -588,6 +590,8 @@ function renderDocAlerts(){
   if(exp.length)h+=arNum(exp.length)+' وثيقة تنتهي خلال ٣٠ يومًا. ';
   if(tax.over.length)h+='موعد ضريبي على الأبواب (خلال ٣ أيام): '+tax.over.join('، ')+'. ';
   if(tax.soon.length)h+='مواعيد ضريبية خلال ١٥ يومًا: '+tax.soon.join('، ')+'. ';
+  if(tsk.over.length)h+='مهام مطلوبة خلال ٣ أيام: '+tsk.over.join('، ')+'. ';
+  if(tsk.soon.length)h+='مهام قادمة خلال ١٥ يومًا: '+tsk.soon.join('، ')+'. ';
   h+='<u style="cursor:pointer" id="docAlertGo">افتح وثائقي والتقويم</u>';
   box.innerHTML=h;
   $('#docAlertGo').onclick=()=>showView('docs');
@@ -2487,3 +2491,102 @@ $('#coAdd').onclick=()=>{
   location.reload();
 };
 renderCos();
+
+/* ---------- v7.2: المهام الواجب إنجازها ---------- */
+CO_KEYS.push('rafiq_tasks');
+const TASKS_KEY='rafiq_tasks';
+function taskGet(){try{return JSON.parse(localStorage.getItem(coKey(TASKS_KEY))||'[]')}catch(e){return[]}}
+function taskSave(r){localStorage.setItem(coKey(TASKS_KEY),JSON.stringify(r))}
+const TASK_PRI={high:['عالية','bad'],med:['متوسطة','warn'],low:['منخفضة','ok']};
+const TASK_REC={m:'شهريًا',y:'سنويًا'};
+const TASK_SUG=[
+  ['إقرار ض.ق.م وتسديدها','m','high'],
+  ['مسير الرواتب وإصدار الرواتب','m','high'],
+  ['سداد اشتراكات التأمينات (GOSI)','m','med'],
+  ['إقرار ضريبة الاستقطاع','m','med'],
+  ['إقرار الزكاة / ضريبة الدخل السنوي','y','high'],
+  ['إصدار القوائم المالية السنوية','y','high'],
+  ['تجديد السجل التجاري والتراخيص','y','med']
+];
+function taskAddOne(title,due,pri,rec){
+  if(!title)return;
+  const r=taskGet();
+  r.push({id:Date.now()+Math.floor(Math.random()*1000),t:title,due:due||'',pri:pri||'med',rec:rec||'',done:false,spawned:false});
+  taskSave(r);
+}
+function taskNextDue(due,rec){
+  const d=due?new Date(due+'T00:00:00'):new Date();
+  if(rec==='m')d.setMonth(d.getMonth()+1);
+  else if(rec==='y')d.setFullYear(d.getFullYear()+1);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function taskPending(){
+  const over=[],soon=[];
+  taskGet().forEach(t=>{
+    if(t.done||!t.due)return;
+    const dl=daysLeft(t.due);
+    if(dl<=3)over.push(t.t);else if(dl<=15)soon.push(t.t);
+  });
+  return {over,soon};
+}
+function renderTaskSug(){
+  const have={};
+  taskGet().forEach(t=>{have[t.t]=true;});
+  const sug=TASK_SUG.filter(x=>!have[x[0]]);
+  $('#taskSug').innerHTML=sug.length?'<div class="doc-s" style="margin-bottom:4px">مهام جاهزة بضغطة واحدة:</div>'+
+    sug.map((x,i)=>'<button class="btn ghost" data-tsug="'+TASK_SUG.indexOf(x)+'" style="margin:2px;font-size:12px">+ '+x[0]+'</button>').join(''):'';
+  $$('#taskSug [data-tsug]').forEach(b=>b.onclick=()=>{
+    const x=TASK_SUG[+b.dataset.tsug];
+    const d=new Date();
+    let due;
+    if(x[1]==='m')due=taskNextDue(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),'m');
+    else due=(d.getFullYear()+1)+'-12-31';
+    taskAddOne(x[0],due,x[2],x[1]);
+    renderTasks();renderTaskSug();renderDocAlerts();
+  });
+}
+function renderTasks(){
+  const r=taskGet();
+  const pend=r.filter(t=>!t.done).sort((a,b)=>{
+    if(a.due&&b.due)return a.due<b.due?-1:1;
+    if(a.due)return -1;if(b.due)return 1;
+    const o={high:0,med:1,low:2};return (o[a.pri]||1)-(o[b.pri]||1);
+  });
+  const done=r.filter(t=>t.done);
+  const row=t=>{
+    const p=TASK_PRI[t.pri]||TASK_PRI.med;
+    const dl=t.due?daysLeft(t.due):null;
+    return '<div class="doc-card" style="align-items:center">'+
+      '<button class="btn ghost" data-tdone="'+t.id+'" style="white-space:nowrap;padding:6px 10px">'+(t.done?'↩':'✓ تم')+'</button>'+
+      '<div class="doc-info"><div class="doc-t" style="'+(t.done?'text-decoration:line-through;opacity:.6':'')+'">'+t.t+'</div>'+
+      '<div class="doc-s">'+(t.due?'الموعد: '+arNum(t.due):'بدون موعد')+(t.rec?' • تتكرر '+TASK_REC[t.rec]:'')+'</div>'+
+      '<span class="doc-chip '+p[1]+'">'+p[0]+'</span> '+(dl===null?'':docChip(dl))+'</div>'+
+      '<button class="doc-del" data-tdel="'+t.id+'">🗑</button></div>';
+  };
+  let h=pend.length?pend.map(row).join(''):'<p class="src-list">لا مهام معلقة — أضف مهمة بالأعلى أو اختر من الجاهزة.</p>';
+  if(done.length)h+='<div class="card-title" style="margin-top:12px;font-size:14px">منجزة ('+arNum(done.length)+')</div>'+done.map(row).join('');
+  $('#taskList').innerHTML=h;
+  $$('#taskList [data-tdone]').forEach(b=>b.onclick=()=>{
+    const r2=taskGet(),t=r2.find(x=>x.id===+b.dataset.tdone);
+    if(!t)return;
+    t.done=!t.done;
+    if(t.done&&t.rec&&!t.spawned){
+      t.spawned=true;
+      r2.push({id:Date.now()+1,t:t.t,due:taskNextDue(t.due,t.rec),pri:t.pri,rec:t.rec,done:false,spawned:false});
+    }
+    taskSave(r2);renderTasks();renderTaskSug();renderDocAlerts();
+  });
+  $$('#taskList [data-tdel]').forEach(b=>b.onclick=()=>{
+    if(!confirm('حذف هذه المهمة؟'))return;
+    taskSave(taskGet().filter(x=>x.id!==+b.dataset.tdel));
+    renderTasks();renderTaskSug();renderDocAlerts();
+  });
+}
+$('#taskAdd').onclick=()=>{
+  const t=$('#taskTitle').value.trim();
+  if(!t)return;
+  taskAddOne(t,$('#taskDue').value,$('#taskPri').value,$('#taskRec').value);
+  $('#taskTitle').value='';
+  renderTasks();renderTaskSug();renderDocAlerts();
+};
+try{renderTasks();renderTaskSug();renderDocAlerts();}catch(e){}

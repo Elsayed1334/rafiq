@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -961,7 +961,29 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec tool-card" data-tl="audit"><span class="hs-ic">🔍</span><div><div class="hs-t">قوائم المراجعة الداخلية</div><div class="hs-s">جرد، نقدية، مشتريات — بنود جاهزة تشطبها</div></div></div>
       <div class="card home-sec tool-card" data-tl="assets"><span class="hs-ic">🏭</span><div><div class="hs-t">سجل الأصول الثابتة</div><div class="hs-s">أصولك مع الإهلاك السنوي والقيمة الدفترية</div></div></div>
       <div class="card home-sec tool-card" data-tl="months"><span class="hs-ic">📈</span><div><div class="hs-t">تحليل الأشهر</div><div class="hs-s">أرباح وتدفقات نقدية شهرًا بشهر مع رسم بياني</div></div></div>
+      <div class="card home-sec tool-card" data-tl="tasks"><span class="hs-ic">✅</span><div><div class="hs-t">المهام الواجب إنجازها</div><div class="hs-s">مهام المحاسب بمواعيدها وأولوياتها — تكرار شهري وسنوي وتنبيهات</div></div></div>
       <div class="card home-sec tool-card" data-tl="backup"><span class="hs-ic">💾</span><div><div class="hs-t">النسخ الاحتياطي</div><div class="hs-s">حفظ كل بياناتك في ملف واستعادتها</div></div></div>
+    </div>
+
+    <div class="tool-view" id="tool-tasks" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ كل الأدوات</button>
+        <div class="card-title" style="margin-top:8px">المهام الواجب إنجازها</div>
+        <p class="src-list">مهام كل شركة محفوظة على حدة. المهمة المتكررة عند تعليمها «تم» تنشئ موعدها التالي تلقائيًا، والمهام القريبة تظهر في تنبيهات الصفحة الرئيسية.</p>
+        <div class="tb-form">
+          <input type="text" id="taskTitle" placeholder="المهمة (مثال: إقرار ض.ق.م عن الشهر)">
+          <div class="tb-nums">
+            <input type="date" id="taskDue">
+            <select id="taskPri"><option value="high">أولوية عالية</option><option value="med" selected>أولوية متوسطة</option><option value="low">أولوية منخفضة</option></select>
+          </div>
+          <div class="tb-nums">
+            <select id="taskRec"><option value="">بدون تكرار</option><option value="m">تتكرر شهريًا</option><option value="y">تتكرر سنويًا</option></select>
+            <button class="btn" id="taskAdd" style="white-space:nowrap">إضافة المهمة</button>
+          </div>
+        </div>
+        <div id="taskSug" style="margin:4px 0 10px"></div>
+        <div id="taskList"></div>
+      </div>
     </div>
 
     <div class="tool-view" id="tool-cust" style="display:none">
@@ -1104,7 +1126,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 7.1.0</p>
+      <p class="ver" id="verLine">الإصدار 7.2.0</p>
     </div>
   </section>
 
@@ -1123,6 +1145,6 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 
 <script src="vendor/qrcode.min.js"></script>
 <script src="vendor/xlsx.full.min.js"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
