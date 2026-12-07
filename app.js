@@ -1103,7 +1103,7 @@ function renderCu(){
     return '<div class="card doc-card">'+
       '<div class="doc-info"><div class="doc-t">'+p.name+'</div>'+
       '<div class="doc-s">'+(p.phone?arNum(p.phone)+' • ':'')+'غير مسدد: '+fmt2(tot)+'</div>'+
-      (tot>0?'<div class="doc-s">أعمار الذمم — حديث: '+fmt2(b[0])+' | ٣١–٦٠: '+fmt2(b[1])+' | ٦١–٩٠: '+fmt2(b[2])+' | +٩٠: <b style="color:var(--bad)">'+fmt2(b[3])+'</b></div>':'')+
+      (tot>0?'<div class="doc-s">أعمار الذمم — ٠–٣٠ يوم: '+fmt2(b[0])+' | ٣١–٦٠: '+fmt2(b[1])+' | ٦١–٩٠: '+fmt2(b[2])+' | +٩٠: <b style="color:var(--bad)">'+fmt2(b[3])+'</b></div>':'')+
       '</div>'+
       '<div style="display:flex;flex-direction:column;gap:4px">'+
       '<button class="btn ghost" data-cusel="'+p.id+'" style="white-space:nowrap">فواتير</button>'+
