@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -50,12 +50,30 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec guide-card" data-g="3"><span class="hs-ic">📈</span><div><div class="hs-t">الاعتراف بالإيراد عبر الزمن — IFRS 15</div><div class="hs-s">نموذج الخطوات الخمس وقياس التقدم بنسبة الإنجاز</div></div></div>
       <div class="card home-sec guide-card" data-g="4"><span class="hs-ic">🏦</span><div><div class="hs-t">التسوية البنكية خطوة بخطوة</div><div class="hs-s">من كشف البنك إلى الرصيد المعدل المطابق للدفاتر</div></div></div>
       <div class="card home-sec guide-card" data-g="5"><span class="hs-ic">✍️</span><div><div class="hs-t">شكل قيود اليومية وأمثلة جاهزة</div><div class="hs-s">القيد البسيط والمركب + قيود جاهزة لأشهر العمليات</div></div></div>
+      <div class="card home-sec" id="goGloss"><span class="hs-ic">📖</span><div><div class="hs-t">قاموس المصطلحات المحاسبية</div><div class="hs-s">عربي / إنجليزي مع بحث سريع</div></div></div>
+      <div class="card home-sec" id="goQuiz"><span class="hs-ic">🎓</span><div><div class="hs-t">أسئلة مراجعة بأسلوب الزمالة (SOCPA)</div><div class="hs-s">اختبر نفسك بأسئلة اختيار من متعدد مع النتيجة</div></div></div>
+      <div class="card home-sec guide-card" data-g="6"><span class="hs-ic">🧾</span><div><div class="hs-t">الفوترة الإلكترونية (زاتكا)</div><div class="hs-s">مرحلة الإصدار ومرحلة الربط والتكامل — المتطلبات والخطوات</div></div></div>
     </div>
     <div id="guideDetail" style="display:none">
       <div class="card">
         <button class="btn ghost" id="guideBack">‹ كل الأدلة</button>
         <div class="card-title" id="guideTitle" style="margin-top:8px"></div>
         <div id="guideBody"></div>
+      </div>
+    </div>
+    <div id="glossDetail" style="display:none">
+      <div class="card">
+        <button class="btn ghost" id="glossBack">‹ كل الأدلة</button>
+        <div class="card-title" style="margin-top:8px">قاموس المصطلحات المحاسبية</div>
+        <input type="text" id="glossQ" placeholder="ابحث بالعربي أو الإنجليزي..." style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;margin-bottom:8px">
+        <div id="glossList"></div>
+      </div>
+    </div>
+    <div id="quizDetail" style="display:none">
+      <div class="card">
+        <button class="btn ghost" id="quizBack">‹ كل الأدلة</button>
+        <div class="card-title" style="margin-top:8px">أسئلة مراجعة بأسلوب الزمالة</div>
+        <div id="quizBody"></div>
       </div>
     </div>
   </section>
@@ -73,6 +91,9 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="recon"><span class="hs-ic">🏦</span><div><div class="hs-t">التسوية البنكية</div><div class="hs-s">أدخل البنود وشاهد الرصيد المعدل يتطابق</div></div></div>
       <div class="card home-sec calc-card" data-c="payroll"><span class="hs-ic">👥</span><div><div class="hs-t">الرواتب ونهاية الخدمة</div><div class="hs-s">مسير رواتب بالتأمينات + مكافأة نهاية الخدمة والإجازات بنظام العمل السعودي</div></div></div>
       <div class="card home-sec calc-card" data-c="invoice"><span class="hs-ic">🧾</span><div><div class="hs-t">فاتورة ضريبية + QR</div><div class="hs-s">فاتورة بسيطة بضريبة ١٥٪ ورمز QR متوافق مع زاتكا</div></div></div>
+      <div class="card home-sec calc-card" data-c="be"><span class="hs-ic">⚖️</span><div><div class="hs-t">نقطة التعادل والتسعير</div><div class="hs-s">وحدات التعادل وهدف الربح، وتسعير بالهامش أو الإضافة</div></div></div>
+      <div class="card home-sec calc-card" data-c="zkt"><span class="hs-ic">🕌</span><div><div class="hs-t">زكاة المنشأة من الميزان</div><div class="hs-s">الوعاء الزكوي المبسط محسوبًا من ميزان المراجعة</div></div></div>
+      <div class="card home-sec calc-card" data-c="loan"><span class="hs-ic">🏦</span><div><div class="hs-t">قروض وجدول سداد</div><div class="hs-s">القسط الشهري وجدول السداد الكامل بالفوائد</div></div></div>
     </div>
 
     <div class="calc-view" id="calc-interest" style="display:none">
@@ -242,6 +263,54 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div id="invOut"></div>
       </div>
     </div>
+
+    <div class="calc-view" id="calc-be" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">نقطة التعادل</div>
+        <div class="zk-row"><label>التكاليف الثابتة للفترة (ريال)</label><input type="number" inputmode="decimal" id="beFix" placeholder="مثال: 50000"></div>
+        <div class="zk-row"><label>التكلفة المتغيرة للوحدة (ريال)</label><input type="number" inputmode="decimal" id="beVar" placeholder="مثال: 30"></div>
+        <div class="zk-row"><label>سعر بيع الوحدة (ريال)</label><input type="number" inputmode="decimal" id="bePrice" placeholder="مثال: 80"></div>
+        <div class="zk-row"><label>ربح مستهدف (اختياري)</label><input type="number" inputmode="decimal" id="beTarget" placeholder="0"></div>
+        <button class="btn" id="beCalc" style="width:100%;margin-top:6px">احسب</button>
+        <div id="beResult"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">تسعير منتج</div>
+        <div class="seg"><button class="seg-b active" data-t="mk">إضافة على التكلفة</button><button class="seg-b" data-t="mg">هامش على السعر</button></div>
+        <div class="zk-row"><label>تكلفة الوحدة الإجمالية (ريال)</label><input type="number" inputmode="decimal" id="prCost" placeholder="مثال: 50"></div>
+        <div class="zk-row"><label id="prPctLbl">نسبة الإضافة على التكلفة ٪</label><input type="number" inputmode="decimal" id="prPct" placeholder="مثال: 25"></div>
+        <button class="btn" id="prCalc2" style="width:100%;margin-top:6px">احسب السعر</button>
+        <div id="prResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-zkt" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">زكاة المنشأة (وعاء مبسط)</div>
+        <p class="src-list">يسحب القيم من ميزان المراجعة المدخل حاليًا. عدّل أي قيمة يدويًا عند الحاجة.</p>
+        <div class="zk-row"><label>رأس المال + الأرباح المرحلة − المسحوبات</label><input type="number" inputmode="decimal" id="zkEq"></div>
+        <div class="zk-row"><label>صافي ربح الفترة</label><input type="number" inputmode="decimal" id="zkNi"></div>
+        <div class="zk-row"><label>قروض والتزامات طويلة الأجل</label><input type="number" inputmode="decimal" id="zkLoan"></div>
+        <div class="zk-row"><label>(−) صافي الأصول الثابتة (بالتكلفة − مجمع الإهلاك)</label><input type="number" inputmode="decimal" id="zkFa"></div>
+        <button class="btn" id="zkCalc" style="width:100%;margin-top:6px">احسب الزكاة</button>
+        <div id="zkResult"></div>
+        <p class="src-list" style="margin-top:10px">الوعاء المبسط: (حقوق الملكية + صافي الربح + القروض الطويلة) − صافي الأصول الثابتة، بمعدل ٢٫٥٪ عن السنة الهجرية (٢٫٥٧٧٪ عن الميلادية). هذا تقدير أولي لا يغني عن الإقرار الرسمي عند زاتكا.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-loan" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">قرض وجدول سداد</div>
+        <div class="zk-row"><label>مبلغ القرض (ريال)</label><input type="number" inputmode="decimal" id="lnP" placeholder="مثال: 200000"></div>
+        <div class="zk-row"><label>معدل الفائدة السنوي ٪</label><input type="number" inputmode="decimal" id="lnR" placeholder="مثال: 6"></div>
+        <div class="zk-row"><label>المدة (شهر)</label><input type="number" inputmode="numeric" id="lnN" placeholder="مثال: 24"></div>
+        <button class="btn" id="lnCalc" style="width:100%;margin-top:6px">احسب الجدول</button>
+        <div id="lnResult"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ميزان المراجعة والقوائم -->
@@ -268,6 +337,15 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <button class="btn" id="jePost" style="flex:1">ترحيل كل القيود لميزان المراجعة</button>
         <button class="btn ghost" id="jeClear" style="flex:1">مسح القيود</button>
       </div>
+    </div>
+    <div class="card">
+      <div class="card-title">دفتر الأستاذ وكشف الحساب</div>
+      <p class="src-list">كشف حساب لأي حساب من القيود المرحّلة، برصيد متحرك.</p>
+      <div class="tb-nums">
+        <select id="lgAcc"></select>
+        <button class="btn ghost" id="lgShow">عرض الكشف</button>
+      </div>
+      <div id="lgOut"></div>
     </div>
     <div class="card">
       <div class="card-title">ميزان المراجعة</div>
@@ -313,6 +391,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
           <button class="mk-tab" data-s="eq">حقوق الملكية</button>
           <button class="mk-tab" data-s="cf">التدفقات النقدية</button>
           <button class="mk-tab" data-s="an">التحليل المالي</button>
+          <button class="mk-tab" data-s="bg">الموازنة</button>
         </div>
         <div id="stmtBody"></div>
         <div class="tb-actions" style="margin-top:12px">
@@ -360,6 +439,132 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
   </section>
 
   <!-- دعم البرنامج -->
+  <!-- أدوات -->
+  <section class="view" id="view-tools">
+    <div id="toolsListWrap">
+      <div class="card home-sec tool-card" data-tl="cust"><span class="hs-ic">🤝</span><div><div class="hs-t">العملاء والموردون</div><div class="hs-s">فواتير، أعمار ذمم، ومتابعة تحصيل</div></div></div>
+      <div class="card home-sec tool-card" data-tl="tpl"><span class="hs-ic">📄</span><div><div class="hs-t">قوالب جاهزة</div><div class="hs-s">عرض سعر، سند قبض وصرف، خطاب تذكير — قابلة للطباعة</div></div></div>
+      <div class="card home-sec tool-card" data-tl="audit"><span class="hs-ic">🔍</span><div><div class="hs-t">قوائم المراجعة الداخلية</div><div class="hs-s">جرد، نقدية، مشتريات — بنود جاهزة تشطبها</div></div></div>
+      <div class="card home-sec tool-card" data-tl="assets"><span class="hs-ic">🏭</span><div><div class="hs-t">سجل الأصول الثابتة</div><div class="hs-s">أصولك مع الإهلاك السنوي والقيمة الدفترية</div></div></div>
+      <div class="card home-sec tool-card" data-tl="months"><span class="hs-ic">📈</span><div><div class="hs-t">تحليل الأشهر</div><div class="hs-s">أرباح وتدفقات نقدية شهرًا بشهر مع رسم بياني</div></div></div>
+      <div class="card home-sec tool-card" data-tl="backup"><span class="hs-ic">💾</span><div><div class="hs-t">النسخ الاحتياطي</div><div class="hs-s">حفظ كل بياناتك في ملف واستعادتها</div></div></div>
+    </div>
+
+    <div class="tool-view" id="tool-cust" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ كل الأدوات</button>
+        <div class="card-title" style="margin-top:8px">العملاء والموردون</div>
+        <div class="seg"><button class="seg-b active" data-t="cust">عملاء</button><button class="seg-b" data-t="supp">موردون</button></div>
+        <div class="tb-form">
+          <input type="text" id="cuName" placeholder="الاسم">
+          <div class="tb-nums">
+            <input type="text" inputmode="tel" id="cuPhone" placeholder="جوال (اختياري)">
+            <button class="btn" id="cuAdd" style="white-space:nowrap">إضافة</button>
+          </div>
+        </div>
+        <div id="cuList"></div>
+      </div>
+      <div class="card" id="cuInvCard" style="display:none">
+        <div class="card-title" id="cuInvTitle">فواتير</div>
+        <div class="tb-form">
+          <div class="tb-nums">
+            <input type="text" id="ciNum" placeholder="رقم الفاتورة">
+            <input type="number" inputmode="decimal" id="ciAmt" placeholder="المبلغ">
+          </div>
+          <div class="tb-nums">
+            <input type="date" id="ciDate">
+            <input type="date" id="ciDue">
+          </div>
+          <button class="btn" id="ciAdd" style="width:100%">إضافة فاتورة</button>
+        </div>
+        <div id="ciList"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-tpl" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ كل الأدوات</button>
+        <div class="card-title" style="margin-top:8px">بيانات منشأتك (تظهر في القوالب)</div>
+        <div class="zk-row"><label>اسم المنشأة</label><input type="text" id="coName"></div>
+        <div class="zk-row"><label>الرقم الضريبي</label><input type="text" id="coVat"></div>
+        <div class="zk-row"><label>السجل التجاري</label><input type="text" id="coCr"></div>
+        <div class="zk-row"><label>العنوان / الجوال</label><input type="text" id="coAddr"></div>
+        <button class="btn" id="coSave" style="width:100%;margin-top:4px">حفظ البيانات</button>
+      </div>
+      <div class="card">
+        <div class="card-title">القوالب الجاهزة</div>
+        <div class="seg"><button class="seg-b active" data-t="quote">عرض سعر</button><button class="seg-b" data-t="recv">سند قبض</button><button class="seg-b" data-t="payv">سند صرف</button><button class="seg-b" data-t="remind">خطاب تذكير</button></div>
+        <div id="tpFields"></div>
+        <button class="btn" id="tpMake" style="width:100%;margin-top:8px">إنشاء</button>
+        <div id="tpOut"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-audit" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ كل الأدوات</button>
+        <div class="card-title" style="margin-top:8px">قوائم المراجعة الداخلية</div>
+        <div class="seg"><button class="seg-b active" data-t="inv">جرد المخزون</button><button class="seg-b" data-t="cash">النقدية</button><button class="seg-b" data-t="purch">المشتريات</button></div>
+        <div id="auBar" style="margin:10px 0"></div>
+        <div id="auList"></div>
+        <button class="btn ghost" id="auReset" style="width:100%;margin-top:8px">إعادة ضبط القائمة</button>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-assets" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ كل الأدوات</button>
+        <div class="card-title" style="margin-top:8px">سجل الأصول الثابتة</div>
+        <div class="tb-form">
+          <input type="text" id="faName" placeholder="اسم الأصل">
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="faCost" placeholder="التكلفة">
+            <input type="number" inputmode="decimal" id="faSalv" placeholder="التخريدية">
+          </div>
+          <div class="tb-nums">
+            <input type="number" inputmode="numeric" id="faLife" placeholder="العمر (سنوات)">
+            <input type="date" id="faDate">
+          </div>
+          <button class="btn" id="faAdd" style="width:100%">إضافة أصل</button>
+        </div>
+        <div id="faList"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-months" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ كل الأدوات</button>
+        <div class="card-title" style="margin-top:8px">تحليل الأشهر</div>
+        <div class="tb-form">
+          <input type="text" id="moLbl" placeholder="الشهر (مثال: يناير ٢٠٢٦)">
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="moRev" placeholder="الإيرادات">
+            <input type="number" inputmode="decimal" id="moExp" placeholder="المصروفات">
+          </div>
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="moIn" placeholder="نقد داخل">
+            <input type="number" inputmode="decimal" id="moOut" placeholder="نقد خارج">
+          </div>
+          <button class="btn" id="moAdd" style="width:100%">إضافة شهر</button>
+        </div>
+        <div id="moChart" style="margin-top:10px"></div>
+        <div id="moList"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-backup" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ كل الأدوات</button>
+        <div class="card-title" style="margin-top:8px">النسخ الاحتياطي والاستعادة</div>
+        <p class="src-list">كل بياناتك (ميزان، قيود، أستاذ، وثائق، رواتب، عملاء، أصول، أشهر، موازنة، بيانات المنشأة) محفوظة على جهازك فقط. صدّرها ملفًا واحتفظ به.</p>
+        <button class="btn" id="bkExport" style="width:100%;margin-bottom:8px">⬇ تصدير نسخة احتياطية (JSON)</button>
+        <label class="doc-img-btn" for="bkFile">⬆ استعادة من ملف نسخة احتياطية</label>
+        <input type="file" id="bkFile" accept="application/json" style="display:none">
+        <div id="bkMsg"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="view-support">
     <div class="card">
       <div class="card-title">دعم برنامج رفيق المحاسب</div>
@@ -383,7 +588,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 2.0.0</p>
+      <p class="ver" id="verLine">الإصدار 3.0.0</p>
     </div>
   </section>
 
@@ -395,11 +600,12 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
   <button class="nav-btn" data-view="calcs"><span class="nav-ic">🧮</span>الحاسبات</button>
   <button class="nav-btn" data-view="tb"><span class="nav-ic">📊</span>القوائم</button>
   <button class="nav-btn" data-view="docs"><span class="nav-ic">🗂️</span>وثائقي <span class="nav-badge" id="docBadge" style="display:none"></span></button>
+  <button class="nav-btn" data-view="tools"><span class="nav-ic">🧰</span>أدوات</button>
 </nav>
 
 <div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
 
 <script src="vendor/qrcode.min.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

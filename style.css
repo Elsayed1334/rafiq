@@ -187,3 +187,9 @@ table.tbl tr.tot td{font-weight:700;color:var(--gold2);border-top:2px solid var(
   body.print-stmt #stmtWrap .card:first-of-type{display:none}
   body.print-inv #calcsListWrap,.calc-view .card-title,.calc-view .zk-row,.calc-view .btn,.calc-view .src-list{display:none!important}
 }
+
+/* ---------- v3 ---------- */
+@media print{
+  body.print-tpl .card,body.print-tpl .seg,body.print-tpl .zk-row,body.print-tpl .btn{display:none!important}
+  body.print-tpl #tpOutCard{display:block!important}
+}
