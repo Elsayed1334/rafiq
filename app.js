@@ -279,23 +279,27 @@ $('#tvCalc').onclick=()=>{
 
 /* إيجارات IFRS 16 */
 $('#lsCalc').onclick=()=>{
-  const pmt=numVal('lsPmt'),n=numVal('lsN'),freq=+$('#lsFreq').value,ra=numVal('lsR')/100;
+  const pmt=numVal('lsPmt'),n=numVal('lsN'),freq=+$('#lsFreq').value,ra=numVal('lsR')/100,idc=numVal('lsIdc');
   if(pmt<=0||n<=0||ra<=0){$('#lsResult').innerHTML='<div class="zk-verdict">أدخل قيمة الدفعة وعددها والمعدل</div>';return;}
+  if(n>360){$('#lsResult').innerHTML='<div class="zk-verdict">الحد الأقصى ٣٦٠ فترة لعرض الجدول الكامل</div>';return;}
   const r=ra/freq;
   const pv=pmt*(1-Math.pow(1+r,-n))/r;
-  let bal=pv,totInt=0,rows='';
-  const show=Math.min(n,12);
-  for(let i=1;i<=show;i++){
-    const intr=bal*r, princ=pmt-intr; bal-=princ; totInt+=intr;
-    rows+='<tr><td>'+arNum(i)+'</td><td>'+fmt2(pmt)+'</td><td>'+fmt2(intr)+'</td><td>'+fmt2(princ)+'</td><td>'+fmt2(Math.max(bal,0))+'</td></tr>';
+  const rou=pv+idc;
+  const dep=rou/n;
+  let bal=pv,nbv=rou,rows='';
+  for(let i=1;i<=n;i++){
+    const intr=bal*r, princ=pmt-intr; bal-=princ; nbv-=dep;
+    rows+='<tr><td>'+arNum(i)+'</td><td>'+fmt2(pmt)+'</td><td>'+fmt2(intr)+'</td><td>'+fmt2(princ)+'</td><td>'+fmt2(Math.max(bal,0))+'</td><td>'+fmt2(dep)+'</td><td>'+fmt2(Math.max(nbv,0))+'</td></tr>';
   }
   const fullInt=pmt*n-pv;
   $('#lsResult').innerHTML='<div class="res-box">'+
-    '<div class="res-line"><span>القيمة الحالية لدفعات الإيجار = الالتزام المبدئي وأصل حق الاستخدام</span><b>'+fmt(pv)+'</b></div>'+
-    '<div class="res-line"><span>إجمالي الدفعات</span><b>'+fmt(pmt*n)+'</b></div>'+
+    '<div class="res-line"><span>القيمة الحالية = الالتزام المبدئي</span><b>'+fmt(pv)+'</b></div>'+
+    '<div class="res-line"><span>أصل حق الاستخدام (القيمة الحالية + المصاريف المباشرة)</span><b>'+fmt(rou)+'</b></div>'+
+    '<div class="res-line"><span>إهلاك أصل حق الاستخدام لكل فترة</span><b>'+fmt(dep)+'</b></div>'+
     '<div class="res-line"><span>إجمالي فائدة الإيجار على كامل المدة</span><b>'+fmt(fullInt)+'</b></div></div>'+
-    '<div class="tbl-scroll"><table class="tbl"><tr><th>الفترة</th><th>الدفعة</th><th>الفائدة</th><th>أصل الدين</th><th>الرصيد</th></tr>'+rows+'</table></div>'+
-    (n>show?'<p class="src-list" style="margin-top:6px">يُعرض أول '+arNum(show)+' فترة من أصل '+arNum(n)+'.</p>':'');
+    '<p class="src-list" style="margin-top:8px">القيد المبدئي:<br>من ح/ أصل حق الاستخدام '+fmt2(rou)+'<br>إلى ح/ التزام عقد الإيجار '+fmt2(pv)+(idc>0?'<br>إلى ح/ النقدية (مصاريف مباشرة) '+fmt2(idc):'')+'</p>'+
+    '<p class="src-list" style="margin-top:6px">قيد كل فترة:<br>من ح/ مصروف فائدة الإيجار (عمود الفائدة)<br>من ح/ التزام عقد الإيجار (عمود أصل الدين)<br>إلى ح/ النقدية (الدفعة)<br>ومن ح/ مصروف إهلاك أصل حق الاستخدام إلى ح/ مجمع إهلاك أصل حق الاستخدام بقيمة '+fmt2(dep)+'</p>'+
+    '<div class="tbl-scroll" style="max-height:420px;overflow-y:auto"><table class="tbl"><tr><th>الفترة</th><th>الدفعة</th><th>الفائدة</th><th>أصل الدين</th><th>رصيد الالتزام</th><th>إهلاك الأصل</th><th>صافي الأصل</th></tr>'+rows+'</table></div>';
 };
 
 /* سندات */
@@ -1746,3 +1750,62 @@ $('#hfCalc').onclick=()=>{
     '<p class="src-list" style="margin-top:6px">إذا كان الأصل يمثل «عملية غير مستمرة» (مكون رئيسي أو خط أعمال تُخلى عنه): تُعرض نتيجته بعد الضريبة في سطر واحد مستقل في قائمة الدخل (كما في حاسبة IFRS 18 لدينا)، ويُعاد عرض المقارنات.</p>';
 };
 addReportBar('hfResult','calc-hfs','أصول معدة للبيع IFRS 5',()=>$('#hfResult').innerText.trim()||null);
+
+/* ---------- v6: الضرائب المؤجلة IAS 12 ---------- */
+$('#dtCalc').onclick=()=>{
+  const kind=$('#dtKind').value,carry=numVal('dtCarry'),base=numVal('dtBase'),rate=numVal('dtRate')/100;
+  if(rate<=0){$('#dtResult').innerHTML='<div class="zk-verdict">أدخل معدل الضريبة</div>';return;}
+  const diff=carry-base;
+  // أصل: فرق موجب = خاضع للضريبة (التزام مؤجل)؛ سالب = قابل للخصم (أصل مؤجل). الالتزام بالعكس.
+  const taxable=kind==='asset'?diff>0:diff<0;
+  const amt=Math.abs(diff)*rate;
+  const label=taxable?'التزام ضريبة مؤجلة':'أصل ضريبة مؤجلة';
+  $('#dtResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>الفرق المؤقت</span><b>'+fmt2(Math.abs(diff))+' ريال '+(taxable?'(خاضع للضريبة)':'(قابل للخصم)')+'</b></div>'+
+    '<div class="res-line"><span>'+label+'</span><b>'+fmt2(amt)+' ريال</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">القيد:<br>'+
+    (taxable?'من ح/ مصروف ضريبة الدخل المؤجلة '+fmt2(amt)+'<br>إلى ح/ التزام ضريبة مؤجلة '+fmt2(amt)
+            :'من ح/ أصل ضريبة مؤجلة '+fmt2(amt)+'<br>إلى ح/ مصروف ضريبة الدخل المؤجلة (تخفيض) '+fmt2(amt))+'</p>'+
+    '<p class="src-list" style="margin-top:6px">وفق IAS 12: الفرق المؤقت = القيمة الدفترية − الأساس الضريبي. للأصل: الفرق الموجب ينشئ التزامًا مؤجلًا والسالب أصلًا مؤجلًا، وللالتزام العكس. لا يجوز خصم الضرائب المؤجلة لقيمتها الحالية، ولا يُعترف بأصل الضريبة المؤجلة إلا بقدر ما يكون من المرجح توافر أرباح خاضعة للضريبة مستقبلًا لاستخدامه.</p>';
+};
+addReportBar('dtResult','calc-dtax','الضرائب المؤجلة IAS 12',()=>$('#dtResult').innerText.trim()||null);
+
+/* ---------- v6: هبوط القيمة IAS 36 ---------- */
+$('#imCalc').onclick=()=>{
+  const carry=numVal('imCarry'),fv=numVal('imFv'),viu=numVal('imViu');
+  if(carry<=0){$('#imResult').innerHTML='<div class="zk-verdict">أدخل القيمة الدفترية</div>';return;}
+  const rec=Math.max(fv,viu);
+  const loss=carry-rec;
+  $('#imResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>المبلغ القابل للاسترداد (الأعلى من القيمتين)</span><b>'+fmt2(rec)+' ريال</b></div>'+
+    (loss>0?'<div class="res-line"><span>خسارة الهبوط</span><b>'+fmt2(loss)+' ريال</b></div>'
+           :'<div class="res-line"><span>لا هبوط — القابل للاسترداد يغطي الدفترية</span><b>✓</b></div>')+'</div>'+
+    (loss>0?'<p class="src-list" style="margin-top:8px">القيد:<br>من ح/ خسارة هبوط القيمة '+fmt2(loss)+'<br>إلى ح/ مجمع هبوط الأصل '+fmt2(loss)+'</p>':'')+
+    '<p class="src-list" style="margin-top:8px">وفق IAS 36: يُختبر الهبوط عند وجود مؤشرات (وسنويًا للشهرة والأصول غير المحددة العمر). المبلغ القابل للاسترداد هو الأعلى من القيمة العادلة ناقص تكاليف البيع والقيمة الاستخدامية. إن تعذر تقدير التدفقات للأصل منفردًا يُختبر ضمن «وحدة توليد النقدية»، وتوزع الخسارة أولًا على الشهرة ثم على باقي الأصول بنسبتها. يجوز عكس خسارة الهبوط لاحقًا (باستثناء الشهرة — لا يُعكس هبوطها أبدًا).</p>';
+};
+addReportBar('imResult','calc-imp','اختبار هبوط القيمة IAS 36',()=>$('#imResult').innerText.trim()||null);
+
+/* ---------- v6: التدفقات النقدية IAS 7 بالطريقتين ---------- */
+$('#c7Calc').onclick=()=>{
+  const cust=numVal('c7Cust'),sup=numVal('c7Sup'),emp=numVal('c7Emp'),oth=numVal('c7Oth'),int=numVal('c7Int'),tax=numVal('c7Tax');
+  const direct=cust-sup-emp-oth-int-tax;
+  const ni=numVal('c7Ni'),dep=numVal('c7Dep'),inte=numVal('c7IntE');
+  const dAr=numVal('c7DAr'),dInv=numVal('c7DInv'),dAp=numVal('c7DAp');
+  const indirect=ni+dep+inte-dAr-dInv+dAp-int-tax;
+  const row=(l,v,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td>'+fmt2(v)+'</td></tr>';
+  $('#c7Result').innerHTML='<div class="tbl-scroll" style="margin-top:10px"><table class="tbl">'+
+    '<tr><th>الطريقة المباشرة — التدفقات التشغيلية</th><th>ريال</th></tr>'+
+    row('نقدية مستلمة من العملاء',cust)+row('(−) مدفوعة للموردين',sup)+row('(−) مدفوعة للموظفين',emp)+row('(−) مصروفات أخرى مدفوعة',oth)+row('(−) فوائد مدفوعة',int)+row('(−) ضرائب دخل مدفوعة',tax)+
+    row('صافي التدفق من الأنشطة التشغيلية',direct,'tot')+'</table></div>'+
+    '<div class="tbl-scroll" style="margin-top:10px"><table class="tbl">'+
+    '<tr><th>الطريقة غير المباشرة — التدفقات التشغيلية</th><th>ريال</th></tr>'+
+    row('صافي الربح قبل الضريبة',ni)+row('(+) الإهلاك والإطفاء',dep)+row('(+) مصروف الفوائد',inte)+
+    row((dAr>=0?'(−) زيادة العملاء':'(+) نقص العملاء'),-dAr)+
+    row((dInv>=0?'(−) زيادة المخزون':'(+) نقص المخزون'),-dInv)+
+    row((dAp>=0?'(+) زيادة الموردين':'(−) نقص الموردين'),dAp)+
+    row('(−) فوائد مدفوعة',int)+row('(−) ضرائب مدفوعة',tax)+
+    row('صافي التدفق من الأنشطة التشغيلية',indirect,'tot')+'</table></div>'+
+    '<p class="src-list" style="margin-top:8px">وفق IAS 7: يجوز عرض التدفقات التشغيلية بالطريقة المباشرة (ويُشجَّع عليها) أو غير المباشرة، وكلتاهما تصل لنفس الصافي عند اتساق البيانات. تُعرض الفوائد والضرائب المدفوعة منفصلة في كلتا الطريقتين.</p>';
+};
+addReportBar('c7Result','calc-cf7','التدفقات النقدية IAS 7',()=>$('#c7Result').innerText.trim()||null);
+addReportBar('lsResult','calc-lease','عقد الإيجار IFRS 16',()=>$('#lsResult').innerText.trim()||null);
