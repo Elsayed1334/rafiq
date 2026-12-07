@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -48,6 +48,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec guide-card" data-g="1"><span class="hs-ic">🤝</span><div><div class="hs-t">التعامل مع الموردين والعملاء</div><div class="hs-s">فوترة، شروط دفع، مطابقات، أعمار ذمم، تحصيل</div></div></div>
       <div class="card home-sec guide-card" data-g="2"><span class="hs-ic">🏭</span><div><div class="hs-t">ما يحتاجه محاسب التكاليف</div><div class="hs-s">عناصر التكلفة، التحميل، نقطة التعادل، الموازنات والانحرافات</div></div></div>
       <div class="card home-sec guide-card" data-g="3"><span class="hs-ic">📈</span><div><div class="hs-t">الاعتراف بالإيراد عبر الزمن — IFRS 15</div><div class="hs-s">نموذج الخطوات الخمس وقياس التقدم بنسبة الإنجاز</div></div></div>
+      <div class="card home-sec guide-card" data-g="4"><span class="hs-ic">🏦</span><div><div class="hs-t">التسوية البنكية خطوة بخطوة</div><div class="hs-s">من كشف البنك إلى الرصيد المعدل المطابق للدفاتر</div></div></div>
+      <div class="card home-sec guide-card" data-g="5"><span class="hs-ic">✍️</span><div><div class="hs-t">شكل قيود اليومية وأمثلة جاهزة</div><div class="hs-s">القيد البسيط والمركب + قيود جاهزة لأشهر العمليات</div></div></div>
     </div>
     <div id="guideDetail" style="display:none">
       <div class="card">
@@ -66,6 +68,11 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="lease"><span class="hs-ic">🏢</span><div><div class="hs-t">عقود الإيجار — IFRS 16</div><div class="hs-s">القيمة الحالية لدفعات الإيجار وجدول الإطفاء</div></div></div>
       <div class="card home-sec calc-card" data-c="bond"><span class="hs-ic">📜</span><div><div class="hs-t">فوائد السندات</div><div class="hs-s">سعر السند وقسط/خصم الإصدار والإطفاء بالمعدل الفعلي</div></div></div>
       <div class="card home-sec calc-card" data-c="poc"><span class="hs-ic">📐</span><div><div class="hs-t">الإيراد بنسبة الإنجاز — IFRS 15</div><div class="hs-s">إيراد العقود طويلة الأجل بطريقة التكلفة إلى التكلفة</div></div></div>
+      <div class="card home-sec calc-card" data-c="dep"><span class="hs-ic">📉</span><div><div class="hs-t">حاسبة الإهلاك</div><div class="hs-s">قسط ثابت، قسط متناقص، وحدات إنتاج — مع جدول سنوي</div></div></div>
+      <div class="card home-sec calc-card" data-c="inv"><span class="hs-ic">📦</span><div><div class="hs-t">حاسبة المخزون</div><div class="hs-s">تكلفة المبيعات والمخزون الأخير بطريقتي FIFO والمتوسط المرجح</div></div></div>
+      <div class="card home-sec calc-card" data-c="recon"><span class="hs-ic">🏦</span><div><div class="hs-t">التسوية البنكية</div><div class="hs-s">أدخل البنود وشاهد الرصيد المعدل يتطابق</div></div></div>
+      <div class="card home-sec calc-card" data-c="payroll"><span class="hs-ic">👥</span><div><div class="hs-t">الرواتب ونهاية الخدمة</div><div class="hs-s">مسير رواتب بالتأمينات + مكافأة نهاية الخدمة والإجازات بنظام العمل السعودي</div></div></div>
+      <div class="card home-sec calc-card" data-c="invoice"><span class="hs-ic">🧾</span><div><div class="hs-t">فاتورة ضريبية + QR</div><div class="hs-s">فاتورة بسيطة بضريبة ١٥٪ ورمز QR متوافق مع زاتكا</div></div></div>
     </div>
 
     <div class="calc-view" id="calc-interest" style="display:none">
@@ -140,10 +147,128 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div id="pcResult"></div>
       </div>
     </div>
+
+    <div class="calc-view" id="calc-dep" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">حاسبة الإهلاك</div>
+        <div class="seg"><button class="seg-b active" data-t="sl">قسط ثابت</button><button class="seg-b" data-t="ddb">قسط متناقص (مضاعف)</button><button class="seg-b" data-t="uop">وحدات الإنتاج</button></div>
+        <div class="zk-row"><label>تكلفة الأصل (ريال)</label><input type="number" inputmode="decimal" id="dpCost" placeholder="مثال: 100000"></div>
+        <div class="zk-row"><label>القيمة التخريدية (ريال)</label><input type="number" inputmode="decimal" id="dpSalv" placeholder="مثال: 10000"></div>
+        <div class="zk-row"><label>العمر الإنتاجي (سنوات)</label><input type="number" inputmode="numeric" id="dpLife" placeholder="مثال: 5"></div>
+        <div id="dpUopRows" style="display:none">
+          <div class="zk-row"><label>إجمالي الوحدات المقدرة على العمر</label><input type="number" inputmode="decimal" id="dpUnits" placeholder="مثال: 100000"></div>
+          <div class="zk-row"><label>الوحدات المنتجة كل سنة (افصل بفاصلة)</label><input type="text" id="dpPerYear" placeholder="مثال: 25000,30000,20000,15000,10000"></div>
+        </div>
+        <button class="btn" id="dpCalc" style="width:100%;margin-top:6px">احسب وجدول</button>
+        <div id="dpResult"></div>
+        <p class="src-list" style="margin-top:10px">المتناقص المضاعف: معدل = ٢ ÷ العمر، يطبق على القيمة الدفترية دون تجاوز القيمة التخريدية.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-inv" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">حاسبة المخزون — FIFO والمتوسط المرجح</div>
+        <div class="zk-row"><label>مخزون أول المدة: الكمية</label><input type="number" inputmode="decimal" id="ivOpenQ" placeholder="مثال: 100"></div>
+        <div class="zk-row"><label>مخزون أول المدة: تكلفة الوحدة</label><input type="number" inputmode="decimal" id="ivOpenC" placeholder="مثال: 10"></div>
+        <div class="zk-row"><label>المشتريات: كل دفعة «كمية × تكلفة» في سطر</label><textarea id="ivPurch" rows="4" placeholder="50 × 12&#10;80 × 13.5" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px"></textarea></div>
+        <div class="zk-row"><label>الوحدات المباعة خلال الفترة</label><input type="number" inputmode="decimal" id="ivSold" placeholder="مثال: 150"></div>
+        <button class="btn" id="ivCalc" style="width:100%;margin-top:6px">احسب بالطريقتين</button>
+        <div id="ivResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-recon" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">التسوية البنكية</div>
+        <div class="card-title" style="font-size:14px">جانب كشف البنك</div>
+        <div class="zk-row"><label>رصيد كشف البنك</label><input type="number" inputmode="decimal" id="rcBank" placeholder="0"></div>
+        <div class="zk-row"><label>(+) إيداعات في الطريق (لم تظهر بالكشف)</label><input type="number" inputmode="decimal" id="rcDep" placeholder="0"></div>
+        <div class="zk-row"><label>(−) شيكات صادرة لم تُصرف</label><input type="number" inputmode="decimal" id="rcChk" placeholder="0"></div>
+        <div class="card-title" style="font-size:14px;margin-top:14px">جانب الدفاتر</div>
+        <div class="zk-row"><label>رصيد النقدية بالدفاتر</label><input type="number" inputmode="decimal" id="rcBook" placeholder="0"></div>
+        <div class="zk-row"><label>(+) مقبوضات حصلها البنك ولم تسجل (تحصيل ذمم، فوائد)</label><input type="number" inputmode="decimal" id="rcColl" placeholder="0"></div>
+        <div class="zk-row"><label>(−) مبالغ خصمها البنك ولم تسجل (رسوم، شيكات مرتجعة)</label><input type="number" inputmode="decimal" id="rcChg" placeholder="0"></div>
+        <button class="btn" id="rcCalc" style="width:100%;margin-top:6px">سوِّ وطابق</button>
+        <div id="rcResult"></div>
+        <p class="src-list" style="margin-top:10px">الرصيد المعدل من الجانبين يجب أن يتطابق. القيود التصحيحية تُسجل في الدفاتر لبنود جانب الدفاتر فقط (انظر دليل التسوية في تبويب الأدلة).</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-payroll" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">مسير الرواتب (نظام العمل السعودي)</div>
+        <div class="tb-form">
+          <input type="text" id="prName" placeholder="اسم الموظف">
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="prBasic" placeholder="الأساسي">
+            <input type="number" inputmode="decimal" id="prHous" placeholder="بدل سكن">
+          </div>
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="prAllow" placeholder="بدلات أخرى">
+            <input type="number" inputmode="decimal" id="prOt" placeholder="ساعات إضافية">
+          </div>
+          <input type="number" inputmode="decimal" id="prDed" placeholder="خصومات أخرى (سلف، غياب)">
+          <button class="btn" id="prAdd" style="width:100%">إضافة للمسير</button>
+        </div>
+        <div id="prTable"></div>
+        <p class="src-list" style="margin-top:8px">التأمينات: الموظف ٩٫٧٥٪ من (الأساسي + السكن) بحد أقصى ٤٥,٠٠٠، وصاحب العمل ١١٫٧٥٪. الإضافي: ساعة الأساسي + ٥٠٪.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">مكافأة نهاية الخدمة والإجازات</div>
+        <div class="zk-row"><label>الأجر الفعلي الشهري الأخير (الأساسي + البدلات الثابتة)</label><input type="number" inputmode="decimal" id="esWage" placeholder="مثال: 8000"></div>
+        <div class="zk-row"><label>سنوات الخدمة</label><input type="number" inputmode="decimal" id="esYears" placeholder="مثال: 7"></div>
+        <div class="zk-row"><label>سبب نهاية العلاقة</label>
+          <select id="esReason"><option value="term">إنهاء من صاحب العمل / انتهاء عقد</option><option value="resign">استقالة الموظف</option></select></div>
+        <button class="btn" id="esCalc" style="width:100%;margin-top:6px">احسب المكافأة والإجازة</button>
+        <div id="esResult"></div>
+        <p class="src-list" style="margin-top:10px">المادة ٨٤: نصف شهر عن كل سنة من أول ٥ سنوات، وشهر كامل عن كل سنة بعدها. الاستقالة (م٨٥): أقل من سنتين لا مكافأة، ٢–٥ ثلثها، ٥–١٠ ثلثاها، ١٠+ كاملة. الإجازة السنوية: ٢١ يومًا، و٣٠ يومًا بعد ٥ سنوات خدمة (م١٠٩)، براتب يومي = الأجر ÷ ٣٠.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-invoice" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">فاتورة ضريبية بسيطة + QR</div>
+        <div class="zk-row"><label>اسم البائع / المنشأة</label><input type="text" id="inSeller" placeholder="مثال: مؤسسة النخبة"></div>
+        <div class="zk-row"><label>الرقم الضريبي (١٥ خانة)</label><input type="text" inputmode="numeric" id="inVat" placeholder="3xxxxxxxxxxxxxx"></div>
+        <div class="zk-row"><label>اسم العميل (اختياري)</label><input type="text" id="inBuyer" placeholder=""></div>
+        <div class="zk-row"><label>وصف البيع</label><input type="text" id="inDesc" placeholder="مثال: خدمات استشارية"></div>
+        <div class="zk-row"><label>المبلغ قبل الضريبة (ريال)</label><input type="number" inputmode="decimal" id="inNet" placeholder="0"></div>
+        <button class="btn" id="inMake" style="width:100%;margin-top:6px">أصدر الفاتورة</button>
+        <div id="invOut"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ميزان المراجعة والقوائم -->
   <section class="view" id="view-tb">
+    <div class="card">
+      <div class="card-title">قيد يومية سريع</div>
+      <p class="src-list">سجّل قيدًا (مدين/دائن بمبلغ واحد) ورحّله لميزان المراجعة بزر واحد. أمثلة القيود الجاهزة في تبويب الأدلة.</p>
+      <div class="tb-form">
+        <input type="date" id="jeDate">
+        <div class="tb-nums">
+          <input type="text" id="jeDrName" placeholder="حساب مدين (من ح/)">
+          <input type="text" id="jeCrName" placeholder="حساب دائن (إلى ح/)">
+        </div>
+        <div class="tb-nums">
+          <select id="jeDrCls"></select>
+          <select id="jeCrCls"></select>
+        </div>
+        <input type="number" inputmode="decimal" id="jeAmt" placeholder="المبلغ">
+        <input type="text" id="jeNote" placeholder="البيان (اختياري)">
+        <button class="btn" id="jeAdd" style="width:100%">تسجيل القيد</button>
+      </div>
+      <div id="jeList"></div>
+      <div class="tb-actions" id="jePostWrap" style="display:none">
+        <button class="btn" id="jePost" style="flex:1">ترحيل كل القيود لميزان المراجعة</button>
+        <button class="btn ghost" id="jeClear" style="flex:1">مسح القيود</button>
+      </div>
+    </div>
     <div class="card">
       <div class="card-title">ميزان المراجعة</div>
       <p class="src-list">أضف حسابات ميزان المراجعة، وسيُصدر التطبيق منها قوائم الدخل والمركز المالي والتغير في حقوق الملكية والتدفقات النقدية المبسطة. تُحفظ البيانات على جهازك فقط.</p>
@@ -187,8 +312,13 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
           <button class="mk-tab" data-s="bs">المركز المالي</button>
           <button class="mk-tab" data-s="eq">حقوق الملكية</button>
           <button class="mk-tab" data-s="cf">التدفقات النقدية</button>
+          <button class="mk-tab" data-s="an">التحليل المالي</button>
         </div>
         <div id="stmtBody"></div>
+        <div class="tb-actions" style="margin-top:12px">
+          <button class="btn ghost" id="stmtCsv">⬇ تنزيل Excel (CSV)</button>
+          <button class="btn ghost" id="stmtPdf">🖨 طباعة / حفظ PDF</button>
+        </div>
       </div>
     </div>
   </section>
@@ -221,6 +351,12 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       </div>
     </div>
     <div id="docList"></div>
+
+    <div class="card">
+      <div class="card-title">تقويم المواعيد الضريبية والرسمية</div>
+      <p class="src-list">مواعيد السعودية المتكررة: ضريبة القيمة المضافة، الاستقطاع، التأمينات، والزكاة/الدخل (بافتراض سنة مالية تنتهي ٣١ ديسمبر). علّم «تم» عند الإنجاز.</p>
+      <div id="taxCal"></div>
+    </div>
   </section>
 
   <!-- دعم البرنامج -->
@@ -247,7 +383,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 1.0.1</p>
+      <p class="ver" id="verLine">الإصدار 2.0.0</p>
     </div>
   </section>
 
@@ -263,6 +399,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 
 <div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
 
-<script src="app.js?v=2"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
