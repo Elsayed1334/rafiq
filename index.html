@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1c30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>رفيق المحاسب</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
+</script>
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <img src="img/icon-192.png" alt="رفيق المحاسب" class="brand-logo">
+    <div>
+      <div class="brand-name">رفيق المحاسب</div>
+      <div class="brand-sub" id="todayLine"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- الرئيسية -->
+  <section class="view active" id="view-home">
+    <div class="doc-alert" id="docAlert" style="display:none"></div>
+    <div class="card home-sec" id="goGuides"><span class="hs-ic">📚</span><div><div class="hs-t">الأدلة العملية</div><div class="hs-s">الإقرارات الضريبية والزكاة، الموردون والعملاء، محاسبة التكاليف، وIFRS 15</div></div></div>
+    <div class="card home-sec" id="goCalcs"><span class="hs-ic">🧮</span><div><div class="hs-t">الحاسبات المالية</div><div class="hs-s">فوائد، قيمة زمنية للنقود، إيجارات IFRS 16، سندات، نسبة إنجاز</div></div></div>
+    <div class="card home-sec" id="goTb"><span class="hs-ic">📊</span><div><div class="hs-t">ميزان المراجعة والقوائم</div><div class="hs-s">أدخل ميزان المراجعة وأصدر قوائم الدخل والمركز المالي وحقوق الملكية والتدفقات</div></div></div>
+    <div class="card home-sec" id="goDocs"><span class="hs-ic">🗂️</span><div><div class="hs-t">وثائقي وتراخيصي</div><div class="hs-s">إقامات، سجل تجاري، رخص، تأمين — مع تنبيه قبل الانتهاء</div></div></div>
+    <div class="card home-sec" id="goSupport"><span class="hs-ic">⭐</span><div><div class="hs-t">دعم البرنامج</div><div class="hs-s">ساهم في تطوير رفيق المحاسب ونشره</div></div></div>
+  </section>
+
+  <!-- الأدلة -->
+  <section class="view" id="view-guides">
+    <div id="guidesListWrap">
+      <div class="card home-sec guide-card" data-g="0"><span class="hs-ic">🧾</span><div><div class="hs-t">الإقرارات الضريبية والزكاة خطوة بخطوة</div><div class="hs-s">ضريبة القيمة المضافة، ضريبة الدخل، الزكاة، الاستقطاع — عبر زاتكا</div></div></div>
+      <div class="card home-sec guide-card" data-g="1"><span class="hs-ic">🤝</span><div><div class="hs-t">التعامل مع الموردين والعملاء</div><div class="hs-s">فوترة، شروط دفع، مطابقات، أعمار ذمم، تحصيل</div></div></div>
+      <div class="card home-sec guide-card" data-g="2"><span class="hs-ic">🏭</span><div><div class="hs-t">ما يحتاجه محاسب التكاليف</div><div class="hs-s">عناصر التكلفة، التحميل، نقطة التعادل، الموازنات والانحرافات</div></div></div>
+      <div class="card home-sec guide-card" data-g="3"><span class="hs-ic">📈</span><div><div class="hs-t">الاعتراف بالإيراد عبر الزمن — IFRS 15</div><div class="hs-s">نموذج الخطوات الخمس وقياس التقدم بنسبة الإنجاز</div></div></div>
+    </div>
+    <div id="guideDetail" style="display:none">
+      <div class="card">
+        <button class="btn ghost" id="guideBack">‹ كل الأدلة</button>
+        <div class="card-title" id="guideTitle" style="margin-top:8px"></div>
+        <div id="guideBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الحاسبات -->
+  <section class="view" id="view-calcs">
+    <div id="calcsListWrap">
+      <div class="card home-sec calc-card" data-c="interest"><span class="hs-ic">💰</span><div><div class="hs-t">حاسبة الفائدة</div><div class="hs-s">فائدة بسيطة وفائدة مركبة</div></div></div>
+      <div class="card home-sec calc-card" data-c="tvm"><span class="hs-ic">⏳</span><div><div class="hs-t">القيمة الزمنية للنقود</div><div class="hs-s">معاملات القيمة الحالية والمستقبلية ومعاملات الدفعات الدورية</div></div></div>
+      <div class="card home-sec calc-card" data-c="lease"><span class="hs-ic">🏢</span><div><div class="hs-t">عقود الإيجار — IFRS 16</div><div class="hs-s">القيمة الحالية لدفعات الإيجار وجدول الإطفاء</div></div></div>
+      <div class="card home-sec calc-card" data-c="bond"><span class="hs-ic">📜</span><div><div class="hs-t">فوائد السندات</div><div class="hs-s">سعر السند وقسط/خصم الإصدار والإطفاء بالمعدل الفعلي</div></div></div>
+      <div class="card home-sec calc-card" data-c="poc"><span class="hs-ic">📐</span><div><div class="hs-t">الإيراد بنسبة الإنجاز — IFRS 15</div><div class="hs-s">إيراد العقود طويلة الأجل بطريقة التكلفة إلى التكلفة</div></div></div>
+    </div>
+
+    <div class="calc-view" id="calc-interest" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">حاسبة الفائدة</div>
+        <div class="seg"><button class="seg-b active" data-t="simple">بسيطة</button><button class="seg-b" data-t="compound">مركبة</button></div>
+        <div class="zk-row"><label>أصل المبلغ (ريال)</label><input type="number" inputmode="decimal" id="inP" placeholder="0"></div>
+        <div class="zk-row"><label>معدل الفائدة السنوي (%)</label><input type="number" inputmode="decimal" id="inR" placeholder="مثال: 8"></div>
+        <div class="zk-row"><label>المدة (سنوات)</label><input type="number" inputmode="decimal" id="inT" placeholder="مثال: 2"></div>
+        <div class="zk-row" id="inMRow" style="display:none"><label>مرات التركيب في السنة</label>
+          <select id="inM"><option value="1">سنوي</option><option value="2">نصف سنوي</option><option value="4">ربع سنوي</option><option value="12" selected>شهري</option><option value="365">يومي</option></select></div>
+        <button class="btn" id="inCalc" style="width:100%;margin-top:6px">احسب</button>
+        <div id="inResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-tvm" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">معاملات القيمة الزمنية للنقود</div>
+        <div class="zk-row"><label>معدل الفائدة لكل فترة (%)</label><input type="number" inputmode="decimal" id="tvR" placeholder="مثال: 10"></div>
+        <div class="zk-row"><label>عدد الفترات</label><input type="number" inputmode="numeric" id="tvN" placeholder="مثال: 5"></div>
+        <div class="zk-row"><label>المبلغ (اختياري — لعرض القيم بالريال)</label><input type="number" inputmode="decimal" id="tvA" placeholder="مثال: 1000"></div>
+        <button class="btn" id="tvCalc" style="width:100%;margin-top:6px">احسب المعاملات</button>
+        <div id="tvResult"></div>
+        <p class="src-list" style="margin-top:10px">المعاملات نفسها الموجودة في جداول القيمة الزمنية: معامل القيمة المستقبلية لمبلغ واحد، معامل القيمة الحالية لمبلغ واحد، معامل القيمة المستقبلية لدفعة دورية، ومعامل القيمة الحالية لدفعة دورية.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-lease" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">عقود الإيجار — IFRS 16</div>
+        <div class="zk-row"><label>قيمة الدفعة الدورية (ريال)</label><input type="number" inputmode="decimal" id="lsPmt" placeholder="مثال: 10000"></div>
+        <div class="zk-row"><label>عدد الدفعات</label><input type="number" inputmode="numeric" id="lsN" placeholder="مثال: 36"></div>
+        <div class="zk-row"><label>دورية الدفعات</label>
+          <select id="lsFreq"><option value="12" selected>شهرية</option><option value="4">ربع سنوية</option><option value="1">سنوية</option></select></div>
+        <div class="zk-row"><label>معدل الفائدة السنوي الضمني / الإضافي (%)</label><input type="number" inputmode="decimal" id="lsR" placeholder="مثال: 6"></div>
+        <button class="btn" id="lsCalc" style="width:100%;margin-top:6px">احسب الالتزام</button>
+        <div id="lsResult"></div>
+        <p class="src-list" style="margin-top:10px">بموجب IFRS 16 يُثبت المستأجر «أصل حق استخدام» و«التزام إيجار» بالقيمة الحالية لدفعات الإيجار. يُعرض جدول الإطفاء لأول 12 فترة.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-bond" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">حاسبة فوائد السندات</div>
+        <div class="zk-row"><label>القيمة الاسمية للسند (ريال)</label><input type="number" inputmode="decimal" id="bdFace" placeholder="مثال: 100000"></div>
+        <div class="zk-row"><label>معدل الكوبون السنوي الاسمي (%)</label><input type="number" inputmode="decimal" id="bdC" placeholder="مثال: 8"></div>
+        <div class="zk-row"><label>العائد المطلوب في السوق (%)</label><input type="number" inputmode="decimal" id="bdY" placeholder="مثال: 10"></div>
+        <div class="zk-row"><label>عدد الفترات حتى الاستحقاق</label><input type="number" inputmode="numeric" id="bdN" placeholder="مثال: 5"></div>
+        <div class="zk-row"><label>دفع الكوبون</label>
+          <select id="bdM"><option value="1" selected>سنوي</option><option value="2">نصف سنوي</option></select></div>
+        <button class="btn" id="bdCalc" style="width:100%;margin-top:6px">احسب سعر السند</button>
+        <div id="bdResult"></div>
+        <p class="src-list" style="margin-top:10px">سعر السند = القيمة الحالية للكوبونات + القيمة الحالية للقيمة الاسمية بسعر السوق. يُعرض جدول الإطفاء بطريقة المعدل الفعلي لأول 10 فترات.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-poc" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">الإيراد بنسبة الإنجاز — IFRS 15</div>
+        <div class="zk-row"><label>قيمة العقد الإجمالية (ريال)</label><input type="number" inputmode="decimal" id="pcContract" placeholder="مثال: 1000000"></div>
+        <div class="zk-row"><label>إجمالي التكلفة المقدرة للعقد (ريال)</label><input type="number" inputmode="decimal" id="pcEstCost" placeholder="مثال: 800000"></div>
+        <div class="zk-row"><label>التكلفة المتراكمة حتى تاريخه (ريال)</label><input type="number" inputmode="decimal" id="pcCostTd" placeholder="مثال: 300000"></div>
+        <div class="zk-row"><label>الإيراد المعترف به في سنوات سابقة (ريال)</label><input type="number" inputmode="decimal" id="pcPrevRev" placeholder="0"></div>
+        <div class="zk-row"><label>المبالغ المفوترة للعميل حتى تاريخه (ريال — لاحتساب أصل/التزام العقد)</label><input type="number" inputmode="decimal" id="pcBilled" placeholder="0"></div>
+        <button class="btn" id="pcCalc" style="width:100%;margin-top:6px">احسب الإيراد</button>
+        <div id="pcResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ميزان المراجعة والقوائم -->
+  <section class="view" id="view-tb">
+    <div class="card">
+      <div class="card-title">ميزان المراجعة</div>
+      <p class="src-list">أضف حسابات ميزان المراجعة، وسيُصدر التطبيق منها قوائم الدخل والمركز المالي والتغير في حقوق الملكية والتدفقات النقدية المبسطة. تُحفظ البيانات على جهازك فقط.</p>
+      <div class="tb-form">
+        <input type="text" id="tbName" placeholder="اسم الحساب (مثال: النقدية بالصندوق)">
+        <select id="tbCls"></select>
+        <div class="tb-nums">
+          <input type="number" inputmode="decimal" id="tbDr" placeholder="مدين">
+          <input type="number" inputmode="decimal" id="tbCr" placeholder="دائن">
+        </div>
+        <button class="btn" id="tbAdd" style="width:100%">إضافة الحساب</button>
+      </div>
+      <div class="tb-actions">
+        <button class="btn ghost" id="tbSample">تحميل مثال تجريبي</button>
+        <button class="btn ghost" id="tbClear">مسح الكل</button>
+      </div>
+    </div>
+    <div class="card" id="tbTableCard" style="display:none">
+      <div class="card-title">الحسابات المدخلة</div>
+      <div id="tbTable"></div>
+      <div class="tb-totals" id="tbTotals"></div>
+      <button class="btn" id="tbMake" style="width:100%;margin-top:10px">إصدار القوائم المالية</button>
+    </div>
+
+    <div id="stmtWrap" style="display:none">
+      <div class="card">
+        <div class="card-title">بيانات إضافية للتدفقات النقدية</div>
+        <div class="zk-row"><label>النقدية أول المدة (ريال)</label><input type="number" inputmode="decimal" id="cfOpenCash" placeholder="0"></div>
+        <div class="zk-row"><label>مصروف إهلاك الفترة (ريال)</label><input type="number" inputmode="decimal" id="cfDep" placeholder="0"></div>
+        <div class="zk-row"><label>التغير في الذمم المدينة خلال الفترة (+ زيادة / − نقص)</label><input type="number" inputmode="decimal" id="cfDAr" placeholder="0"></div>
+        <div class="zk-row"><label>التغير في المخزون (+ زيادة / − نقص)</label><input type="number" inputmode="decimal" id="cfDInv" placeholder="0"></div>
+        <div class="zk-row"><label>التغير في الذمم الدائنة (+ زيادة / − نقص)</label><input type="number" inputmode="decimal" id="cfDAp" placeholder="0"></div>
+        <div class="zk-row"><label>مشتريات أصول ثابتة خلال الفترة (ريال)</label><input type="number" inputmode="decimal" id="cfCapex" placeholder="0"></div>
+        <div class="zk-row"><label>صافي حركة القروض (+ اقتراض / − سداد)</label><input type="number" inputmode="decimal" id="cfLoan" placeholder="0"></div>
+        <div class="zk-row"><label>زيادة رأس المال المدفوعة خلال الفترة (ريال)</label><input type="number" inputmode="decimal" id="cfCapAdd" placeholder="0"></div>
+        <button class="btn" id="cfApply" style="width:100%;margin-top:6px">تحديث قائمة التدفقات</button>
+      </div>
+      <div class="card">
+        <div class="manasik-tabs" id="stmtTabs">
+          <button class="mk-tab active" data-s="is">قائمة الدخل</button>
+          <button class="mk-tab" data-s="bs">المركز المالي</button>
+          <button class="mk-tab" data-s="eq">حقوق الملكية</button>
+          <button class="mk-tab" data-s="cf">التدفقات النقدية</button>
+        </div>
+        <div id="stmtBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الوثائق -->
+  <section class="view" id="view-docs">
+    <div class="card">
+      <div class="card-title">وثائقي وتراخيصي</div>
+      <p class="src-list">سجّل الإقامات والسجلات والرخص والتأمينات مع صورة الوثيقة، وسينبّهك التطبيق في الرئيسية قبل انتهاء أي وثيقة بـ٣٠ يومًا. البيانات على جهازك فقط.</p>
+      <div class="tb-form">
+        <select id="dcType">
+          <option value="iqama">إقامة</option>
+          <option value="cr">سجل تجاري</option>
+          <option value="license">رخصة بلدية / تجارية</option>
+          <option value="pro">رخصة مهنية (هيئة المحاسبين وغيرها)</option>
+          <option value="med">تأمين طبي</option>
+          <option value="gosi">التأمينات الاجتماعية (GOSI)</option>
+          <option value="zatca">شهادة زكاة / ضريبة</option>
+          <option value="passport">جواز سفر</option>
+          <option value="other">أخرى</option>
+        </select>
+        <input type="text" id="dcName" placeholder="اسم صاحب الوثيقة / الجهة">
+        <input type="text" id="dcNum" placeholder="رقم الوثيقة">
+        <div class="zk-row" style="margin-bottom:0"><label>تاريخ الانتهاء</label><input type="date" id="dcExp"></div>
+        <input type="text" id="dcNote" placeholder="ملاحظة (اختياري)">
+        <label class="doc-img-btn" for="dcImg">📷 إرفاق صورة الوثيقة (اختياري)</label>
+        <input type="file" id="dcImg" accept="image/*" style="display:none">
+        <div id="dcImgPrev"></div>
+        <button class="btn" id="dcAdd" style="width:100%">حفظ الوثيقة</button>
+      </div>
+    </div>
+    <div id="docList"></div>
+  </section>
+
+  <!-- دعم البرنامج -->
+  <section class="view" id="view-support">
+    <div class="card">
+      <div class="card-title">دعم برنامج رفيق المحاسب</div>
+      <p class="support-p">رفيق المحاسب برنامج <b>مجاني</b> بالكامل وسيفضل مجاني، بلا إعلانات ولا اشتراكات، هدفه خدمة المحاسبين في أعمالهم اليومية. دعمك التطوعي بيساعدنا <b>نستمر في تطويره بشكل دائم</b>.</p>
+      <div class="support-ways">
+        <div class="support-way">١) مشاركة التطبيق مع زملائك المحاسبين — الدال على الخير كفاعله</div>
+        <div class="support-way">٢) اقتراح أدوات وحاسبات جديدة تضاف للبرنامج</div>
+        <div class="support-way">٣) للقادرين: دعم مالي <b>تطوعي</b> لاستمرار تطوير البرنامج بشكل دائم، على الحساب البنكي التالي — وجزاك الله خيرًا</div>
+      </div>
+      <button class="btn" id="supportShare" style="width:100%">مشاركة التطبيق</button>
+      <div class="card-title" style="margin-top:16px">الدعم المالي التطوعي</div>
+      <div class="bank-card">
+        <div class="bank-row"><div><div class="bank-lbl">اسم المستفيد</div><div class="bank-val">السيد ابراهيم السيد اسماعيل</div></div></div>
+        <div class="bank-row"><div><div class="bank-lbl">البنك</div><div class="bank-val">مصرف الراجحي</div></div></div>
+        <div class="bank-row"><div><div class="bank-lbl">رقم الحساب</div><div class="bank-val" dir="ltr">077010010006080450838</div></div><button class="btn bank-cp" data-v="077010010006080450838">نسخ</button></div>
+        <div class="bank-row"><div><div class="bank-lbl">رقم الآيبان (IBAN)</div><div class="bank-val" dir="ltr">SA62 8000 0856 6080 1045 0838</div></div><button class="btn bank-cp" data-v="SA62 8000 0856 6080 1045 0838">نسخ</button></div>
+        <div class="bank-row"><div><div class="bank-lbl">كود السويفت (SWIFT)</div><div class="bank-val" dir="ltr">RJHISARI</div></div><button class="btn bank-cp" data-v="RJHISARI">نسخ</button></div>
+      </div>
+      <div class="sr-more" id="supportMsg" style="margin-top:8px"></div>
+    </div>
+    <div class="card about">
+      <div class="card-title">عن التطبيق</div>
+      <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
+      <p class="ver" id="verLine">الإصدار 1.0.0</p>
+    </div>
+  </section>
+
+</main>
+
+<nav id="bottomnav">
+  <button class="nav-btn active" data-view="home"><span class="nav-ic">🏠</span>الرئيسية</button>
+  <button class="nav-btn" data-view="guides"><span class="nav-ic">📚</span>الأدلة</button>
+  <button class="nav-btn" data-view="calcs"><span class="nav-ic">🧮</span>الحاسبات</button>
+  <button class="nav-btn" data-view="tb"><span class="nav-ic">📊</span>القوائم</button>
+  <button class="nav-btn" data-view="docs"><span class="nav-ic">🗂️</span>وثائقي <span class="nav-badge" id="docBadge" style="display:none"></span></button>
+</nav>
+
+<div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
