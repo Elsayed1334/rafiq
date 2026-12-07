@@ -316,7 +316,7 @@ $('#tbSample').onclick=()=>{
     {name:'الموردون',cls:'ap',dr:0,cr:45000},
     {name:'رواتب مستحقة',cls:'accrued',dr:0,cr:12000},
     {name:'قرض بنكي طويل الأجل',cls:'loan',dr:0,cr:80000},
-    {name:'رأس المال',cls:'capital',dr:0,cr:150000},
+    {name:'رأس المال',cls:'capital',dr:0,cr:126000},
     {name:'المسحوبات الشخصية',cls:'draw',dr:15000,cr:0},
     {name:'إيرادات النشاط',cls:'rev',dr:0,cr:380000},
     {name:'تكلفة المبيعات',cls:'cogs',dr:210000,cr:0},
