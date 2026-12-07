@@ -2322,6 +2322,8 @@ $('#coaAdd').onclick=()=>{
   coaSave(r);$('#coaCode').value='';$('#coaName').value='';renderCoa();
 };
 
+renderCoa();
+
 /* ---------- v7.1: تعديل القيود ---------- */
 let jeEdit=-1;
 const origRenderJe=renderJe;
