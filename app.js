@@ -2611,9 +2611,37 @@ try{renderTasks();renderTaskSug();renderDocAlerts();}catch(e){}
     if(unsub){unsub();unsub=null;}
     $('#cmAuth').style.display='';$('#cmChat').style.display='none';
   }
+  const OWNER_UID='PHykTZT0Z3QxLnb255Ce3SDT2cW2';
+  async function renderOwner(u){
+    const box=$('#cmOwner');
+    if(u.uid!==OWNER_UID){box.innerHTML='';return;}
+    const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    box.innerHTML='<div class="card" style="border-color:var(--gold2);padding:10px;margin:8px 0"><div class="card-title" style="font-size:14px">لوحة المالك</div><div id="cmOwnList" class="src-list">جارٍ التحميل…</div></div>';
+    try{
+      const hid=await db.collection('messages').where('reports','>=',3).get();
+      const q=await db.collection('reportQueue').get();
+      let h='';
+      h+='<div style="margin:6px 0"><b>رسائل مخفية ('+arNum(hid.size)+')</b></div>';
+      hid.forEach(d=>{const m=d.data();
+        h+='<div class="card" style="margin:4px 0;padding:6px 8px"><div class="src-list" style="margin:0">'+esc(m.name)+' · بلاغات: '+arNum(m.reports)+'</div><div style="white-space:pre-wrap;margin:2px 0">'+esc(m.text)+'</div><button class="doc-del" data-orestore="'+d.id+'">↩ استرجاع</button> <button class="doc-del" data-odel="'+d.id+'">🗑 حذف نهائي</button></div>';});
+      h+='<div style="margin:6px 0"><b>بلاغات الضيوف ('+arNum(q.size)+')</b></div>';
+      const qdocs=[];q.forEach(d=>qdocs.push([d.id,d.data()]));
+      for(const [rid,m] of qdocs){
+        let txt='(الرسالة غير موجودة)';
+        try{const md=await db.collection('messages').doc(m.msgId).get();if(md.exists)txt=md.data().text;}catch(e){}
+        h+='<div class="card" style="margin:4px 0;padding:6px 8px"><div class="src-list" style="margin:0">بلاغ ضيف عن رسالة:</div><div style="white-space:pre-wrap;margin:2px 0">'+esc(txt)+'</div><button class="doc-del" data-odel="'+m.msgId+'">🗑 حذف الرسالة</button> <button class="doc-del" data-oqd="'+rid+'">✔ تمت المراجعة</button></div>';
+      }
+      if(!hid.size&&!q.size)h+='<div class="src-list">لا عناصر تحتاج مراجعة.</div>';
+      $('#cmOwnList').innerHTML=h;
+      $$('#cmOwnList [data-orestore]').forEach(b=>b.onclick=async()=>{await db.collection('messages').doc(b.dataset.orestore).update({reports:0});renderOwner(u);});
+      $$('#cmOwnList [data-odel]').forEach(b=>b.onclick=async()=>{if(!confirm('حذف الرسالة نهائيًا؟'))return;await db.collection('messages').doc(b.dataset.odel).delete();renderOwner(u);});
+      $$('#cmOwnList [data-oqd]').forEach(b=>b.onclick=async()=>{await db.collection('reportQueue').doc(b.dataset.oqd).delete();renderOwner(u);});
+    }catch(e){$('#cmOwnList').textContent='تعذر تحميل لوحة المالك.';}
+  }
   function showChat(u){
     $('#cmAuth').style.display='none';$('#cmChat').style.display='';
     $('#cmWho').textContent='أنت: '+(u.displayName||'ضيف')+(u.isAnonymous?' (ضيف)':'');
+    renderOwner(u);
     if(unsub)unsub();
     unsub=db.collection('messages').orderBy('ts','desc').limit(60).onSnapshot(s=>{
       const mine=u.uid,rep=JSON.parse(localStorage.getItem(REP_KEY)||'[]');
@@ -2624,10 +2652,24 @@ try{renderTasks();renderTaskSug();renderDocAlerts();}catch(e){}
         const t=new Date(m.ts),own=m.uid===mine;
         return '<div class="card" style="margin:6px 0;padding:8px 10px'+(own?';border-color:var(--gold2)':'')+'"><div class="src-list" style="margin:0"><b>'+esc(m.name)+'</b> · '+arNum(t.getHours())+':'+arNum(String(t.getMinutes()).padStart(2,'0'))+'</div><div style="white-space:pre-wrap;margin:4px 0">'+esc(m.text)+'</div>'+(own?'':'<button class="doc-del" data-cmrep="'+id+'" title="إبلاغ">🚩 إبلاغ</button>')+'</div>';
       }).join(''):'<p class="src-list">لا رسائل بعد — كن أول من يسأل.</p>';
-      $$('#cmList [data-cmrep]').forEach(b=>b.onclick=()=>{
-        if(!confirm('الإبلاغ عن هذه الرسالة؟ ستختفي من شاشتك.'))return;
-        const id=b.dataset.cmrep,r=JSON.parse(localStorage.getItem(REP_KEY)||'[]');r.push(id);localStorage.setItem(REP_KEY,JSON.stringify(r));
-        db.collection('messages').doc(id).update({reports:firebase.firestore.FieldValue.increment(1)}).catch(()=>{});
+      $$('#cmList [data-cmrep]').forEach(b=>b.onclick=async()=>{
+        if(!confirm('الإبلاغ عن هذه الرسالة؟ ستختفي من شاشتك ويراجعها المالك.'))return;
+        const id=b.dataset.cmrep;
+        const mark=()=>{const r=JSON.parse(localStorage.getItem(REP_KEY)||'[]');if(!r.includes(id)){r.push(id);localStorage.setItem(REP_KEY,JSON.stringify(r));}};
+        b.disabled=true;
+        try{
+          if(u.isAnonymous){
+            await db.collection('reportQueue').doc(u.uid+'_'+id).set({msgId:id,uid:u.uid,ts:Date.now()});
+          }else{
+            const msgRef=db.collection('messages').doc(id);
+            const repRef=msgRef.collection('reports').doc(u.uid);
+            const batch=db.batch();
+            batch.set(repRef,{ts:Date.now()});
+            batch.update(msgRef,{reports:firebase.firestore.FieldValue.increment(1)});
+            await batch.commit();
+          }
+          mark();
+        }catch(e){mark();}
       });
       const L=$('#cmList');L.scrollTop=L.scrollHeight;
     },()=>{$('#cmList').innerHTML='<p class="src-list">تعذر تحميل الرسائل — تحقق من الإنترنت.</p>';});

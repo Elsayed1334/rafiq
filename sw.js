@@ -1,6 +1,6 @@
-const CACHE='rafiq-v20';
+const CACHE='rafiq-v21';
 const SHELL=[
-  './','./index.html','./style.css?v=19','./app.js?v=19','./vendor/xlsx.full.min.js?v=1','./vendor/qrcode.min.js','./vendor/firebase-app-compat.js','./vendor/firebase-auth-compat.js','./vendor/firebase-firestore-compat.js','./manifest.json',
+  './','./index.html','./style.css?v=19','./app.js?v=20','./vendor/xlsx.full.min.js?v=1','./vendor/qrcode.min.js','./vendor/firebase-app-compat.js','./vendor/firebase-auth-compat.js','./vendor/firebase-firestore-compat.js','./manifest.json',
   './img/icon-192.png','./img/icon-512.png',
   './fonts/cairo-400.woff2','./fonts/cairo-700.woff2'
 ];
