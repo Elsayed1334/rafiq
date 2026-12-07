@@ -1693,3 +1693,56 @@ $('#agCalc').onclick=()=>{
     (harv>0?'<p class="src-list" style="margin-top:6px">المحصول عند الحصاد يُقاس بالقيمة العادلة ناقص تكاليف البيع ('+fmt2(harv)+' ريال) ويُعترف به كإيراد، ثم يتحول إلى مخزون يخضع لـ IAS 2:<br>من ح/ مخزون — محاصيل '+fmt2(harv)+'<br>إلى ح/ إيراد المحصول عند الحصاد '+fmt2(harv)+'</p>':'');
 };
 addReportBar('agResult','calc-agri','النشاط الزراعي IAS 41',()=>$('#agResult').innerText.trim()||null);
+
+/* ---------- v5: العقارات الاستثمارية IAS 40 ---------- */
+let ipModel='cost';
+$$('#calc-ip .seg-b').forEach(b=>b.onclick=()=>{
+  ipModel=b.dataset.t;
+  $$('#calc-ip .seg-b').forEach(x=>x.classList.toggle('active',x===b));
+  $('#ipDepRow').style.display=ipModel==='cost'?'':'none';
+  $('#ipFvRow').style.display=ipModel==='fv'?'':'none';
+});
+$('#ipCalc').onclick=()=>{
+  const open=numVal('ipOpen');
+  if(open<=0){$('#ipResult').innerHTML='<div class="zk-verdict">أدخل القيمة الدفترية أول المدة</div>';return;}
+  let h='';
+  if(ipModel==='cost'){
+    const dep=numVal('ipDep');
+    const end=open-dep;
+    h='<div class="res-box" style="margin-top:8px">'+
+      '<div class="res-line"><span>القيمة الدفترية آخر المدة</span><b>'+fmt2(end)+' ريال</b></div></div>'+
+      '<p class="src-list" style="margin-top:8px">نموذج التكلفة: يُقاس العقار بالتكلفة ناقص الإهلاك المتراكم والهبوط (كما في IAS 16)، مع إلزامية الإفصاح عن القيمة العادلة في الإيضاحات.'+
+      (dep>0?'<br>قيد الإهلاك السنوي:<br>من ح/ مصروف إهلاك العقارات الاستثمارية '+fmt2(dep)+'<br>إلى ح/ مجمع إهلاك العقارات الاستثمارية '+fmt2(dep):'')+'</p>';
+  }else{
+    const fv=numVal('ipFv');
+    if(fv<=0){$('#ipResult').innerHTML='<div class="zk-verdict">أدخل القيمة العادلة آخر المدة</div>';return;}
+    const gain=fv-open, gl=gain>=0;
+    h='<div class="res-box" style="margin-top:8px">'+
+      '<div class="res-line"><span>القيمة الدفترية آخر المدة (= القيمة العادلة)</span><b>'+fmt2(fv)+' ريال</b></div>'+
+      '<div class="res-line"><span>'+(gl?'ربح':'خسارة')+' تغير القيمة العادلة (قائمة الدخل)</span><b>'+fmt2(Math.abs(gain))+' ريال</b></div></div>'+
+      '<p class="src-list" style="margin-top:8px">نموذج القيمة العادلة: يُقاس العقار بالقيمة العادلة، ويُعترف بالتغير في قائمة الدخل، ولا يُحسب إهلاك.<br>القيد:<br>'+
+      (gl?'من ح/ العقارات الاستثمارية '+fmt2(gain)+'<br>إلى ح/ أرباح تغير القيمة العادلة '+fmt2(gain)
+         :'من ح/ خسائر تغير القيمة العادلة '+fmt2(-gain)+'<br>إلى ح/ العقارات الاستثمارية '+fmt2(-gain))+'</p>';
+  }
+  h+='<p class="src-list" style="margin-top:6px">وفق IAS 40: العقار الاستثماري هو المحتفظ به لتحقيق إيجارات أو لارتفاع قيمته أو كليهما، والاختيار بين النموذجين سياسة محاسبية تطبق باستمرار على كل العقارات الاستثمارية، ولا يُنقل العقار من أو إلى العقارات الاستثمارية إلا عند تغير الاستخدام.</p>';
+  $('#ipResult').innerHTML=h;
+};
+addReportBar('ipResult','calc-ip','العقارات الاستثمارية IAS 40',()=>$('#ipResult').innerText.trim()||null);
+
+/* ---------- v5: أصول معدة للبيع IFRS 5 ---------- */
+$('#hfCalc').onclick=()=>{
+  const carry=numVal('hfCarry'),fv=numVal('hfFv'),cts=numVal('hfCts');
+  if(carry<=0||fv<=0){$('#hfResult').innerHTML='<div class="zk-verdict">أدخل القيمة الدفترية والقيمة العادلة</div>';return;}
+  const fvlcs=fv-cts;
+  const meas=Math.min(carry,fvlcs);
+  const loss=carry-fvlcs;
+  $('#hfResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
+    '<div class="res-line"><span>القيمة العادلة ناقص تكاليف البيع</span><b>'+fmt2(fvlcs)+' ريال</b></div>'+
+    '<div class="res-line"><span>القياس بعد التصنيف (الأقل)</span><b>'+fmt2(meas)+' ريال</b></div>'+
+    (loss>0?'<div class="res-line"><span>خسارة الهبوط المعترف بها</span><b>'+fmt2(loss)+' ريال</b></div>':'<div class="res-line"><span>لا خسارة — الدفترية أقل</span><b>—</b></div>')+
+    '</div>'+
+    '<p class="src-list" style="margin-top:8px">وفق IFRS 5: يُصنف الأصل «معدًا للبيع» عندما يكون متاحًا للبيع الفوري بحالته الراهنة ويكون بيعه شديد الاحتمال (متوقع خلال سنة). يُقاس بالأقل من القيمة الدفترية والقيمة العادلة ناقص تكاليف البيع، ويتوقف إهلاكه من تاريخ التصنيف.'+
+    (loss>0?'<br>قيد الهبوط عند التصنيف:<br>من ح/ خسارة هبوط أصول معدة للبيع '+fmt2(loss)+'<br>إلى ح/ الأصل (أو مجمع الهبوط) '+fmt2(loss):'')+'</p>'+
+    '<p class="src-list" style="margin-top:6px">إذا كان الأصل يمثل «عملية غير مستمرة» (مكون رئيسي أو خط أعمال تُخلى عنه): تُعرض نتيجته بعد الضريبة في سطر واحد مستقل في قائمة الدخل (كما في حاسبة IFRS 18 لدينا)، ويُعاد عرض المقارنات.</p>';
+};
+addReportBar('hfResult','calc-hfs','أصول معدة للبيع IFRS 5',()=>$('#hfResult').innerText.trim()||null);

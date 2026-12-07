@@ -98,6 +98,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card home-sec calc-card" data-c="if18"><span class="hs-ic">📊</span><div><div class="hs-t">قائمة الدخل — IFRS 18</div><div class="hs-s">التصنيف الجديد: تشغيلية واستثمارية وتمويلية وضرائب وعمليات غير مستمرة</div></div></div>
       <div class="card home-sec calc-card" data-c="mining"><span class="hs-ic">⛏️</span><div><div class="hs-t">الثروات المعدنية — IFRS 6</div><div class="hs-s">أصول الاستكشاف والتقييم ومخصص إعادة التأهيل (IAS 37)</div></div></div>
       <div class="card home-sec calc-card" data-c="agri"><span class="hs-ic">🌾</span><div><div class="hs-t">النشاط الزراعي — IAS 41</div><div class="hs-s">الأصول الحيوية والمحصول بالقيمة العادلة ناقص تكاليف البيع، مع القيود</div></div></div>
+      <div class="card home-sec calc-card" data-c="ip"><span class="hs-ic">🏘️</span><div><div class="hs-t">العقارات الاستثمارية — IAS 40</div><div class="hs-s">نموذج التكلفة ونموذج القيمة العادلة، مع القيود</div></div></div>
+      <div class="card home-sec calc-card" data-c="hfs"><span class="hs-ic">🏷️</span><div><div class="hs-t">أصول معدة للبيع — IFRS 5</div><div class="hs-s">التصنيف والقياس بالأقل من الدفترية والعادلة ناقص تكاليف البيع</div></div></div>
       <div class="card home-sec calc-card" data-c="zkt"><span class="hs-ic">🕌</span><div><div class="hs-t">زكاة المنشأة من الميزان</div><div class="hs-s">الوعاء الزكوي المبسط محسوبًا من ميزان المراجعة</div></div></div>
       <div class="card home-sec calc-card" data-c="loan"><span class="hs-ic">🏦</span><div><div class="hs-t">قروض وجدول سداد</div><div class="hs-s">القسط الشهري وجدول السداد الكامل بالفوائد</div></div></div>
     </div>
@@ -359,6 +361,31 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div class="zk-row"><label>محصول تم حصاده بالقيمة العادلة ناقص تكاليف البيع (اختياري)</label><input type="number" inputmode="decimal" id="agHarv" placeholder="0"></div>
         <button class="btn" id="agCalc" style="width:100%;margin-top:6px">احسب والقيود</button>
         <div id="agResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ip" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">العقارات الاستثمارية — IAS 40</div>
+        <div class="seg"><button class="seg-b active" data-t="cost">نموذج التكلفة</button><button class="seg-b" data-t="fv">نموذج القيمة العادلة</button></div>
+        <div class="zk-row"><label>القيمة الدفترية للعقار أول المدة</label><input type="number" inputmode="decimal" id="ipOpen" placeholder="مثال: 800000"></div>
+        <div class="zk-row" id="ipDepRow"><label>إهلاك السنة (نموذج التكلفة)</label><input type="number" inputmode="decimal" id="ipDep" placeholder="مثال: 20000"></div>
+        <div class="zk-row" id="ipFvRow" style="display:none"><label>القيمة العادلة آخر المدة (نموذج القيمة العادلة)</label><input type="number" inputmode="decimal" id="ipFv" placeholder="مثال: 850000"></div>
+        <button class="btn" id="ipCalc" style="width:100%;margin-top:6px">احسب والقيد</button>
+        <div id="ipResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-hfs" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ كل الحاسبات</button>
+        <div class="card-title" style="margin-top:8px">أصول غير متداولة معدة للبيع — IFRS 5</div>
+        <div class="zk-row"><label>القيمة الدفترية للأصل عند التصنيف</label><input type="number" inputmode="decimal" id="hfCarry" placeholder="مثال: 300000"></div>
+        <div class="zk-row"><label>القيمة العادلة المقدرة</label><input type="number" inputmode="decimal" id="hfFv" placeholder="مثال: 290000"></div>
+        <div class="zk-row"><label>تكاليف البيع المقدرة</label><input type="number" inputmode="decimal" id="hfCts" placeholder="مثال: 10000"></div>
+        <button class="btn" id="hfCalc" style="width:100%;margin-top:6px">احسب والقيد</button>
+        <div id="hfResult"></div>
       </div>
     </div>
 
