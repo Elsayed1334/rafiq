@@ -2379,7 +2379,7 @@ $('#vatCalc').onclick=()=>{
   const net=outVat-inVat;
   const row=(l,a,b)=>'<div class="res-line"><span>'+l+'</span><b>'+(a!==null?fmt2(a):'')+(b!==null?' — ضريبة '+fmt2(b):'')+'</b></div>';
   const [y,m]=month.split('-');
-  const due=new Date(+y,+m,0); // آخر يوم بالشهر التالي
+  const due=new Date(+y,+m+1,0); // آخر يوم بالشهر التالي
   const dueStr=due.getFullYear()+'-'+String(due.getMonth()+1).padStart(2,'0')+'-'+String(due.getDate()).padStart(2,'0');
   $('#vatResult').innerHTML='<div class="res-box" style="margin-top:8px">'+
     '<div class="res-line"><span><b>المبيعات</b></span><b></b></div>'+
