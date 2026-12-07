@@ -193,3 +193,20 @@ table.tbl tr.tot td{font-weight:700;color:var(--gold2);border-top:2px solid var(
   body.print-tpl .card,body.print-tpl .seg,body.print-tpl .zk-row,body.print-tpl .btn{display:none!important}
   body.print-tpl #tpOutCard{display:block!important}
 }
+
+/* ---------- v4 ---------- */
+#topbar{display:flex;align-items:center;justify-content:space-between}
+.theme-btn{background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:18px;padding:6px 10px;cursor:pointer}
+body.light{
+  --bg:#f4f6f9;--bg2:#e6ecf3;--card:#ffffff;--card2:#eef3f8;
+  --ink:#1c2b3a;--ink-dim:#5a6b7c;--line:rgba(30,60,90,.18);
+  --gold:#a8842a;--gold2:#7c611c;
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed;
+}
+body.light #topbar{background:rgba(244,246,249,.94)}
+body.light .btn{background:var(--gold);color:#fff}
+@media print{
+  body.print-one *{visibility:hidden}
+  body.print-one .printing,body.print-one .printing *{visibility:visible}
+  body.print-one .printing{position:absolute;top:0;right:0;left:0;padding:10px}
+}

@@ -1,6 +1,6 @@
-const CACHE='rafiq-v7';
+const CACHE='rafiq-v8';
 const SHELL=[
-  './','./index.html','./style.css?v=7','./app.js?v=7','./vendor/qrcode.min.js','./manifest.json',
+  './','./index.html','./style.css?v=8','./app.js?v=8','./vendor/qrcode.min.js','./manifest.json',
   './img/icon-192.png','./img/icon-512.png',
   './fonts/cairo-400.woff2','./fonts/cairo-700.woff2'
 ];

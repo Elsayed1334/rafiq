@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -27,6 +27,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="brand-sub" id="todayLine"></div>
     </div>
   </div>
+  <button id="themeBtn" class="theme-btn" title="الوضع النهاري/الليلي">🌞</button>
 </header>
 
 <main id="main">
@@ -173,7 +174,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       <div class="card">
         <button class="btn ghost calc-back">‹ كل الحاسبات</button>
         <div class="card-title" style="margin-top:8px">حاسبة الإهلاك</div>
-        <div class="seg"><button class="seg-b active" data-t="sl">قسط ثابت</button><button class="seg-b" data-t="ddb">قسط متناقص (مضاعف)</button><button class="seg-b" data-t="uop">وحدات الإنتاج</button></div>
+        <div class="seg"><button class="seg-b active" data-t="sl">قسط ثابت</button><button class="seg-b" data-t="ddb">متناقص مضاعف</button><button class="seg-b" data-t="syd">مجموع أرقام السنوات</button><button class="seg-b" data-t="uop">وحدات الإنتاج</button></div>
         <div class="zk-row"><label>تكلفة الأصل (ريال)</label><input type="number" inputmode="decimal" id="dpCost" placeholder="مثال: 100000"></div>
         <div class="zk-row"><label>القيمة التخريدية (ريال)</label><input type="number" inputmode="decimal" id="dpSalv" placeholder="مثال: 10000"></div>
         <div class="zk-row"><label>العمر الإنتاجي (سنوات)</label><input type="number" inputmode="numeric" id="dpLife" placeholder="مثال: 5"></div>
@@ -397,6 +398,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
         <div class="tb-actions" style="margin-top:12px">
           <button class="btn ghost" id="stmtCsv">⬇ تنزيل Excel (CSV)</button>
           <button class="btn ghost" id="stmtPdf">🖨 طباعة / حفظ PDF</button>
+          <button class="btn ghost" id="stmtShare">📤 مشاركة</button>
         </div>
       </div>
     </div>
@@ -493,7 +495,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
       </div>
       <div class="card">
         <div class="card-title">القوالب الجاهزة</div>
-        <div class="seg"><button class="seg-b active" data-t="quote">عرض سعر</button><button class="seg-b" data-t="recv">سند قبض</button><button class="seg-b" data-t="payv">سند صرف</button><button class="seg-b" data-t="remind">خطاب تذكير</button></div>
+        <div class="seg"><button class="seg-b active" data-t="quote">عرض سعر</button><button class="seg-b" data-t="inv2">فاتورة</button><button class="seg-b" data-t="recv">سند قبض</button><button class="seg-b" data-t="payv">سند صرف</button><button class="seg-b" data-t="prs">مسير رواتب</button><button class="seg-b" data-t="remind">خطاب تذكير</button></div>
         <div id="tpFields"></div>
         <button class="btn" id="tpMake" style="width:100%;margin-top:8px">إنشاء</button>
         <div id="tpOut"></div>
@@ -588,7 +590,7 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card about">
       <div class="card-title">عن التطبيق</div>
       <p>رفيق المحاسب: أدلة عملية للمحاسب في السعودية، حاسبات مالية، إصدار القوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق والتراخيص — في مكان واحد، مجانًا.</p>
-      <p class="ver" id="verLine">الإصدار 3.0.0</p>
+      <p class="ver" id="verLine">الإصدار 4.0.0</p>
     </div>
   </section>
 
@@ -606,6 +608,6 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 <div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
 
 <script src="vendor/qrcode.min.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

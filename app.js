@@ -673,8 +673,13 @@ $('#dpCalc').onclick=()=>{
       sched.push({y,d,bv:bv-d});bv-=d;
       if(bv<=salv)break;
     }
+  }else if(depM==='syd'){
+    const syd=life*(life+1)/2;let bv=cost;
+    for(let y=1;y<=life;y++){
+      const d=(cost-salv)*(life-y+1)/syd;
+      sched.push({y,d,bv:bv-d});bv-=d;
+    }
   }else{
-    const tot=numVal('dpUnits');
     const per=($('#dpPerYear').value||'').split(/[,،\s]+/).map(parseFloat).filter(x=>!isNaN(x)&&x>0);
     if(tot<=0||!per.length){$('#dpResult').innerHTML='<div class="zk-verdict">أدخل إجمالي الوحدات والوحدات السنوية</div>';return;}
     const rate=(cost-salv)/tot;let bv=cost;
@@ -892,13 +897,15 @@ $('#inMake').onclick=()=>{
     '<div class="res-line" style="font-size:16px"><span>الإجمالي شامل الضريبة</span><b>'+fmt2(tot)+' ريال</b></div>'+
     '<div id="invQr" style="margin:10px auto;display:table"></div>'+
     '</div>'+
-    '<button class="btn ghost" id="invPrint" style="width:100%;margin-top:8px">🖨 طباعة / حفظ PDF</button>';
+    '<button class="btn ghost" id="invPrint" style="width:100%;margin-top:8px">🖨 طباعة / حفظ PDF</button>'+
+    '<button class="btn ghost" id="invShare" style="width:100%;margin-top:6px">📤 مشاركة</button>';
   try{
     new QRCode($('#invQr'),{text:b64,width:140,height:140,correctLevel:QRCode.CorrectLevel.M});
   }catch(e){
     $('#invQr').innerHTML='<p class="src-list">تعذر توليد QR</p>';
   }
   $('#invPrint').onclick=()=>{document.body.classList.add('print-inv');window.print();setTimeout(()=>document.body.classList.remove('print-inv'),500);};
+  $('#invShare').onclick=()=>shareText('فاتورة ضريبية',seller+' — فاتورة بإجمالي '+fmt2(tot)+' ريال شامل ض.ق.م '+fmt2(vat)+' ريال. الرقم الضريبي: '+vatno);
 };
 
 /* ---------- v2: قيد يومية سريع ---------- */
@@ -1165,6 +1172,8 @@ $('#coSave').onclick=()=>{
 };
 const TPLS={
  quote:{t:'عرض سعر',fields:[['tpTo','إلى السادة'],['tpDate','التاريخ','date'],['tpItems','البنود: كل بند «وصف × كمية × سعر» في سطر','area'],['tpNote','شروط/ملاحظات','area']]},
+ inv2:{t:'فاتورة',fields:[['tpNum','رقم الفاتورة'],['tpTo','فاتورة إلى (العميل)'],['tpDate','التاريخ','date'],['tpItems','البنود: كل بند «وصف × كمية × سعر» في سطر','area'],['tpNote','ملاحظات','area']]},
+ prs:{t:'مسير رواتب',fields:[]},
  recv:{t:'سند قبض',fields:[['tpFrom','استلمنا من السيد/السادة'],['tpAmt','المبلغ (ريال)','num'],['tpFor','وذلك عن'],['tpDate','التاريخ','date'],['tpMethod','طريقة القبض (نقدًا/تحويل)']]},
  payv:{t:'سند صرف',fields:[['tpFrom','صرفنا إلى السيد/السادة'],['tpAmt','المبلغ (ريال)','num'],['tpFor','وذلك عن'],['tpDate','التاريخ','date'],['tpMethod','طريقة الصرف (نقدًا/تحويل)']]},
  remind:{t:'خطاب تذكير بسداد',fields:[['tpTo','إلى السادة'],['tpNum','رقم الفاتورة'],['tpAmt','المبلغ المستحق (ريال)','num'],['tpDue','تاريخ الاستحقاق','date'],['tpDate','تاريخ الخطاب','date']]}
@@ -1194,8 +1203,41 @@ function coHeader(){
 $('#tpMake').onclick=()=>{
   const v=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
   const esc=s=>s.replace(/</g,'&lt;');
+  const itemsTable=(withNum)=>{
+    const lines=v('tpItems').split('\n').map(l=>l.trim()).filter(Boolean);
+    let sub=0;
+    const rows=lines.map((l,i)=>{
+      const m=l.split(/[×x*,،\s]+/).map(parseFloat).filter(x=>!isNaN(x));
+      const q=m[0]||1,p=m[1]||0,tot=q*p;sub+=tot;
+      return '<tr><td>'+arNum(i+1)+'</td><td>'+esc(l.replace(/[×x*].*$/,'').trim()||l)+'</td><td>'+arNum(q)+'</td><td>'+fmt2(p)+'</td><td>'+fmt2(tot)+'</td></tr>';
+    }).join('');
+    const vat=sub*0.15;
+    return '<table class="tbl"><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>'+rows+
+      '<tr><td colspan="4">الإجمالي قبل الضريبة</td><td>'+fmt2(sub)+'</td></tr>'+
+      '<tr><td colspan="4">ض.ق.م ١٥٪</td><td>'+fmt2(vat)+'</td></tr>'+
+      '<tr class="tot"><td colspan="4">الإجمالي شامل الضريبة</td><td>'+fmt2(sub+vat)+' ريال</td></tr></table>';
+  };
   let h='';
-  if(tpType==='quote'){
+  if(tpType==='inv2'){
+    h='<div class="inv-h">فاتورة ضريبية</div>'+
+      '<div class="res-line"><span>رقم الفاتورة</span><b>'+esc(v('tpNum')||'—')+'</b></div>'+
+      '<div class="res-line"><span>التاريخ</span><b>'+arNum(v('tpDate'))+'</b></div>'+
+      '<div class="res-line"><span>العميل</span><b>'+esc(v('tpTo'))+'</b></div>'+
+      itemsTable()+
+      (v('tpNote')?'<p class="src-list" style="margin-top:8px">'+esc(v('tpNote')).replace(/\n/g,'<br>')+'</p>':'');
+  }else if(tpType==='prs'){
+    const rows=prGet();
+    if(!rows.length){h='<p class="src-list">لا موظفون في مسير الرواتب — أضفهم من حاسبة الرواتب في تبويب الحاسبات أولًا.</p>';}
+    else{
+      let tG=0,tE=0,tD=0,tN=0;
+      h='<div class="inv-h">مسير رواتب شهر: '+arNum(new Date().toISOString().slice(0,7))+'</div>'+
+        '<table class="tbl"><tr><th>الموظف</th><th>الإجمالي</th><th>التأمينات</th><th>خصومات</th><th>الصافي</th></tr>'+
+        rows.map(o=>{const r=prRow(o);tG+=r.gross;tE+=r.emp;tD+=o.ded;tN+=r.net;
+          return '<tr><td>'+o.name+'</td><td>'+fmt2(r.gross)+'</td><td>'+fmt2(r.emp)+'</td><td>'+fmt2(o.ded)+'</td><td><b>'+fmt2(r.net)+'</b></td></tr>';}).join('')+
+        '<tr class="tot"><td>الإجمالي</td><td>'+fmt2(tG)+'</td><td>'+fmt2(tE)+'</td><td>'+fmt2(tD)+'</td><td>'+fmt2(tN)+'</td></tr></table>'+
+        '<div style="display:flex;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--ink-dim)"><span>المحاسب: ....................</span><span>المدير المالي: ....................</span></div>';
+    }
+  }else if(tpType==='quote'){
     const lines=v('tpItems').split('\n').map(l=>l.trim()).filter(Boolean);
     let sub=0;
     const rows=lines.map((l,i)=>{
@@ -1227,8 +1269,10 @@ $('#tpMake').onclick=()=>{
       '<p class="src-list" style="margin-top:10px">التاريخ: '+arNum(v('tpDate'))+'</p>';
   }
   $('#tpOut').innerHTML='<div class="card inv-paper" id="tpOutCard" style="margin-top:12px">'+coHeader()+h+'</div>'+
-    '<button class="btn ghost" id="tpPrint" style="width:100%;margin-top:8px">🖨 طباعة / حفظ PDF</button>';
+    '<button class="btn ghost" id="tpPrint" style="width:100%;margin-top:8px">🖨 طباعة / حفظ PDF</button>'+
+    '<button class="btn ghost" id="tpShare" style="width:100%;margin-top:6px">📤 مشاركة</button>';
   $('#tpPrint').onclick=()=>{document.body.classList.add('print-tpl');window.print();setTimeout(()=>document.body.classList.remove('print-tpl'),500);};
+  $('#tpShare').onclick=()=>shareText(TPLS[tpType].t,document.getElementById('tpOutCard').innerText);
 };
 renderTpFields();
 
@@ -1456,3 +1500,54 @@ $('#goQuiz').onclick=()=>{
   qzI=0;qzScore=0;renderQuiz();
 };
 $('#quizBack').onclick=()=>{$('#quizDetail').style.display='none';$('#guidesListWrap').style.display='';};
+
+/* ---------- v4: الوضع النهاري/الليلي ---------- */
+function applyTheme(){
+  const t=localStorage.getItem('rafiq_theme')||'dark';
+  document.body.classList.toggle('light',t==='light');
+  $('#themeBtn').textContent=t==='light'?'🌙':'🌞';
+}
+$('#themeBtn').onclick=()=>{
+  localStorage.setItem('rafiq_theme',document.body.classList.contains('light')?'dark':'light');
+  applyTheme();
+};
+applyTheme();
+
+/* ---------- v4: طباعة ومشاركة أي تقرير ---------- */
+function printEl(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.classList.add('printing');document.body.classList.add('print-one');
+  window.print();
+  setTimeout(()=>{el.classList.remove('printing');document.body.classList.remove('print-one');},500);
+}
+async function shareText(title,text){
+  text=title+'\n'+text+'\n— من تطبيق رفيق المحاسب: https://elsayed1334.github.io/rafiq/';
+  try{
+    if(navigator.share){await navigator.share({title,text});}
+    else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+  }catch(e){}
+}
+$('#stmtShare').onclick=()=>{
+  const names={is:'قائمة الدخل',bs:'المركز المالي',eq:'حقوق الملكية',cf:'التدفقات النقدية',an:'التحليل المالي',bg:'الموازنة'};
+  const txt=$('#stmtBody').innerText.replace(/\n{2,}/g,'\n').slice(0,1200);
+  shareText(names[curStmt]||'تقرير مالي',txt);
+};
+function addReportBar(afterId,printId,shareTitle,getText){
+  const host=document.getElementById(afterId);if(!host)return;
+  const bar=document.createElement('div');
+  bar.className='tb-actions';bar.style.marginTop='8px';
+  bar.innerHTML='<button class="btn ghost" style="flex:1">🖨 طباعة / حفظ PDF</button><button class="btn ghost" style="flex:1">📤 مشاركة</button>';
+  const [pb,sb]=bar.children;
+  pb.onclick=()=>printEl(printId);
+  sb.onclick=()=>{const t=getText();if(t)shareText(shareTitle,t);};
+  host.after(bar);
+}
+addReportBar('lgOut','lgOut','كشف حساب',()=>$('#lgOut').innerText.trim()||null);
+addReportBar('prTable','calc-payroll','مسير الرواتب',()=>$('#prTable').innerText.trim()||null);
+addReportBar('faList','tool-assets','سجل الأصول الثابتة',()=>$('#faList').innerText.trim()||null);
+addReportBar('moList','tool-months','تحليل الأشهر',()=>$('#moList').innerText.trim()||null);
+addReportBar('dpResult','calc-dep','جدول الإهلاك',()=>$('#dpResult').innerText.trim()||null);
+addReportBar('ivResult','calc-inv','حاسبة المخزون',()=>$('#ivResult').innerText.trim()||null);
+addReportBar('lnResult','calc-loan','جدول سداد القرض',()=>$('#lnResult').innerText.trim()||null);
+addReportBar('rcResult','calc-recon','التسوية البنكية',()=>$('#rcResult').innerText.trim()||null);
+addReportBar('beResult','calc-be','نقطة التعادل',()=>$('#beResult').innerText.trim()||null);
