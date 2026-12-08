@@ -2771,9 +2771,18 @@ try{renderTasks();renderTaskSug();renderDocAlerts();}catch(e){}
     if(unsubJobs)unsubJobs();
     unsubJobs=db.collection('jobs').orderBy('ts','desc').limit(60).onSnapshot(s=>{
       const rows=[];s.forEach(d=>{const j=d.data();if(jobFilter==='all'||j.kind===jobFilter)rows.push(j);});
-      $('#jobList').innerHTML=rows.length?rows.map(j=>
-        '<div class="card" style="margin:6px 0;padding:8px 10px"><div><span class="chip" style="background:'+(j.kind==='offer'?'#e1f7e8':'#fde8e8')+';color:#222">'+(j.kind==='offer'?'عرض وظيفة':'طلب وظيفة')+'</span> <b>'+esc2(j.title)+'</b></div><div style="white-space:pre-wrap;margin:4px 0">'+esc2(j.text)+'</div><div class="src-list" style="margin:0">'+esc2(j.name)+(j.city?' · '+esc2(j.city):'')+' · '+cmTime(j.ts)+(j.contact?' · <b>'+esc2(j.contact)+'</b>':'')+'</div></div>'
-      ).join(''):'<p class="src-list">لا إعلانات بعد — انشر أول إعلان.</p>';
+      $('#jobList').innerHTML=rows.length?rows.map(j=>{
+        const meta=esc2(j.name)+(j.company?' · '+esc2(j.company):'')+(j.city?' · '+esc2(j.city):'')+' · '+cmTime(j.ts);
+        let apply='';
+        if(j.contact){
+          const c=j.contact.replace(/[\s-]/g,'');
+          const msg=encodeURIComponent('السلام عليكم، شفت إعلانك «'+j.title+'» على تطبيق رفيق المحاسب وحابب أقدّم عليه. اسمي: '+(auth.currentUser&&auth.currentUser.displayName||''));
+          if(/^\+?\d{8,15}$/.test(c))apply='<a class="btn" style="display:inline-block;margin-top:6px;background:#1faa53;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/'+c.replace(/^\+/,'')+'?text='+msg+'">قدّم عبر واتساب</a>';
+          else if(/@/.test(j.contact))apply='<a class="btn" style="display:inline-block;margin-top:6px;text-decoration:none" href="mailto:'+encodeURIComponent(j.contact.trim())+'?subject='+encodeURIComponent('تقديم على وظيفة: '+j.title)+'&body='+msg+'">قدّم عبر البريد</a>';
+          else apply='<div class="src-list" style="margin:4px 0 0">للتقديم: <b>'+esc2(j.contact)+'</b></div>';
+        }
+        return '<div class="card" style="margin:6px 0;padding:8px 10px"><div><span class="chip" style="background:'+(j.kind==='offer'?'#e1f7e8':'#fde8e8')+';color:#222">'+(j.kind==='offer'?'عرض وظيفة':'طلب وظيفة')+'</span> <b>'+esc2(j.title)+'</b>'+(j.salary?' <span class="chip" style="background:#fff3cd;color:#5a4a00">'+esc2(j.salary)+'</span>':'')+'</div><div style="white-space:pre-wrap;margin:4px 0">'+esc2(j.text)+'</div><div class="src-list" style="margin:0">'+meta+'</div>'+apply+'</div>';
+      }).join(''):'<p class="src-list">لا إعلانات بعد — انشر أول إعلان.</p>';
     },()=>{$('#jobList').innerHTML='<p class="src-list">تعذر التحميل — تحقق من الإنترنت.</p>';});
   }
   $$('[data-jf]').forEach(b=>b.onclick=()=>{jobFilter=b.dataset.jf;$$('[data-jf]').forEach(x=>x.classList.toggle('active',x===b));jobsLoad();});
@@ -2783,8 +2792,8 @@ try{renderTasks();renderTaskSug();renderDocAlerts();}catch(e){}
     if(!title||!text){alert('اكتب المسمى والتفاصيل على الأقل.');return;}
     $('#jobAdd').disabled=true;
     try{
-      await db.collection('jobs').add({kind:$('#jobKind').value,title:title.slice(0,60),city:$('#jobCity').value.trim().slice(0,40),contact:$('#jobContact').value.trim().slice(0,60),text:text.slice(0,600),name:(u.displayName||'ضيف').slice(0,30),ts:Date.now(),uid:u.uid});
-      $('#jobTitle').value='';$('#jobCity').value='';$('#jobContact').value='';$('#jobText').value='';
+      await db.collection('jobs').add({kind:$('#jobKind').value,title:title.slice(0,60),company:$('#jobCompany').value.trim().slice(0,60),salary:$('#jobSalary').value.trim().slice(0,40),city:$('#jobCity').value.trim().slice(0,40),contact:$('#jobContact').value.trim().slice(0,60),text:text.slice(0,600),name:(u.displayName||'ضيف').slice(0,30),ts:Date.now(),uid:u.uid});
+      $('#jobTitle').value='';$('#jobCompany').value='';$('#jobSalary').value='';$('#jobCity').value='';$('#jobContact').value='';$('#jobText').value='';
     }catch(e){alert('تعذر النشر — تحقق من الإنترنت.');}
     $('#jobAdd').disabled=false;
   };
