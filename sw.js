@@ -1,4 +1,4 @@
-const CACHE='rafiq-v29';
+const CACHE='rafiq-v30';
 const SHELL=[
   './','./index.html','./style.css?v=19','./app.js?v=22','./vendor/xlsx.full.min.js?v=1','./vendor/qrcode.min.js','./vendor/firebase-app-compat.js','./vendor/firebase-auth-compat.js','./vendor/firebase-firestore-compat.js','./manifest.json',
   './img/icon-192.png','./img/icon-512.png',
