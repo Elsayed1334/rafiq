@@ -82,7 +82,13 @@ def build_index(m):
     out=re.sub(r'<b>[^<]*سؤالك محاسبي</b>','<b>Ask an accounting question</b>',out)
     out=re.sub(r'<small>[^<]*اكتب مشكلتك[^<]*</small>','<small>Type your problem and get the entry step by step</small>',out)
     out=out.replace(' فيها ',' with ')
-    out=out.replace('</head>','<style>.ask-open{color:#0f1b2b}</style></head>',1)
+    out=out.replace('</head>','<style>.ask-open{color:#0f1b2b}@media(max-width:430px){#bottomnav .nav-btn{font-size:10px;padding:0 2px;line-height:1.2}}</style></head>',1)
+    def _nav(mo):
+        n=mo.group(1)
+        for a,b in [('>Calculators<','>Calc<'),('>My documents<','>Docs<')]:
+            n=n.replace(a,b)
+        return n
+    out=re.sub(r'(<nav id="bottomnav">.*?</nav>)',_nav,out,count=1,flags=re.S)
     os.makedirs('/tmp/rafiq/en',exist_ok=True)
     for k in sorted(PHRASES, key=len, reverse=True):
         out=out.replace(k, PHRASES[k])

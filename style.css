@@ -212,7 +212,7 @@ body.light .btn{background:var(--gold);color:#fff}
 }
 
 /* ===== سؤالك محاسبي ===== */
-.ask-open{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px;margin:10px 0;font:inherit;color:inherit;cursor:pointer}
+.ask-open{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px;margin:10px 0;font:inherit;color:#0f1b2b;cursor:pointer}
 .ask-open .ao-ic{font-size:24px}
 .ask-open .ao-tx{display:flex;flex-direction:column;gap:2px}
 .ask-open .ao-tx b{font-size:15px}
