@@ -995,7 +995,7 @@ const lgGet=()=>{try{return JSON.parse(LS.getItem('rafiq_ledger')||'[]')}catch(e
 const lgSave=r=>LS.setItem('rafiq_ledger',JSON.stringify(r));
 function renderLgAccs(){
   const names=[...new Set(lgGet().flatMap(e=>[e.drName,e.crName]))];
-  $('#lgAcc').innerHTML=names.length?names.map(n=>'<option>'+n+'</option>').join(''):'<option value="">لا قيود مرحّلة بعد</option>';
+  $('#lgAcc').innerHTML=names.length?names.map(n=>'<option>'+n+'</option>').join(''):'<option value="">No entries posted yet</option>';
 }
 $('#lgShow').onclick=()=>{
   const acc=$('#lgAcc').value;
@@ -1613,7 +1613,7 @@ addReportBar('eclResult','calc-ecl','مخصص الديون المشكوك فيه
 $('#cfOci').oninput=()=>{if(curStmt==='is')renderStmt();};
 
 /* ---------- v5: محول العملات بأسعار حية ---------- */
-const FX_CURS=[['SAR','ريال سعودي'],['USD','دولار أمريكي'],['EUR','يورو'],['GBP','جنيه إسترليني'],['AED','درهم إماراتي'],['KWD','دينار كويتي'],['BHD','دينار بحريني'],['QAR','ريال قطري'],['OMR','ريال عماني'],['EGP','جنيه مصري'],['JOD','دينار أردني'],['INR','روبية هندية'],['PKR','روبية باكستانية'],['PHP','بيزو فلبيني'],['CNY','يوان صيني'],['JPY','ين ياباني'],['TRY','ليرة تركية'],['CHF','فرنك سويسري'],['CAD','دولار كندي'],['AUD','دولار أسترالي']];
+const FX_CURS=[['SAR','Saudi riyal'],['USD','US dollar'],['EUR','Euro'],['GBP','Pound sterling'],['AED','UAE dirham'],['KWD','Kuwaiti dinar'],['BHD','Bahraini dinar'],['QAR','Qatari riyal'],['OMR','Omani rial'],['EGP','Egyptian pound'],['JOD','Jordanian dinar'],['INR','Indian rupee'],['PKR','Pakistani rupee'],['PHP','Philippine peso'],['CNY','Chinese yuan'],['JPY','Japanese yen'],['TRY','Turkish lira'],['CHF','Swiss franc'],['CAD','Canadian dollar'],['AUD','Australian dollar']];
 const fxGet=()=>{try{return JSON.parse(LS.getItem('rafiq_fx')||'null')}catch(e){return null}};
 (function(){
   const opts=FX_CURS.map(([c,n])=>'<option value="'+c+'">'+c+' — '+n+'</option>').join('');

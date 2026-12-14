@@ -40,8 +40,20 @@ PHRASES = {
  "أضف أشهرًا ليظهر الرسم.":"Add some months for the chart to appear.",
 }
 
+import os as _os
+if _os.path.exists(D+'/ph_en.json'):
+    PHRASES.update(json.load(open(D+'/ph_en.json',encoding='utf-8')))
+
+PH2={}
+if _os.path.exists(D+'/ph_en.json'):
+    PH2=json.load(open(D+'/ph_en.json',encoding='utf-8'))
+def apply_ph(txt):
+    for k in sorted(PH2, key=len, reverse=True):
+        txt=txt.replace(k, PH2[k])
+    return txt
+
 def build_index(m):
-    src=open('/tmp/rafiq/index.html',encoding='utf-8').read()
+    src=apply_ph(open('/tmp/rafiq/index.html',encoding='utf-8').read())
     def node(mo):
         t=mo.group(1)
         s=t.strip()
@@ -66,6 +78,10 @@ def build_index(m):
       '<link rel="alternate" hreflang="x-default" href="https://elsayed1334.github.io/rafiq/">\n'
       '<link rel="manifest" href="manifest.json">',1)
     out=out.replace('<script src="app.js?v=','<script>window.__FORCE_LANG=\'en\';</script><script src="app.en.js?v=',1)
+    out=out.replace('<script src="ask.js?v=3"></script>','<script src="ask.en.js?v=1"></script>')
+    out=re.sub(r'<b>[^<]*سؤالك محاسبي</b>','<b>\U0001F9E0 Ask an accounting question</b>',out)
+    out=re.sub(r'<small>[^<]*اكتب مشكلتك[^<]*</small>','<small>Type your problem and get the entry step by step</small>',out)
+    out=out.replace(' فيها ',' with ')
     os.makedirs('/tmp/rafiq/en',exist_ok=True)
     for k in sorted(PHRASES, key=len, reverse=True):
         out=out.replace(k, PHRASES[k])
@@ -73,7 +89,7 @@ def build_index(m):
     left=[x.strip() for x in re.findall(r'>([^<>]*[\u0600-\u06FF][^<>]*)<', out)]
     return len(left), left[:20]
 def build_js(m):
-    src=open('/tmp/rafiq/app.js',encoding='utf-8').read()
+    src=apply_ph(open('/tmp/rafiq/app.js',encoding='utf-8').read())
     n=len(src); out=[]; i=0; reps=0; left=[]
     while i<n:
         c=src[i]
