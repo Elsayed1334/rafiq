@@ -1,0 +1,14 @@
+{
+"<div class=\"doc-s\">الموعد القادم: ":"<div class=\"doc-s\">Next due: ",
+"\" style=\"white-space:nowrap\">تم ✓</button></div>":"\" style=\"white-space:nowrap\">Done ✓</button></div>",
+"الموردون (ذمم دائنة)":"Suppliers (payables)",
+"مصروفات مستحقة":"Accrued expenses",
+"ض.ق.م مستحقة السداد":"VAT payable",
+"قروض طويلة الأجل":"Long-term loans",
+"مسحوبات / جاري المالك":"Drawings",
+"مسحوبات / جاري المالك (مدين)":"Drawings (debit)",
+"إيجارات":"Rent",
+"مصاريف عمومية وإدارية":"General and administrative expenses",
+"مصروفات مستحقة وخصوم متداولة أخرى":"Accrued expenses and other current liabilities",
+"قروض والتزامات طويلة الأجل":"Long-term loans and liabilities"
+}

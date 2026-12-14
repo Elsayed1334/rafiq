@@ -13,7 +13,7 @@ function applyLang(){
   var lb=document.getElementById('langBtn'); if(lb) lb.textContent=LANG==='ar'?'EN':'عربي';
 }
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const arNum=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const arNum=n=>LANG==='en'?String(n):String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const numVal=id=>{const v=parseFloat($(id.startsWith('#')?id:'#'+id).value);return isNaN(v)?0:v;};
 
 /* تعدد الشركات: مفاتيح بيانات المنشأة تُحفظ باسم الشركة النشطة */
