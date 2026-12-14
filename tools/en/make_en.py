@@ -85,7 +85,7 @@ def build_index(m):
     out=out.replace('</head>','<style>.ask-open{color:#0f1b2b}@media(max-width:430px){#bottomnav .nav-btn{font-size:10px;padding:0 2px;line-height:1.2}}</style></head>',1)
     def _nav(mo):
         n=mo.group(1)
-        for a,b in [('>Calculators<','>Calc<'),('>My documents<','>Docs<')]:
+        for a,b in [('>Calculators<','>Calc<'),('My documents','Docs')]:
             n=n.replace(a,b)
         return n
     out=re.sub(r'(<nav id="bottomnav">.*?</nav>)',_nav,out,count=1,flags=re.S)
