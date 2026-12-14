@@ -13,19 +13,25 @@
       .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652]/g,'')
       .replace(/[^\w\u0600-\u06FF\s]/g,' ').replace(/\s+/g,' ').trim();
   }
-  function score(q, c){
-    var nq = norm(q); if (!nq) return 0;
-    var words = nq.split(' ').filter(function(w){ return w.length > 2; });
-    var hay = norm(c.title + ' ' + (c.kws||[]).join(' ') + ' ' + c.intro + ' ' + c.steps.map(function(s){return s.t+' '+s.d+' '+s.c;}).join(' '));
-    var sc = 0;
-    words.forEach(function(w){
-      if (norm(c.title).indexOf(w) >= 0) sc += 6;
-      if ((c.kws||[]).some(function(k){ return norm(k).indexOf(w) >= 0 || w.indexOf(norm(k)) >= 0; })) sc += 5;
-      if (hay.indexOf(w) >= 0) sc += 1;
-    });
-    return sc;
+  var STOP = 'في من علي على عن الي إلى الى ان أن إن ما مش لا لو بس كل بعد قبل عند عندي مع ازاي إزاي اعمل أعمل اعملها أعملها اسجلها أسجلها ازاى دة ده دي هو هي كان كانت يكون ايه إيه ليه عشان علشان و او أو ثم كذلك بين جنب حد حاجة حاجه شهر شهور يوم ايام ايام'.split(' ');
+  function words(q){
+    return norm(q).split(' ').filter(function(w){ return w.length > 2 && STOP.indexOf(w) < 0; });
   }
-
+  function score(q, c){
+    var ws = words(q); if (!ws.length) return {s:0, strong:0, n:0};
+    var title = norm(c.title);
+    var kws = (c.kws||[]).map(norm);
+    var hay = norm(c.title + ' ' + (c.kws||[]).join(' ') + ' ' + c.intro + ' ' + c.steps.map(function(s){return s.t+' '+s.d+' '+s.c;}).join(' '));
+    var s = 0, strong = 0;
+    ws.forEach(function(w){
+      var isStrong = false;
+      if (title.indexOf(w) >= 0) { s += 6; isStrong = true; }
+      else if (kws.some(function(k){ return k.indexOf(w) >= 0 || w.indexOf(k) >= 0; })) { s += 5; isStrong = true; }
+      else if (hay.indexOf(w) >= 0) s += 1;
+      if (isStrong) strong++;
+    });
+    return {s:s, strong:strong, n:ws.length};
+  }
   function renderCase(c){
     var rows = c.steps.map(function(s,i){
       return '<div class="ask-step"><div class="ask-step-h">' + (i+1) + '. ' + esc(s.t) + '</div>' +
@@ -47,10 +53,11 @@
   function ask(q){
     var box = $('#askResult');
     loadKB().then(function(kb){
-      var scored = kb.map(function(c){ return {c:c, s:score(q,c)}; }).sort(function(a,b){ return b.s - a.s; });
+      var scored = kb.map(function(c){ return {c:c, s:score(q,c)}; }).sort(function(a,b){ return b.s.s - a.s.s; });
       var best = scored[0];
-      if (!best || best.s < 5) {
-        var near = scored.slice(0,3).filter(function(x){ return x.s > 0; });
+      var okMatch = best && best.s.s >= 6 && best.s.strong >= 1 && (best.s.strong / best.s.n) >= 0.5;
+      if (!okMatch) {
+        var near = scored.slice(0,3).filter(function(x){ return x.s.s > 0; });
         box.innerHTML = '<div class="card ask-none"><b>الحالة دي مش موجودة في قاعدة المعرفة.</b>' +
           '<p>القاعدة فيها ' + kb.length + ' حالة محددة، ومش بجاوب من غيرها — مفيش تخمين. ' +
           (near.length ? 'أقرب حالات موجودة:' : 'شوف قائمة الحالات كلها تحت.') + '</p>' +
@@ -58,8 +65,8 @@
           '<div class="ask-chips">' + kb.map(function(c){ return '<button class="ask-chip" data-id="'+esc(c.id)+'">'+esc(c.title)+'</button>'; }).join('') + '</div></div>';
       } else {
         box.innerHTML = renderCase(best.c) +
-          (scored[1] && scored[1].s >= 5 ? '<div class="ask-more"><div class="ask-h">حالات قريبة</div><div class="ask-chips">' +
-            scored.slice(1,4).filter(function(x){return x.s>=5;}).map(function(x){ return '<button class="ask-chip" data-id="'+esc(x.c.id)+'">'+esc(x.c.title)+'</button>'; }).join('') + '</div></div>' : '');
+          (scored[1] && scored[1].s.s >= 6 && scored[1].s.strong >= 1 ? '<div class="ask-more"><div class="ask-h">حالات قريبة</div><div class="ask-chips">' +
+            scored.slice(1,4).filter(function(x){return x.s.s>=6 && x.s.strong>=1;}).map(function(x){ return '<button class="ask-chip" data-id="'+esc(x.c.id)+'">'+esc(x.c.title)+'</button>'; }).join('') + '</div></div>' : '');
       }
       bindChips();
       box.scrollIntoView({behavior:'smooth', block:'start'});
