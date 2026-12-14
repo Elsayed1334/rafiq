@@ -79,9 +79,10 @@ def build_index(m):
       '<link rel="manifest" href="manifest.json">',1)
     out=out.replace('<script src="app.js?v=','<script>window.__FORCE_LANG=\'en\';</script><script src="app.en.js?v=',1)
     out=out.replace('<script src="ask.js?v=3"></script>','<script src="ask.en.js?v=1"></script>')
-    out=re.sub(r'<b>[^<]*سؤالك محاسبي</b>','<b>\U0001F9E0 Ask an accounting question</b>',out)
+    out=re.sub(r'<b>[^<]*سؤالك محاسبي</b>','<b>Ask an accounting question</b>',out)
     out=re.sub(r'<small>[^<]*اكتب مشكلتك[^<]*</small>','<small>Type your problem and get the entry step by step</small>',out)
     out=out.replace(' فيها ',' with ')
+    out=out.replace('</head>','<style>.ask-open{color:#0f1b2b}</style></head>',1)
     os.makedirs('/tmp/rafiq/en',exist_ok=True)
     for k in sorted(PHRASES, key=len, reverse=True):
         out=out.replace(k, PHRASES[k])
