@@ -77,6 +77,7 @@
 
   function init(){
     var form = $('#askForm'); if (!form) return;
+    var g = $('#goAsk'); if (g) g.onclick = function(){ if (typeof showView === 'function') showView('ask'); };
     form.onsubmit = function(e){ e.preventDefault(); var q = $('#askInput').value.trim(); if (!q) return; ask(q); };
     document.querySelectorAll('[data-ask]').forEach(function(b){ b.onclick = function(){ $('#askInput').value = b.dataset.ask; ask(b.dataset.ask); }; });
     loadKB().then(function(kb){
