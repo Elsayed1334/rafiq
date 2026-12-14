@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1c30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Rafiq Al Mohaseb — a practical toolkit for accountants</title>
+<meta name="description" content="A practical toolkit for accountants: step-by-step guides, financial calculators, a trial balance to financial statements converter, and a document and licence tracker with expiry reminders. Works offline.">
+<base href="../">
+<link rel="canonical" href="https://elsayed1334.github.io/rafiq/en/">
+<link rel="alternate" hreflang="ar" href="https://elsayed1334.github.io/rafiq/">
+<link rel="alternate" hreflang="en" href="https://elsayed1334.github.io/rafiq/en/">
+<link rel="alternate" hreflang="x-default" href="https://elsayed1334.github.io/rafiq/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css?v=20">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
+</script>
+<style id="netcss">.xnet{display:flex;align-items:center;overflow-x:auto;white-space:nowrap;padding:6px 10px;margin:0 0 10px;font-size:11.5px;background:#eef4f8;border-radius:10px}.xnet b{font-size:11.5px;color:#0b3b5b;font-weight:700;margin:0 7px 0 1px;flex:0 0 auto}.xnet a{text-decoration:none;color:#0b3b5b;background:#fff;border:1px solid #cfdde7;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600;margin:0 4px;flex:0 0 auto}.xnet a.cur{background:#0b3b5b;color:#fff;border-color:#0b3b5b}</style>
+<script src="https://elsayed1334.github.io/ads/ads.js" defer></script>
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <img src="img/icon-192.png" alt="Rafiq Al Mohaseb" class="brand-logo">
+    <div>
+      <div class="brand-name" data-ar="رفيق المحاسب" data-en="Rafiq Al Mohaseb">Rafiq Al Mohaseb</div>
+      <div class="brand-sub" id="todayLine"></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center"><button class="theme-btn" id="langBtn" title="Language">EN</button><button id="themeBtn" class="theme-btn" title="الوضع النهاري/الليلي">🌞</button></div>
+</header>
+<div class="xnet"> <b>Itqan network</b> <a href="https://itqan-ifrs.com/">IFRS</a> <a href="https://elsayed1334.github.io/zomala/">SOCPA</a> <a href="https://elsayed1334.github.io/itqan-quiz/">Quiz</a> </div>
+<main id="main">
+
+  <!-- الرئيسية -->
+  <section class="view active" id="view-home">
+    <div class="doc-alert" id="docAlert" style="display:none"></div>
+    <div class="card home-sec" id="goGuides"><span class="hs-ic">📚</span><div><div class="hs-t" data-ar="الأدلة العملية" data-en="Practical guides">Practical guides</div><div class="hs-s">Tax and zakat returns, suppliers and customers, cost accounting and IFRS 15</div></div></div>
+    <div class="card home-sec" id="goCalcs"><span class="hs-ic">🧮</span><div><div class="hs-t" data-ar="الحاسبات المالية" data-en="Financial calculators">Financial calculators</div><div class="hs-s">Interest, time value of money, IFRS 16 leases, bonds, percentage of completion</div></div></div>
+    <div class="card home-sec" id="goTb"><span class="hs-ic">📊</span><div><div class="hs-t" data-ar="ميزان المراجعة والقوائم" data-en="Trial balance and statements">Trial balance and statements</div><div class="hs-s">Enter a trial balance and produce the income statement, statement of financial position, equity and cash flow</div></div></div>
+    <div class="card home-sec" id="goDocs"><span class="hs-ic">🗂️</span><div><div class="hs-t" data-ar="وثائقي وتراخيصي" data-en="My documents and licences">My documents and licences</div><div class="hs-s">Iqamas, commercial registration, licences, insurance, with a reminder before expiry</div></div></div>
+    <div class="card home-sec" id="goSupport"><span class="hs-ic">⭐</span><div><div class="hs-t" data-ar="دعم البرنامج" data-en="Support the app">Support the app</div><div class="hs-s">Help develop and spread Rafiq Al Mohaseb</div></div></div>
+      <button class="ask-open" id="goAsk"><span class="ao-ic">🧠</span><span class="ao-tx"><b>سؤالك محاسبي</b><small>اكتب مشكلتك وهات القيد خطوة بخطوة</small></span></button>
+</section>
+
+  <!-- الأدلة -->
+  <section class="view" id="view-guides">
+    <div id="guidesListWrap">
+      <div class="card home-sec guide-card" data-g="0"><span class="hs-ic">🧾</span><div><div class="hs-t">Tax and zakat returns, step by step</div><div class="hs-s">VAT, income tax, zakat and withholding, through ZATCA</div></div></div>
+      <div class="card home-sec guide-card" data-g="1"><span class="hs-ic">🤝</span><div><div class="hs-t">Dealing with suppliers and customers</div><div class="hs-s">Invoicing, payment terms, reconciliations, ageing, collection</div></div></div>
+      <div class="card home-sec guide-card" data-g="2"><span class="hs-ic">🏭</span><div><div class="hs-t">What a cost accountant needs</div><div class="hs-s">Cost elements, absorption, break-even, budgets and variances</div></div></div>
+      <div class="card home-sec guide-card" data-g="3"><span class="hs-ic">📈</span><div><div class="hs-t">Revenue recognised over time — IFRS 15</div><div class="hs-s">The five-step model and measuring progress by percentage of completion</div></div></div>
+      <div class="card home-sec guide-card" data-g="4"><span class="hs-ic">🏦</span><div><div class="hs-t">Bank reconciliation step by step</div><div class="hs-s">From the bank statement to the adjusted balance that agrees to the books</div></div></div>
+      <div class="card home-sec guide-card" data-g="5"><span class="hs-ic">✍️</span><div><div class="hs-t">Journal entry format and ready examples</div><div class="hs-s">Simple and compound entries, plus ready entries for the common transactions</div></div></div>
+      <div class="card home-sec" id="goGloss"><span class="hs-ic">📖</span><div><div class="hs-t">Accounting glossary</div><div class="hs-s">Arabic and English with quick search</div></div></div>
+      <div class="card home-sec" id="goQuiz"><span class="hs-ic">🎓</span><div><div class="hs-t">Review questions in the SOCPA fellowship style</div><div class="hs-s">Test yourself with multiple-choice questions and instant scoring</div></div></div>
+      <div class="card home-sec guide-card" data-g="6"><span class="hs-ic">🧾</span><div><div class="hs-t">E-invoicing (ZATCA)</div><div class="hs-s">The generation and integration phases: requirements and steps</div></div></div>
+    </div>
+    <div id="guideDetail" style="display:none">
+      <div class="card">
+        <button class="btn ghost" id="guideBack">‹ All guides</button>
+        <div class="card-title" id="guideTitle" style="margin-top:8px"></div>
+        <div id="guideBody"></div>
+      </div>
+    </div>
+    <div id="glossDetail" style="display:none">
+      <div class="card">
+        <button class="btn ghost" id="glossBack">‹ All guides</button>
+        <div class="card-title" style="margin-top:8px">Accounting glossary</div>
+        <input type="text" id="glossQ" placeholder="ابحث بالعربي أو الإنجليزي..." style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px;margin-bottom:8px">
+        <div id="glossList"></div>
+      </div>
+    </div>
+    <div id="quizDetail" style="display:none">
+      <div class="card">
+        <button class="btn ghost" id="quizBack">‹ All guides</button>
+        <div class="card-title" style="margin-top:8px">Review questions in the fellowship style</div>
+        <div id="quizBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الحاسبات -->
+  <section class="view" id="view-calcs">
+    <div id="calcsListWrap">
+      <div class="card home-sec calc-card" data-c="interest"><span class="hs-ic">💰</span><div><div class="hs-t">Interest calculator</div><div class="hs-s">Simple and compound interest</div></div></div>
+      <div class="card home-sec calc-card" data-c="tvm"><span class="hs-ic">⏳</span><div><div class="hs-t">Time value of money</div><div class="hs-s">Present and future value factors, and annuity factors</div></div></div>
+      <div class="card home-sec calc-card" data-c="lease"><span class="hs-ic">🏢</span><div><div class="hs-t">Leases — IFRS 16</div><div class="hs-s">Present value of the lease payments and the amortisation schedule</div></div></div>
+      <div class="card home-sec calc-card" data-c="bond"><span class="hs-ic">📜</span><div><div class="hs-t">Bond interest</div><div class="hs-s">Bond price, issue premium or discount, and effective-interest amortisation</div></div></div>
+      <div class="card home-sec calc-card" data-c="poc"><span class="hs-ic">📐</span><div><div class="hs-t">Revenue by percentage of completion — IFRS 15</div><div class="hs-s">Revenue on long-term contracts using cost-to-cost</div></div></div>
+      <div class="card home-sec calc-card" data-c="ecl"><span class="hs-ic">🛡️</span><div><div class="hs-t">Provision for doubtful debts — IFRS 9</div><div class="hs-s">Expected credit losses by receivable ageing</div></div></div>
+      <div class="card home-sec calc-card" data-c="dep"><span class="hs-ic">📉</span><div><div class="hs-t">Depreciation calculator</div><div class="hs-s">Straight line, reducing balance and units of production, with a yearly schedule</div></div></div>
+      <div class="card home-sec calc-card" data-c="inv"><span class="hs-ic">📦</span><div><div class="hs-t">Inventory calculator</div><div class="hs-s">Cost of sales and closing inventory under FIFO and weighted average</div></div></div>
+      <div class="card home-sec calc-card" data-c="recon"><span class="hs-ic">🏦</span><div><div class="hs-t">Bank reconciliation</div><div class="hs-s">Enter the items and watch the adjusted balance agree</div></div></div>
+      <div class="card home-sec calc-card" data-c="payroll"><span class="hs-ic">👥</span><div><div class="hs-t">Payroll and end of service</div><div class="hs-s">A payroll with social insurance, plus end-of-service and leave under Saudi labour law</div></div></div>
+      <div class="card home-sec calc-card" data-c="invoice"><span class="hs-ic">🧾</span><div><div class="hs-t">Tax invoice with QR code</div><div class="hs-s">A simplified invoice with 15% tax and a ZATCA-compliant QR code</div></div></div>
+      <div class="card home-sec calc-card" data-c="be"><span class="hs-ic">⚖️</span><div><div class="hs-t">Break-even and pricing</div><div class="hs-s">Break-even units, target profit, and margin or mark-up pricing</div></div></div>
+      <div class="card home-sec calc-card" data-c="fx"><span class="hs-ic">💱</span><div><div class="hs-t">Currency converter at today's rates</div><div class="hs-s">Live rates updated daily, working offline with the last saved rates</div></div></div>
+      <div class="card home-sec calc-card" data-c="if18"><span class="hs-ic">📊</span><div><div class="hs-t">Income statement — IFRS 18</div><div class="hs-s">The new categories: operating, investing, financing, tax and discontinued operations</div></div></div>
+      <div class="card home-sec calc-card" data-c="mining"><span class="hs-ic">⛏️</span><div><div class="hs-t">Mineral resources — IFRS 6</div><div class="hs-s">Exploration and evaluation assets and the rehabilitation provision (IAS 37)</div></div></div>
+      <div class="card home-sec calc-card" data-c="agri"><span class="hs-ic">🌾</span><div><div class="hs-t">Agriculture — IAS 41</div><div class="hs-s">Biological assets and produce at fair value less costs to sell, with the entries</div></div></div>
+      <div class="card home-sec calc-card" data-c="ip"><span class="hs-ic">🏘️</span><div><div class="hs-t">Investment property — IAS 40</div><div class="hs-s">The cost model and the fair value model, with the entries</div></div></div>
+      <div class="card home-sec calc-card" data-c="hfs"><span class="hs-ic">🏷️</span><div><div class="hs-t">Assets held for sale — IFRS 5</div><div class="hs-s">Classification and measurement at the lower of carrying amount and fair value less costs to sell</div></div></div>
+      <div class="card home-sec calc-card" data-c="dtax"><span class="hs-ic">🧮</span><div><div class="hs-t">Deferred tax — IAS 12</div><div class="hs-s">Temporary differences between carrying amount and tax base, and the deferred tax asset or liability</div></div></div>
+      <div class="card home-sec calc-card" data-c="imp"><span class="hs-ic">🔍</span><div><div class="hs-t">Impairment test — IAS 36</div><div class="hs-s">Recoverable amount: the higher of fair value less costs to sell and value in use</div></div></div>
+      <div class="card home-sec calc-card" data-c="cf7"><span class="hs-ic">💧</span><div><div class="hs-t">Cash flows — IAS 7</div><div class="hs-s">Operating cash flow on both the direct and the indirect method, side by side</div></div></div>
+      <div class="card home-sec calc-card" data-c="warr"><span class="hs-ic">📋</span><div><div class="hs-t">IFRS 15 — the five steps and warranties</div><div class="hs-s">The five-step model and accounting for assurance and service warranties, with the entries</div></div></div>
+      <div class="card home-sec calc-card" data-c="slb"><span class="hs-ic">🔄</span><div><div class="hs-t">Sale and leaseback — IFRS 16</div><div class="hs-s">Gain recognised only on the rights transferred, with the entries</div></div></div>
+      <div class="card home-sec calc-card" data-c="rnd"><span class="hs-ic">🧪</span><div><div class="hs-t">Research and development — IAS 38</div><div class="hs-s">Capitalising development against its six criteria, expensing research, with the entries</div></div></div>
+      <div class="card home-sec calc-card" data-c="sbp"><span class="hs-ic">🎁</span><div><div class="hs-t">Employee share options — IFRS 2</div><div class="hs-s">Spreading the grant cost over the vesting period in a yearly schedule</div></div></div>
+      <div class="card home-sec calc-card" data-c="dbo"><span class="hs-ic">👴</span><div><div class="hs-t">Defined benefit — IAS 19</div><div class="hs-s">Movement in the obligation, the net of plan assets, and the entries</div></div></div>
+      <div class="card home-sec calc-card" data-c="fxd"><span class="hs-ic">🪙</span><div><div class="hs-t">Foreign exchange differences — IAS 21</div><div class="hs-s">Monetary items at the closing rate, with exchange differences on reporting and settlement</div></div></div>
+      <div class="card home-sec calc-card" data-c="fvh"><span class="hs-ic">📏</span><div><div class="hs-t">Fair value — IFRS 13 and IFRS 7</div><div class="hs-s">The three-level hierarchy and the disclosures required for each level</div></div></div>
+      <div class="card home-sec calc-card" data-c="eps"><span class="hs-ic">📈</span><div><div class="hs-t">Earnings per share — IAS 33</div><div class="hs-s">Basic and diluted, with options and convertible bonds</div></div></div>
+      <div class="card home-sec calc-card" data-c="bc"><span class="hs-ic">🤝</span><div><div class="hs-t">Business combinations and goodwill — IFRS 3</div><div class="hs-s">Consideration, non-controlling interest and net identifiable assets lead to goodwill or a bargain gain</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias8"><span class="hs-ic">🔁</span><div><div class="hs-t">Changes in policy and errors — IAS 8</div><div class="hs-s">Retrospective and prospective effect, and restating retained earnings</div></div></div>
+      <div class="card home-sec calc-card" data-c="zkc"><span class="hs-ic">🕋</span><div><div class="hs-t">Corporate zakat — ZATCA rules</div><div class="hs-s">The base by the indirect method under the 1445H regulations, with the rate applied on actual days</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias2"><span class="hs-ic">📦</span><div><div class="hs-t">Inventory — IAS 2</div><div class="hs-s">The lower of cost and net realisable value, with the write-down entry</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias23"><span class="hs-ic">🏗️</span><div><div class="hs-t">Borrowing costs — IAS 23</div><div class="hs-s">Capitalisation on a qualifying asset: a specific loan or a weighted average</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias20"><span class="hs-ic">🏛️</span><div><div class="hs-t">Government grants — IAS 20</div><div class="hs-s">Asset and income grants under both methods, with the entries</div></div></div>
+      <div class="card home-sec calc-card" data-c="ias10"><span class="hs-ic">📅</span><div><div class="hs-t">Events after the reporting period — IAS 10</div><div class="hs-s">Classifying adjusting and non-adjusting events, with treatment and disclosure</div></div></div>
+      <div class="card home-sec calc-card" data-c="ratios"><span class="hs-ic">📊</span><div><div class="hs-t">Financial ratios with interpretation</div><div class="hs-s">Nine ratios across two periods, with a written explanation for each</div></div></div>
+      <div class="card home-sec calc-card" data-c="vat"><span class="hs-ic">🧾</span><div><div class="hs-t">Monthly VAT return</div><div class="hs-s">Return boxes filled from my documents' invoices or by hand, with the entry and due date</div></div></div>
+      <div class="card home-sec calc-card" data-c="dl"><span class="hs-ic">⏰</span><div><div class="hs-t">Tax deadline calendar <span class="nav-badge" id="dlBadge" style="display:none"></span></div><div class="hs-s">VAT, withholding, insurance and zakat, soonest first, with a reminder</div></div></div>
+      <div class="card home-sec calc-card" data-c="zkt"><span class="hs-ic">🕌</span><div><div class="hs-t">Business zakat from the balance sheet</div><div class="hs-s">A simplified zakat base computed from the trial balance</div></div></div>
+      <div class="card home-sec calc-card" data-c="loan"><span class="hs-ic">🏦</span><div><div class="hs-t">Loans and repayment schedule</div><div class="hs-s">The monthly instalment and the full repayment schedule with interest</div></div></div>
+    </div>
+
+    <div class="calc-view" id="calc-interest" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Interest calculator</div>
+        <div class="seg"><button class="seg-b active" data-t="simple">Simple</button><button class="seg-b" data-t="compound">Compound</button></div>
+        <div class="zk-row"><label>Principal (SAR)</label><input type="number" inputmode="decimal" id="inP" placeholder="0"></div>
+        <div class="zk-row"><label>Annual interest rate (%)</label><input type="number" inputmode="decimal" id="inR" placeholder="مثال: 8"></div>
+        <div class="zk-row"><label>Term (years)</label><input type="number" inputmode="decimal" id="inT" placeholder="مثال: 2"></div>
+        <div class="zk-row" id="inMRow" style="display:none"><label>Compounding periods per year</label>
+          <select id="inM"><option value="1">Annual</option><option value="2">Semi-annual</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily</option></select></div>
+        <button class="btn" id="inCalc" style="width:100%;margin-top:6px">Calculate</button>
+        <div id="inResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-tvm" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Time value of money factors</div>
+        <div class="zk-row"><label>Interest rate per period (%)</label><input type="number" inputmode="decimal" id="tvR" placeholder="مثال: 10"></div>
+        <div class="zk-row"><label>Number of periods</label><input type="number" inputmode="numeric" id="tvN" placeholder="مثال: 5"></div>
+        <div class="zk-row"><label>Amount (optional, to show the values in riyals)</label><input type="number" inputmode="decimal" id="tvA" placeholder="مثال: 1000"></div>
+        <button class="btn" id="tvCalc" style="width:100%;margin-top:6px">Calculate the factors</button>
+        <div id="tvResult"></div>
+        <p class="src-list" style="margin-top:10px">The same factors as the time value tables: future value of a single amount, present value of a single amount, future value of an annuity and present value of an annuity.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-lease" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Leases — IFRS 16</div>
+        <div class="zk-row"><label>Payment amount (SAR)</label><input type="number" inputmode="decimal" id="lsPmt" placeholder="مثال: 10000"></div>
+        <div class="zk-row"><label>Number of payments</label><input type="number" inputmode="numeric" id="lsN" placeholder="مثال: 36"></div>
+        <div class="zk-row"><label>Payment frequency</label>
+          <select id="lsFreq"><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="1">Annual</option></select></div>
+        <div class="zk-row"><label>Implicit or incremental annual interest rate (%)</label><input type="number" inputmode="decimal" id="lsR" placeholder="مثال: 6"></div>
+        <div class="zk-row"><label>Initial direct costs (added to the right-of-use asset)</label><input type="number" inputmode="decimal" id="lsIdc" placeholder="0"></div>
+        <button class="btn" id="lsCalc" style="width:100%;margin-top:6px">Calculate and build the full amortisation schedule</button>
+        <div id="lsResult"></div>
+        <p class="src-list" style="margin-top:10px">Under IFRS 16 the lessee recognises a right-of-use asset and a lease liability at the present value of the lease payments, and usually depreciates the asset on a straight-line basis over the lease term.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-bond" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Bond interest calculator</div>
+        <div class="zk-row"><label>Bond face value (SAR)</label><input type="number" inputmode="decimal" id="bdFace" placeholder="مثال: 100000"></div>
+        <div class="zk-row"><label>Nominal annual coupon rate (%)</label><input type="number" inputmode="decimal" id="bdC" placeholder="مثال: 8"></div>
+        <div class="zk-row"><label>Market yield required (%)</label><input type="number" inputmode="decimal" id="bdY" placeholder="مثال: 10"></div>
+        <div class="zk-row"><label>Number of periods to maturity</label><input type="number" inputmode="numeric" id="bdN" placeholder="مثال: 5"></div>
+        <div class="zk-row"><label>Coupon payment</label>
+          <select id="bdM"><option value="1" selected>Annual</option><option value="2">Semi-annual</option></select></div>
+        <button class="btn" id="bdCalc" style="width:100%;margin-top:6px">Calculate the bond price</button>
+        <div id="bdResult"></div>
+        <p class="src-list" style="margin-top:10px">Bond price = present value of the coupons plus present value of the face value at the market rate. The effective-interest schedule is shown for the first 10 periods.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-poc" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Revenue by percentage of completion — IFRS 15</div>
+        <div class="zk-row"><label>Total contract value (SAR)</label><input type="number" inputmode="decimal" id="pcContract" placeholder="مثال: 1000000"></div>
+        <div class="zk-row"><label>Total estimated contract cost (SAR)</label><input type="number" inputmode="decimal" id="pcEstCost" placeholder="مثال: 800000"></div>
+        <div class="zk-row"><label>Cost incurred to date (SAR)</label><input type="number" inputmode="decimal" id="pcCostTd" placeholder="مثال: 300000"></div>
+        <div class="zk-row"><label>Revenue recognised in earlier years (SAR)</label><input type="number" inputmode="decimal" id="pcPrevRev" placeholder="0"></div>
+        <div class="zk-row"><label>Amounts billed to the customer to date (SAR, to work out the contract asset or liability)</label><input type="number" inputmode="decimal" id="pcBilled" placeholder="0"></div>
+        <button class="btn" id="pcCalc" style="width:100%;margin-top:6px">Calculate revenue</button>
+        <div id="pcResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-dep" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Depreciation calculator</div>
+        <div class="seg"><button class="seg-b active" data-t="sl">Straight line</button><button class="seg-b" data-t="ddb">Double declining</button><button class="seg-b" data-t="syd">Sum of the years' digits</button><button class="seg-b" data-t="uop">Units of production</button></div>
+        <div class="zk-row"><label>Asset cost (SAR)</label><input type="number" inputmode="decimal" id="dpCost" placeholder="مثال: 100000"></div>
+        <div class="zk-row"><label>Residual value (SAR)</label><input type="number" inputmode="decimal" id="dpSalv" placeholder="مثال: 10000"></div>
+        <div class="zk-row"><label>Useful life (years)</label><input type="number" inputmode="numeric" id="dpLife" placeholder="مثال: 5"></div>
+        <div id="dpUopRows" style="display:none">
+          <div class="zk-row"><label>Total estimated units over the life</label><input type="number" inputmode="decimal" id="dpUnits" placeholder="مثال: 100000"></div>
+          <div class="zk-row"><label>Units produced each year (separate with commas)</label><input type="text" id="dpPerYear" placeholder="مثال: 25000,30000,20000,15000,10000"></div>
+        </div>
+        <button class="btn" id="dpCalc" style="width:100%;margin-top:6px">Calculate and show the schedule</button>
+        <div id="dpResult"></div>
+        <p class="src-list" style="margin-top:10px">Double declining: rate = 2 divided by the life, applied to the carrying amount without going below the residual value.</p>
+        <p class="src-list" style="margin-top:6px">All four methods are permitted under IAS 16.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ecl" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Provision for doubtful debts — IFRS 9</div>
+        <p class="src-list" style="margin-bottom:10px">Enter receivable balances by age and the expected loss rate for each band; the calculator works out the expected credit loss (ECL) using the simplified approach for trade receivables.</p>
+        <table class="tbl">
+          <tr><th>Ageing</th><th>Balance (SAR)</th><th>Loss rate %</th></tr>
+          <tr><td>Not due / 0–30 days</td><td><input type="number" inputmode="decimal" id="eclB0" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR0" value="1"></td></tr>
+          <tr><td>31–60 days</td><td><input type="number" inputmode="decimal" id="eclB1" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR1" value="5"></td></tr>
+          <tr><td>61–90 days</td><td><input type="number" inputmode="decimal" id="eclB2" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR2" value="15"></td></tr>
+          <tr><td>91–180 days</td><td><input type="number" inputmode="decimal" id="eclB3" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR3" value="30"></td></tr>
+          <tr><td>181–365 days</td><td><input type="number" inputmode="decimal" id="eclB4" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR4" value="50"></td></tr>
+          <tr><td>More than 365 days</td><td><input type="number" inputmode="decimal" id="eclB5" placeholder="0"></td><td><input type="number" inputmode="decimal" id="eclR5" value="100"></td></tr>
+        </table>
+        <button class="btn" id="eclCalc" style="width:100%;margin-top:8px">Calculate the provision</button>
+        <div id="eclResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-inv" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Inventory calculator — FIFO and weighted average</div>
+        <div class="zk-row"><label>Opening inventory: quantity</label><input type="number" inputmode="decimal" id="ivOpenQ" placeholder="مثال: 100"></div>
+        <div class="zk-row"><label>Opening inventory: unit cost</label><input type="number" inputmode="decimal" id="ivOpenC" placeholder="مثال: 10"></div>
+        <div class="zk-row"><label>Purchases: each batch as quantity times cost, one per line</label><textarea id="ivPurch" rows="4" placeholder="50 × 12&#10;80 × 13.5" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px"></textarea></div>
+        <div class="zk-row"><label>Units sold in the period</label><input type="number" inputmode="decimal" id="ivSold" placeholder="مثال: 150"></div>
+        <button class="btn" id="ivCalc" style="width:100%;margin-top:6px">Calculate under both methods</button>
+        <div id="ivResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-recon" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Bank reconciliation</div>
+        <div class="card-title" style="font-size:14px">Bank statement side</div>
+        <div class="zk-row"><label>Bank statement balance</label><input type="number" inputmode="decimal" id="rcBank" placeholder="0"></div>
+        <div class="zk-row"><label>(+) Deposits in transit (not yet on the statement)</label><input type="number" inputmode="decimal" id="rcDep" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Cheques issued but not cashed</label><input type="number" inputmode="decimal" id="rcChk" placeholder="0"></div>
+        <div class="card-title" style="font-size:14px;margin-top:14px">Books side</div>
+        <div class="zk-row"><label>Cash balance in the books</label><input type="number" inputmode="decimal" id="rcBook" placeholder="0"></div>
+        <div class="zk-row"><label>(+) Receipts the bank collected that you did not record (collections, interest)</label><input type="number" inputmode="decimal" id="rcColl" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Amounts the bank charged that you did not record (fees, returned cheques)</label><input type="number" inputmode="decimal" id="rcChg" placeholder="0"></div>
+        <button class="btn" id="rcCalc" style="width:100%;margin-top:6px">Reconcile</button>
+        <div id="rcResult"></div>
+        <p class="src-list" style="margin-top:10px">The adjusted balance must agree from both sides. Correcting entries go in the books only for the book-side items (see the reconciliation guide in the Guides tab).</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-payroll" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Payroll (Saudi labour law)</div>
+        <div class="tb-form">
+          <input type="text" id="prName" placeholder="اسم الموظف">
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="prBasic" placeholder="الأساسي">
+            <input type="number" inputmode="decimal" id="prHous" placeholder="بدل سكن">
+          </div>
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="prAllow" placeholder="بدلات أخرى">
+            <input type="number" inputmode="decimal" id="prOt" placeholder="ساعات إضافية">
+          </div>
+          <input type="number" inputmode="decimal" id="prDed" placeholder="خصومات أخرى (سلف، غياب)">
+          <button class="btn" id="prAdd" style="width:100%">Add to the payroll</button>
+        </div>
+        <div id="prTable"></div>
+        <p class="src-list" style="margin-top:8px">Social insurance: the employee pays 9.75% of basic plus housing up to SAR 45,000, and the employer 11.75%. Overtime is the basic hourly rate plus 50%.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">End of service and leave</div>
+        <div class="zk-row"><label>Last actual monthly wage (basic plus fixed allowances)</label><input type="number" inputmode="decimal" id="esWage" placeholder="مثال: 8000"></div>
+        <div class="zk-row"><label>Years of service</label><input type="number" inputmode="decimal" id="esYears" placeholder="مثال: 7"></div>
+        <div class="zk-row"><label>Reason the relationship ended</label>
+          <select id="esReason"><option value="term">Employer termination or contract expiry</option><option value="resign">Employee resignation</option></select></div>
+        <button class="btn" id="esCalc" style="width:100%;margin-top:6px">Calculate the award and leave</button>
+        <div id="esResult"></div>
+        <p class="src-list" style="margin-top:10px">Article 84: half a month for each of the first five years and a full month for each year after. On resignation (Article 85): under two years nothing, two to five years one third, five to ten two thirds, ten or more the full award. Annual leave: 21 days, and 30 days after five years of service (Article 109), with a daily wage of the wage divided by 30.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-invoice" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Simplified tax invoice with QR</div>
+        <div class="zk-row"><label>Seller or business name</label><input type="text" id="inSeller" placeholder="مثال: مؤسسة النخبة"></div>
+        <div class="zk-row"><label>Tax number (15 digits)</label><input type="text" inputmode="numeric" id="inVat" placeholder="3xxxxxxxxxxxxxx"></div>
+        <div class="zk-row"><label>Customer name (optional)</label><input type="text" id="inBuyer" placeholder=""></div>
+        <div class="zk-row"><label>Description of the sale</label><input type="text" id="inDesc" placeholder="مثال: خدمات استشارية"></div>
+        <div class="zk-row"><label>Amount before tax (SAR)</label><input type="number" inputmode="decimal" id="inNet" placeholder="0"></div>
+        <button class="btn" id="inMake" style="width:100%;margin-top:6px">Issue the invoice</button>
+        <div id="invOut"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-fx" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Currency converter — today's rates</div>
+        <div class="zk-row"><label>Amount</label><input type="number" inputmode="decimal" id="fxAmt" placeholder="مثال: 1000"></div>
+        <div class="tb-nums">
+          <select id="fxFrom" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit"></select>
+          <select id="fxTo" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit"></select>
+        </div>
+        <button class="btn" id="fxCalc" style="width:100%;margin-top:6px">Convert</button>
+        <button class="btn ghost" id="fxRefresh" style="width:100%;margin-top:6px">↻ Refresh the rates now</button>
+        <div id="fxResult"></div>
+        <p class="src-list" id="fxNote" style="margin-top:8px"></p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-if18" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Income statement under IFRS 18</div>
+        <p class="src-list" style="margin-bottom:8px">The new standard (replacing IAS 1 on presentation, mandatory for periods beginning on or after 1 January 2027, with early application permitted) splits the income statement into categories and requires set subtotals.</p>
+        <div class="card-title" style="font-size:14px">Operating category</div>
+        <div class="zk-row"><label>Revenue</label><input type="number" inputmode="decimal" id="f18Rev" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Cost of sales</label><input type="number" inputmode="decimal" id="f18Cogs" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Operating expenses</label><input type="number" inputmode="decimal" id="f18Opex" placeholder="0"></div>
+        <div class="card-title" style="font-size:14px">Investing category</div>
+        <div class="zk-row"><label>Investment income (interest accrued, dividends)</label><input type="number" inputmode="decimal" id="f18Inv" placeholder="0"></div>
+        <div class="card-title" style="font-size:14px">Financing category</div>
+        <div class="zk-row"><label>(−) Financing costs (loan and lease interest)</label><input type="number" inputmode="decimal" id="f18Fin" placeholder="0"></div>
+        <div class="card-title" style="font-size:14px">Income tax and discontinued operations</div>
+        <div class="zk-row"><label>(−) Income tax expense</label><input type="number" inputmode="decimal" id="f18Tax" placeholder="0"></div>
+        <div class="zk-row"><label>Result of discontinued operations (+ gain / − loss)</label><input type="number" inputmode="decimal" id="f18Disc" placeholder="0"></div>
+        <button class="btn" id="f18Calc" style="width:100%;margin-top:6px">Produce the statement</button>
+        <div id="f18Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-mining" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Exploration and evaluation assets — IFRS 6</div>
+        <div class="zk-row"><label>Capitalisable exploration and evaluation costs (exploration drilling, samples, feasibility studies)</label><input type="number" inputmode="decimal" id="mnEe" placeholder="0"></div>
+        <div class="zk-row"><label>Pre-exploration costs (expensed straight to the income statement)</label><input type="number" inputmode="decimal" id="mnPre" placeholder="0"></div>
+        <div class="zk-row"><label>Opening exploration asset balance</label><input type="number" inputmode="decimal" id="mnOpen" placeholder="0"></div>
+        <div class="zk-row"><label>Impairment during the period (if any — IAS 36)</label><input type="number" inputmode="decimal" id="mnImp" placeholder="0"></div>
+        <button class="btn" id="mnCalc" style="width:100%;margin-top:6px">Calculate the asset balance</button>
+        <div id="mnResult"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Rehabilitation provision — IAS 37</div>
+        <div class="zk-row"><label>Estimated removal and rehabilitation cost (at end-of-life value)</label><input type="number" inputmode="decimal" id="mnCost" placeholder="مثال: 500000"></div>
+        <div class="zk-row"><label>Years until removal</label><input type="number" inputmode="numeric" id="mnYrs" placeholder="مثال: 10"></div>
+        <div class="zk-row"><label>Annual discount rate %</label><input type="number" inputmode="decimal" id="mnRate" placeholder="مثال: 5"></div>
+        <button class="btn" id="mnPvCalc" style="width:100%;margin-top:6px">Calculate the present value and the entry</button>
+        <div id="mnPvResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-agri" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Biological assets — IAS 41</div>
+        <div class="zk-row"><label>Carrying amount of biological assets at the start</label><input type="number" inputmode="decimal" id="agOpen" placeholder="0"></div>
+        <div class="zk-row"><label>Purchases or additions of biological assets during the period</label><input type="number" inputmode="decimal" id="agBuy" placeholder="0"></div>
+        <div class="zk-row"><label>Fair value at the end (before costs to sell)</label><input type="number" inputmode="decimal" id="agFv" placeholder="مثال: 250000"></div>
+        <div class="zk-row"><label>Estimated costs to sell %</label><input type="number" inputmode="decimal" id="agCts" placeholder="مثال: 5"></div>
+        <div class="zk-row"><label>Produce harvested at fair value less costs to sell (optional)</label><input type="number" inputmode="decimal" id="agHarv" placeholder="0"></div>
+        <button class="btn" id="agCalc" style="width:100%;margin-top:6px">Calculate and show the entries</button>
+        <div id="agResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ip" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Investment property — IAS 40</div>
+        <div class="seg"><button class="seg-b active" data-t="cost">Cost model</button><button class="seg-b" data-t="fv">Fair value model</button></div>
+        <div class="zk-row"><label>Carrying amount of the property at the start</label><input type="number" inputmode="decimal" id="ipOpen" placeholder="مثال: 800000"></div>
+        <div class="zk-row" id="ipDepRow"><label>Depreciation for the year (cost model)</label><input type="number" inputmode="decimal" id="ipDep" placeholder="مثال: 20000"></div>
+        <div class="zk-row" id="ipFvRow" style="display:none"><label>Fair value at the end (fair value model)</label><input type="number" inputmode="decimal" id="ipFv" placeholder="مثال: 850000"></div>
+        <button class="btn" id="ipCalc" style="width:100%;margin-top:6px">Calculate and show the entry</button>
+        <div id="ipResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-hfs" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Non-current assets held for sale — IFRS 5</div>
+        <div class="zk-row"><label>Carrying amount when classified</label><input type="number" inputmode="decimal" id="hfCarry" placeholder="مثال: 300000"></div>
+        <div class="zk-row"><label>Estimated fair value</label><input type="number" inputmode="decimal" id="hfFv" placeholder="مثال: 290000"></div>
+        <div class="zk-row"><label>Estimated costs to sell</label><input type="number" inputmode="decimal" id="hfCts" placeholder="مثال: 10000"></div>
+        <button class="btn" id="hfCalc" style="width:100%;margin-top:6px">Calculate and show the entry</button>
+        <div id="hfResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-dtax" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Deferred tax — IAS 12</div>
+        <div class="zk-row"><label>Item type</label>
+          <select id="dtKind"><option value="asset" selected>Asset</option><option value="liab">Liability</option></select></div>
+        <div class="zk-row"><label>Carrying amount (in the statements)</label><input type="number" inputmode="decimal" id="dtCarry" placeholder="مثال: 200000"></div>
+        <div class="zk-row"><label>Tax base</label><input type="number" inputmode="decimal" id="dtBase" placeholder="مثال: 150000"></div>
+        <div class="zk-row"><label>Income tax rate %</label><input type="number" inputmode="decimal" id="dtRate" placeholder="مثال: 20"></div>
+        <button class="btn" id="dtCalc" style="width:100%;margin-top:6px">Calculate and show the entry</button>
+        <div id="dtResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-imp" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Impairment test — IAS 36</div>
+        <div class="zk-row"><label>Carrying amount of the asset or cash-generating unit</label><input type="number" inputmode="decimal" id="imCarry" placeholder="مثال: 500000"></div>
+        <div class="zk-row"><label>Fair value less costs to sell</label><input type="number" inputmode="decimal" id="imFv" placeholder="مثال: 420000"></div>
+        <div class="zk-row"><label>Value in use (present value of expected cash flows)</label><input type="number" inputmode="decimal" id="imViu" placeholder="مثال: 460000"></div>
+        <button class="btn" id="imCalc" style="width:100%;margin-top:6px">Test for impairment</button>
+        <div id="imResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-cf7" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Operating cash flows — direct method</div>
+        <div class="zk-row"><label>Cash received from customers</label><input type="number" inputmode="decimal" id="c7Cust" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Cash paid to suppliers</label><input type="number" inputmode="decimal" id="c7Sup" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Cash paid to employees</label><input type="number" inputmode="decimal" id="c7Emp" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Other operating expenses paid</label><input type="number" inputmode="decimal" id="c7Oth" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Interest paid</label><input type="number" inputmode="decimal" id="c7Int" placeholder="0"></div>
+        <div class="zk-row"><label>(−) Income tax paid</label><input type="number" inputmode="decimal" id="c7Tax" placeholder="0"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Indirect method</div>
+        <div class="zk-row"><label>Net profit before tax</label><input type="number" inputmode="decimal" id="c7Ni" placeholder="0"></div>
+        <div class="zk-row"><label>(+) Depreciation and amortisation for the period</label><input type="number" inputmode="decimal" id="c7Dep" placeholder="0"></div>
+        <div class="zk-row"><label>(+) Interest expense recognised</label><input type="number" inputmode="decimal" id="c7IntE" placeholder="0"></div>
+        <div class="zk-row"><label>Movement in receivables (+ increase / − decrease)</label><input type="number" inputmode="decimal" id="c7DAr" placeholder="0"></div>
+        <div class="zk-row"><label>Movement in inventory (+ increase / − decrease)</label><input type="number" inputmode="decimal" id="c7DInv" placeholder="0"></div>
+        <div class="zk-row"><label>Movement in payables (+ increase / − decrease)</label><input type="number" inputmode="decimal" id="c7DAp" placeholder="0"></div>
+        <button class="btn" id="c7Calc" style="width:100%;margin-top:6px">Produce both methods</button>
+        <div id="c7Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-warr" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">The five-step model — IFRS 15</div>
+        <p class="src-list" style="margin-bottom:4px">1) Identify the contract with the customer. 2) Identify the performance obligations. 3) Determine the transaction price. 4) Allocate the price to the obligations by standalone selling price. 5) Recognise revenue when, or as, each obligation is satisfied.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Accounting for warranties</div>
+        <div class="seg"><button class="seg-b active" data-t="ass">Assurance warranty (product quality)</button><button class="seg-b" data-t="srv">Service warranty (separate and paid for)</button></div>
+        <div class="zk-row" id="wrAssRow"><label>Expected repair costs during the warranty period</label><input type="number" inputmode="decimal" id="wrCost" placeholder="مثال: 15000"></div>
+        <div class="zk-row" id="wrSrvRow" style="display:none"><label>Standalone price of the warranty (or its allocated share of the transaction price)</label><input type="number" inputmode="decimal" id="wrPrice" placeholder="مثال: 20000"></div>
+        <div class="zk-row" id="wrYrsRow" style="display:none"><label>Service warranty term (years)</label><input type="number" inputmode="numeric" id="wrYrs" placeholder="مثال: 2"></div>
+        <button class="btn" id="wrCalc" style="width:100%;margin-top:6px">The journal entry</button>
+        <div id="wrResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-slb" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Sale and leaseback — IFRS 16</div>
+        <div class="zk-row"><label>Carrying amount of the asset before the sale</label><input type="number" inputmode="decimal" id="slCarry" placeholder="مثال: 500000"></div>
+        <div class="zk-row"><label>Fair value of the asset</label><input type="number" inputmode="decimal" id="slFv" placeholder="مثال: 800000"></div>
+        <div class="zk-row"><label>Actual sale price</label><input type="number" inputmode="decimal" id="slPrice" placeholder="مثال: 800000"></div>
+        <div class="zk-row"><label>Present value of the leaseback payments</label><input type="number" inputmode="decimal" id="slPv" placeholder="مثال: 300000"></div>
+        <button class="btn" id="slCalc" style="width:100%;margin-top:6px">Calculate and show the entry</button>
+        <div id="slResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-be" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Break-even</div>
+        <div class="zk-row"><label>Fixed costs for the period (SAR)</label><input type="number" inputmode="decimal" id="beFix" placeholder="مثال: 50000"></div>
+        <div class="zk-row"><label>Variable cost per unit (SAR)</label><input type="number" inputmode="decimal" id="beVar" placeholder="مثال: 30"></div>
+        <div class="zk-row"><label>Selling price per unit (SAR)</label><input type="number" inputmode="decimal" id="bePrice" placeholder="مثال: 80"></div>
+        <div class="zk-row"><label>Target profit (optional)</label><input type="number" inputmode="decimal" id="beTarget" placeholder="0"></div>
+        <button class="btn" id="beCalc" style="width:100%;margin-top:6px">Calculate</button>
+        <div id="beResult"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Pricing a product</div>
+        <div class="seg"><button class="seg-b active" data-t="mk">Mark-up on cost</button><button class="seg-b" data-t="mg">Margin on price</button></div>
+        <div class="zk-row"><label>Full unit cost (SAR)</label><input type="number" inputmode="decimal" id="prCost" placeholder="مثال: 50"></div>
+        <div class="zk-row"><label id="prPctLbl">Mark-up percentage on cost %</label><input type="number" inputmode="decimal" id="prPct" placeholder="مثال: 25"></div>
+        <button class="btn" id="prCalc2" style="width:100%;margin-top:6px">Calculate the price</button>
+        <div id="prResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-zkt" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Business zakat (simplified base)</div>
+        <p class="src-list">Values are pulled from the trial balance you entered. Adjust any value by hand when needed.</p>
+        <div class="zk-row"><label>Capital plus retained earnings minus drawings</label><input type="number" inputmode="decimal" id="zkEq"></div>
+        <div class="zk-row"><label>Net profit for the period</label><input type="number" inputmode="decimal" id="zkNi"></div>
+        <div class="zk-row"><label>Long-term loans and liabilities</label><input type="number" inputmode="decimal" id="zkLoan"></div>
+        <div class="zk-row"><label>(−) Net fixed assets (cost minus accumulated depreciation)</label><input type="number" inputmode="decimal" id="zkFa"></div>
+        <button class="btn" id="zkCalc" style="width:100%;margin-top:6px">Calculate zakat</button>
+        <div id="zkResult"></div>
+        <p class="src-list" style="margin-top:10px">The simplified base: equity plus net profit plus long-term loans, minus net fixed assets, at 2.5% for a Hijri year (2.577% for a Gregorian year). This is a first estimate and does not replace the official ZATCA return.</p>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-loan" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Loan and repayment schedule</div>
+        <div class="zk-row"><label>Loan amount (SAR)</label><input type="number" inputmode="decimal" id="lnP" placeholder="مثال: 200000"></div>
+        <div class="zk-row"><label>Annual interest rate %</label><input type="number" inputmode="decimal" id="lnR" placeholder="مثال: 6"></div>
+        <div class="zk-row"><label>Term (months)</label><input type="number" inputmode="numeric" id="lnN" placeholder="مثال: 24"></div>
+        <button class="btn" id="lnCalc" style="width:100%;margin-top:6px">Calculate the schedule</button>
+        <div id="lnResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-rnd" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Research and development — IAS 38</div>
+        <div class="zk-row"><label>Research phase costs</label><input type="number" inputmode="decimal" id="rdRes" placeholder="مثال: 80000"></div>
+        <div class="zk-row"><label>Development costs that meet the capitalisation criteria</label><input type="number" inputmode="decimal" id="rdDev" placeholder="مثال: 120000"></div>
+        <div class="zk-row"><label>Useful life of the developed asset (years)</label><input type="number" inputmode="numeric" id="rdLife" placeholder="مثال: 4"></div>
+        <button class="btn" id="rdCalc" style="width:100%;margin-top:6px">Calculate and show the entries</button>
+        <div id="rdResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-sbp" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Employee share options — IFRS 2</div>
+        <div class="zk-row"><label>Number of options granted</label><input type="number" inputmode="numeric" id="sbOpts" placeholder="مثال: 1000"></div>
+        <div class="zk-row"><label>Fair value of the option at grant date</label><input type="number" inputmode="decimal" id="sbFv" placeholder="مثال: 20"></div>
+        <div class="zk-row"><label>Vesting period (years)</label><input type="number" inputmode="numeric" id="sbVest" placeholder="مثال: 3"></div>
+        <div class="zk-row"><label>Expected vesting percentage %</label><input type="number" inputmode="decimal" id="sbPct" placeholder="مثال: 90"></div>
+        <button class="btn" id="sbCalc" style="width:100%;margin-top:6px">Expense schedule and entries</button>
+        <div id="sbResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-dbo" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Defined benefit — IAS 19</div>
+        <div class="zk-row"><label>Present value of the obligation at the start</label><input type="number" inputmode="decimal" id="dbOpen" placeholder="مثال: 800000"></div>
+        <div class="zk-row"><label>Current service cost for the year</label><input type="number" inputmode="decimal" id="dbServ" placeholder="مثال: 50000"></div>
+        <div class="zk-row"><label>Discount rate %</label><input type="number" inputmode="decimal" id="dbRate" placeholder="مثال: 5"></div>
+        <div class="zk-row"><label>Benefits paid during the year</label><input type="number" inputmode="decimal" id="dbBen" placeholder="مثال: 30000"></div>
+        <div class="zk-row"><label>Actuarial losses for the year (negative means gains)</label><input type="number" inputmode="decimal" id="dbAct" placeholder="مثال: 15000"></div>
+        <div class="zk-row"><label>Fair value of plan assets</label><input type="number" inputmode="decimal" id="dbAsset" placeholder="مثال: 600000"></div>
+        <button class="btn" id="dbCalc" style="width:100%;margin-top:6px">Movement in the obligation and the entries</button>
+        <div id="dbResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-fxd" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Foreign exchange differences — IAS 21</div>
+        <div class="seg"><button class="seg-b active" data-t="ar">Receivable / monetary asset</button><button class="seg-b" data-t="ap">Payable / monetary liability</button></div>
+        <div class="zk-row"><label>Amount in the foreign currency</label><input type="number" inputmode="decimal" id="fxAmt" placeholder="مثال: 10000"></div>
+        <div class="zk-row"><label>Rate at the transaction date</label><input type="number" inputmode="decimal" id="fxR0" placeholder="مثال: 3.74"></div>
+        <div class="zk-row"><label>Rate at the reporting date</label><input type="number" inputmode="decimal" id="fxR1" placeholder="مثال: 3.76"></div>
+        <div class="zk-row"><label>Rate on settlement (optional)</label><input type="number" inputmode="decimal" id="fxR2" placeholder="مثال: 3.75"></div>
+        <button class="btn" id="fxdCalc" style="width:100%;margin-top:6px">Calculate the differences and entries</button>
+        <div id="fxdResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-fvh" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Fair value and disclosures — IFRS 13 and IFRS 7</div>
+        <div class="zk-row"><label>Fair value measured for the asset or liability</label><input type="number" inputmode="decimal" id="fvVal" placeholder="مثال: 250000"></div>
+        <div class="zk-row"><label>Lowest level of input that is significant</label>
+          <select id="fvLvl"><option value="1">Level 1 — quoted prices in an active market for identical assets</option><option value="2">Level 2 — observable inputs other than level 1 prices</option><option value="3">Level 3 — unobservable inputs (models and estimates)</option></select></div>
+        <button class="btn" id="fvCalc" style="width:100%;margin-top:6px">Classification and required disclosures</button>
+        <div id="fvResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-eps" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Earnings per share — IAS 33</div>
+        <div class="zk-row"><label>Net profit attributable to the company</label><input type="number" inputmode="decimal" id="epProfit" placeholder="مثال: 1000000"></div>
+        <div class="zk-row"><label>Preference dividends</label><input type="number" inputmode="decimal" id="epPref" placeholder="مثال: 0"></div>
+        <div class="zk-row"><label>Weighted average ordinary shares outstanding</label><input type="number" inputmode="decimal" id="epShares" placeholder="مثال: 200000"></div>
+        <div class="zk-row"><label>Share options outstanding (number)</label><input type="number" inputmode="numeric" id="epOpts" placeholder="مثال: 10000"></div>
+        <div class="zk-row"><label>Exercise price of the options</label><input type="number" inputmode="decimal" id="epStrike" placeholder="مثال: 30"></div>
+        <div class="zk-row"><label>Average market price of the share</label><input type="number" inputmode="decimal" id="epMkt" placeholder="مثال: 50"></div>
+        <div class="zk-row"><label>After-tax interest on convertible bonds</label><input type="number" inputmode="decimal" id="epConvInt" placeholder="مثال: 20000"></div>
+        <div class="zk-row"><label>Shares from converting the bonds</label><input type="number" inputmode="numeric" id="epConvSh" placeholder="مثال: 5000"></div>
+        <button class="btn" id="epCalc" style="width:100%;margin-top:6px">Basic and diluted</button>
+        <div id="epResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-bc" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Business combinations and goodwill — IFRS 3</div>
+        <div class="zk-row"><label>Consideration transferred (paid)</label><input type="number" inputmode="decimal" id="bcCons" placeholder="مثال: 900000"></div>
+        <div class="zk-row"><label>Fair value of the net identifiable assets acquired</label><input type="number" inputmode="decimal" id="bcNet" placeholder="مثال: 700000"></div>
+        <div class="zk-row"><label>Non-controlling interest share of net assets %</label><input type="number" inputmode="decimal" id="bcNciPct" placeholder="مثال: 20"></div>
+        <div class="zk-row"><label>Measurement of non-controlling interest</label>
+          <select id="bcNciMode"><option value="prop">At its share of net identifiable assets</option><option value="fv">At fair value</option></select></div>
+        <div class="zk-row" id="bcNciFvRow" style="display:none"><label>Fair value of the non-controlling interest</label><input type="number" inputmode="decimal" id="bcNciFv" placeholder="مثال: 150000"></div>
+        <div class="zk-row"><label>Fair value of any previously held interest</label><input type="number" inputmode="decimal" id="bcPrev" placeholder="مثال: 0"></div>
+        <button class="btn" id="bcCalc" style="width:100%;margin-top:6px">Goodwill and the entry</button>
+        <div id="bcResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias8" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Changes in policy and errors — IAS 8</div>
+        <div class="zk-row"><label>Type of treatment</label>
+          <select id="i8Kind"><option value="policy">Change in accounting policy (retrospective)</option><option value="error">Correction of a prior-period error (retrospective)</option><option value="est">Change in accounting estimate (prospective)</option></select></div>
+        <div class="zk-row"><label>Cumulative effect before tax (positive means higher retained earnings)</label><input type="number" inputmode="decimal" id="i8Eff" placeholder="مثال: 150000"></div>
+        <div class="zk-row"><label>Tax rate %</label><input type="number" inputmode="decimal" id="i8Tax" placeholder="مثال: 20"></div>
+        <div class="zk-row"><label>Opening retained earnings as previously reported</label><input type="number" inputmode="decimal" id="i8RE" placeholder="مثال: 2000000"></div>
+        <button class="btn" id="i8Calc" style="width:100%;margin-top:6px">Treatment and entry</button>
+        <div id="i8Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-zkc" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Corporate zakat — ZATCA rules (1445H regulations)</div>
+        <p class="src-list" style="margin-bottom:4px">The indirect method used by accountants: the base equals additions minus deductions.</p>
+        <div class="card-title" style="margin-top:6px">Additions</div>
+        <div class="zk-row"><label>Capital plus reserves plus retained earnings at the start</label><input type="number" inputmode="decimal" id="zkEq" placeholder="مثال: 500000"></div>
+        <div class="zk-row"><label>Adjusted net profit for the year</label><input type="number" inputmode="decimal" id="zkProfit" placeholder="مثال: 200000"></div>
+        <div class="zk-row"><label>Existing provisions</label><input type="number" inputmode="decimal" id="zkProv" placeholder="مثال: 50000"></div>
+        <div class="zk-row"><label>Loans and liabilities used to finance deducted assets</label><input type="number" inputmode="decimal" id="zkLoans" placeholder="مثال: 300000"></div>
+        <div class="card-title" style="margin-top:6px">Deductions</div>
+        <div class="zk-row"><label>Net fixed assets, work in progress and advances paid for them</label><input type="number" inputmode="decimal" id="zkFa" placeholder="مثال: 400000"></div>
+        <div class="zk-row"><label>Intangible assets</label><input type="number" inputmode="decimal" id="zkIa" placeholder="مثال: 20000"></div>
+        <div class="zk-row"><label>Long-term investments that meet the conditions</label><input type="number" inputmode="decimal" id="zkInv" placeholder="مثال: 100000"></div>
+        <div class="zk-row"><label>Adjusted losses carried forward</label><input type="number" inputmode="decimal" id="zkLoss" placeholder="مثال: 0"></div>
+        <div class="zk-row"><label>Days in the zakat year (354 Hijri / 365 Gregorian)</label><input type="number" inputmode="numeric" id="zkDays" placeholder="354"></div>
+        <button class="btn" id="zkCalc" style="width:100%;margin-top:6px">Calculate the base and the zakat</button>
+        <div id="zkResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias2" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Inventory: cost and net realisable value — IAS 2</div>
+        <div class="zk-row"><label>Cost of inventory (actual, FIFO or weighted average)</label><input type="number" inputmode="decimal" id="i2Cost" placeholder="مثال: 100000"></div>
+        <div class="zk-row"><label>Expected selling price</label><input type="number" inputmode="decimal" id="i2Sp" placeholder="مثال: 95000"></div>
+        <div class="zk-row"><label>Remaining costs to complete and sell</label><input type="number" inputmode="decimal" id="i2Ct" placeholder="مثال: 8000"></div>
+        <button class="btn" id="i2Calc" style="width:100%;margin-top:6px">Measurement and entry</button>
+        <div id="i2Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias23" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Borrowing costs — IAS 23</div>
+        <div class="seg"><button class="seg-b active" data-t="sp">A loan specific to the asset</button><button class="seg-b" data-t="gn">General borrowings</button></div>
+        <div class="zk-row"><label>Average cumulative spend on the qualifying asset during the year</label><input type="number" inputmode="decimal" id="bc23Spend" placeholder="مثال: 1000000"></div>
+        <div id="bc23SpRows">
+          <div class="zk-row"><label>Amount of the specific loan</label><input type="number" inputmode="decimal" id="bc23Loan" placeholder="مثال: 1200000"></div>
+          <div class="zk-row"><label>Annual interest on the specific loan %</label><input type="number" inputmode="decimal" id="bc23Rate" placeholder="مثال: 7"></div>
+          <div class="zk-row"><label>Income from investing the temporary surplus</label><input type="number" inputmode="decimal" id="bc23Inc" placeholder="مثال: 5000"></div>
+        </div>
+        <div id="bc23GnRows" style="display:none">
+          <div class="zk-row"><label>Weighted average rate on general borrowings %</label><input type="number" inputmode="decimal" id="bc23Wavg" placeholder="مثال: 6.5"></div>
+        </div>
+        <div class="zk-row"><label>Capitalisation period during the year (months)</label><input type="number" inputmode="numeric" id="bc23M" placeholder="مثال: 12"></div>
+        <button class="btn" id="bc23Calc" style="width:100%;margin-top:6px">Amount capitalised and the entry</button>
+        <div id="bc23Result"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias20" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Government grants — IAS 20</div>
+        <div class="seg"><button class="seg-b active" data-t="asset">Grant related to an asset</button><button class="seg-b" data-t="income">Grant related to income</button></div>
+        <div class="zk-row"><label>Grant value</label><input type="number" inputmode="decimal" id="ggAmt" placeholder="مثال: 200000"></div>
+        <div id="ggAssetRows">
+          <div class="zk-row"><label>Useful life of the funded asset (years)</label><input type="number" inputmode="numeric" id="ggLife" placeholder="مثال: 5"></div>
+          <div class="zk-row"><label>Presentation method</label>
+            <select id="ggPres"><option value="deferred">Deferred income released over the asset's life</option><option value="net">Reduction of the carrying amount of the asset</option></select></div>
+        </div>
+        <div id="ggIncomeRows" style="display:none">
+          <div class="zk-row"><label>Related expenses incurred this year</label><input type="number" inputmode="decimal" id="ggExp" placeholder="مثال: 120000"></div>
+        </div>
+        <button class="btn" id="ggCalc" style="width:100%;margin-top:6px">Treatment and entries</button>
+        <div id="ggResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ias10" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Events after the reporting period — IAS 10</div>
+        <div class="zk-row"><label>Choose the event that happened after the year end and before the statements were approved</label>
+          <select id="evKind">
+            <option value="adj1">Settlement of a case that existed at the year end</option>
+            <option value="adj2">A customer's bankruptcy where there were signs of trouble at the year end</option>
+            <option value="adj3">Sale of inventory after the year end below cost because of conditions that existed</option>
+            <option value="adj4">Discovery of an error or fraud showing the statements were wrong</option>
+            <option value="non1">A material fall in the fair value of investments after the year end</option>
+            <option value="non2">An acquisition or business combination after the year end</option>
+            <option value="non3">A fire or disaster that destroyed assets after the year end</option>
+            <option value="non4">Dividends declared after the year end</option>
+            <option value="non5">Shares or bonds issued after the year end</option>
+          </select></div>
+        <button class="btn" id="evCalc" style="width:100%;margin-top:6px">Classification and treatment</button>
+        <div id="evResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-ratios" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Financial ratios with interpretation and comparison</div>
+        <p class="src-list" style="margin-bottom:4px">Enter the figures for both periods (current and prior) from the balance sheet and income statement.</p>
+        <div class="tb-nums"><input type="text" value="البند" disabled style="font-weight:bold"><input type="text" value="الحالية" disabled><input type="text" value="السابقة" disabled></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Cash and cash equivalents</span><input type="number" inputmode="decimal" id="raCash1"><input type="number" inputmode="decimal" id="raCash2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Current assets</span><input type="number" inputmode="decimal" id="raCa1"><input type="number" inputmode="decimal" id="raCa2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Inventory</span><input type="number" inputmode="decimal" id="raSt1"><input type="number" inputmode="decimal" id="raSt2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Current liabilities</span><input type="number" inputmode="decimal" id="raCl1"><input type="number" inputmode="decimal" id="raCl2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Total assets</span><input type="number" inputmode="decimal" id="raTa1"><input type="number" inputmode="decimal" id="raTa2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Total liabilities</span><input type="number" inputmode="decimal" id="raTl1"><input type="number" inputmode="decimal" id="raTl2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Equity</span><input type="number" inputmode="decimal" id="raEq1"><input type="number" inputmode="decimal" id="raEq2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Net profit</span><input type="number" inputmode="decimal" id="raNp1"><input type="number" inputmode="decimal" id="raNp2"></div>
+        <div class="tb-nums"><span class="src-list" style="align-self:center">Sales</span><input type="number" inputmode="decimal" id="raSl1"><input type="number" inputmode="decimal" id="raSl2"></div>
+        <button class="btn" id="raCalc" style="width:100%;margin-top:6px">Calculate the ratios and the interpretation</button>
+        <div id="raResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-vat" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Monthly VAT return</div>
+        <div class="zk-row"><label>Return month</label><input type="month" id="vatMonth"></div>
+        <div class="zk-row"><label>Total sales invoices for the month, tax included (leave blank to pull them from the saved customer invoices)</label><input type="number" inputmode="decimal" id="vatSalesAuto" placeholder="تلقائي of وثائقي"></div>
+        <div class="card-title" style="margin-top:6px">Sales</div>
+        <div class="zk-row"><label>Zero-rated sales (net)</label><input type="number" inputmode="decimal" id="vatSZero" placeholder="0"></div>
+        <div class="zk-row"><label>Exempt sales (net)</label><input type="number" inputmode="decimal" id="vatSEx" placeholder="0"></div>
+        <div class="zk-row"><label>Adjustments to standard-rated sales (net, plus or minus)</label><input type="number" inputmode="decimal" id="vatSAdj" placeholder="0"></div>
+        <div class="card-title" style="margin-top:6px">Purchases</div>
+        <div class="zk-row"><label>Total purchase invoices for the month, tax included (leave blank to pull them from the supplier invoices)</label><input type="number" inputmode="decimal" id="vatPurAuto" placeholder="تلقائي of وثائقي"></div>
+        <div class="zk-row"><label>Zero-rated or exempt purchases (net)</label><input type="number" inputmode="decimal" id="vatPZero" placeholder="0"></div>
+        <div class="zk-row"><label>Imports subject to tax under the reverse charge (net)</label><input type="number" inputmode="decimal" id="vatImp" placeholder="0"></div>
+        <div class="zk-row"><label>Adjustments to standard-rated purchases (net, plus or minus)</label><input type="number" inputmode="decimal" id="vatPAdj" placeholder="0"></div>
+        <button class="btn" id="vatCalc" style="width:100%;margin-top:6px">Calculate the return</button>
+        <div id="vatResult"></div>
+      </div>
+    </div>
+
+    <div class="calc-view" id="calc-dl" style="display:none">
+      <div class="card">
+        <button class="btn ghost calc-back">‹ All calculators</button>
+        <div class="card-title" style="margin-top:8px">Tax and insurance deadline calendar</div>
+        <div class="zk-row"><label>VAT return frequency</label>
+          <select id="dlVatFreq"><option value="m">Monthly (revenue above 40 million)</option><option value="q">Quarterly</option></select></div>
+        <div class="zk-row"><label>Financial year end (month-day)</label><input type="text" id="dlFyEnd" placeholder="12-31" value="12-31"></div>
+        <button class="btn" id="dlCalc" style="width:100%;margin-top:6px">Show the upcoming deadlines</button>
+        <div id="dlResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ميزان المراجعة والقوائم -->
+  <section class="view" id="view-tb">
+    <div class="card">
+      <div class="card-title">Quick journal entry</div>
+      <p class="src-list">Record an entry (a debit and a credit for the same amount) and post it to the trial balance with one button. Ready examples are in the Guides tab.</p>
+      <div class="tb-form">
+        <input type="date" id="jeDate">
+        <div class="tb-nums">
+          <input type="text" id="jeDrName" list="coaData" placeholder="حساب مدين (من ح/)">
+          <input type="text" id="jeCrName" list="coaData" placeholder="حساب دائن (إلى ح/)">
+        </div>
+        <div class="tb-nums">
+          <select id="jeDrCls"></select>
+          <select id="jeCrCls"></select>
+        </div>
+        <input type="number" inputmode="decimal" id="jeAmt" placeholder="Amount">
+        <input type="text" id="jeNote" placeholder="البيان (اختياري)">
+        <button class="btn" id="jeAdd" style="width:100%">Record the entry</button>
+      </div>
+      <div id="jeList"></div>
+      <div class="tb-actions" id="jePostWrap" style="display:none">
+        <button class="btn" id="jePost" style="flex:1">Post all entries to the trial balance</button>
+        <button class="btn ghost" id="jeClear" style="flex:1">Clear the entries</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Ledger and account statement</div>
+      <p class="src-list">A statement for any account from the posted entries, with a running balance.</p>
+      <div class="tb-nums">
+        <select id="lgAcc"></select>
+        <button class="btn ghost" id="lgShow">Show the statement</button>
+      </div>
+      <div id="lgOut"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Trial balance</div>
+      <p class="src-list">Add the trial balance accounts and the app produces the income statement, statement of financial position, statement of changes in equity and a simplified cash flow. The data is saved on your device only.</p>
+      <div class="tb-form">
+        <input type="text" id="tbName" list="coaData" placeholder="اسم الحساب (مثال: النقدية بالصندوق)">
+        <select id="tbCls"></select>
+        <div class="tb-nums">
+          <input type="number" inputmode="decimal" id="tbDr" placeholder="مدين">
+          <input type="number" inputmode="decimal" id="tbCr" placeholder="دائن">
+        </div>
+        <button class="btn" id="tbAdd" style="width:100%">Add the account</button>
+      </div>
+      <div class="tb-actions">
+        <button class="btn ghost" id="tbSample">Load a demo example</button>
+        <button class="btn ghost" id="tbClear">Clear everything</button>
+      </div>
+    </div>
+        <div class="card">
+      <div class="card-title">Import a trial balance from Excel or CSV</div>
+      <p class="src-list">A file with three columns: account name, debit, credit (with Arabic or English headers, or none). The statements are produced automatically after the import.</p>
+      <input type="file" id="tbImpFile" accept=".xlsx,.xls,.csv,.txt" style="width:100%;margin-bottom:6px">
+      <button class="btn" id="tbImpBtn" style="width:100%">Read the file and preview it</button>
+      <div id="tbImpPrev"></div>
+      <datalist id="coaData"></datalist>
+    </div>
+    <div class="card" id="tbTableCard" style="display:none">
+      <div class="card-title">Entered accounts</div>
+      <div id="tbTable"></div>
+      <div class="tb-totals" id="tbTotals"></div>
+      <button class="btn" id="tbMake" style="width:100%;margin-top:10px">Produce the financial statements</button>
+    </div>
+
+        <div class="card">
+      <div class="card-title">Chart of accounts</div>
+      <p class="src-list">A ready chart you can edit and extend; it suggests account names in entries and the trial balance.</p>
+      <div class="tb-form">
+        <div class="tb-nums"><input type="text" id="coaCode" placeholder="Code"><input type="text" id="coaName" placeholder="اسم الحساب"></div>
+        <select id="coaCls"></select>
+        <button class="btn" id="coaAdd" style="width:100%">Add the account</button>
+      </div>
+      <div id="coaList"></div>
+    </div>
+    <div id="stmtWrap" style="display:none">
+      <div class="card">
+        <div class="card-title">Extra data for the cash flow</div>
+        <div class="zk-row"><label>Opening cash (SAR)</label><input type="number" inputmode="decimal" id="cfOpenCash" placeholder="0"></div>
+        <div class="zk-row"><label>Depreciation expense for the period (SAR)</label><input type="number" inputmode="decimal" id="cfDep" placeholder="0"></div>
+        <div class="zk-row"><label>Movement in receivables during the period (+ increase / − decrease)</label><input type="number" inputmode="decimal" id="cfDAr" placeholder="0"></div>
+        <div class="zk-row"><label>Movement in inventory (+ increase / − decrease)</label><input type="number" inputmode="decimal" id="cfDInv" placeholder="0"></div>
+        <div class="zk-row"><label>Movement in payables (+ increase / − decrease)</label><input type="number" inputmode="decimal" id="cfDAp" placeholder="0"></div>
+        <div class="zk-row"><label>Purchase of fixed assets during the period (SAR)</label><input type="number" inputmode="decimal" id="cfCapex" placeholder="0"></div>
+        <div class="zk-row"><label>Net movement in loans (+ borrowing / − repayment)</label><input type="number" inputmode="decimal" id="cfLoan" placeholder="0"></div>
+        <div class="zk-row"><label>Capital paid in during the period (SAR)</label><input type="number" inputmode="decimal" id="cfCapAdd" placeholder="0"></div>
+        <div class="zk-row"><label>Other comprehensive income items (SAR, optional, IAS 1)</label><input type="number" inputmode="decimal" id="cfOci" placeholder="0"></div>
+        <button class="btn" id="cfApply" style="width:100%;margin-top:6px">Refresh the cash flow</button>
+      </div>
+      <div class="card">
+        <div class="manasik-tabs" id="stmtTabs">
+          <button class="mk-tab active" data-s="is">Income statement</button>
+          <button class="mk-tab" data-s="bs">Statement of financial position</button>
+          <button class="mk-tab" data-s="eq">Equity</button>
+          <button class="mk-tab" data-s="cf">Cash flow</button>
+          <button class="mk-tab" data-s="an">Financial analysis</button>
+          <button class="mk-tab" data-s="bg">Budget</button>
+        </div>
+        <div id="stmtBody"></div>
+        <div class="tb-actions" style="margin-top:12px">
+          <button class="btn ghost" id="stmtCsv">⬇ Download Excel (CSV)</button>
+          <button class="btn ghost" id="stmtPdf">🖨 Print or save PDF</button>
+          <button class="btn ghost" id="stmtShare">📤 Share</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الوثائق -->
+  <section class="view" id="view-docs">
+    <div class="card">
+      <div class="card-title">My documents and licences</div>
+      <p class="src-list">Record iqamas, registrations, licences and insurance, with a photo of the document. The app reminds you on the home screen 30 days before any document expires. The data stays on your device only.</p>
+      <div class="tb-form">
+        <select id="dcType">
+          <option value="iqama">Iqama</option>
+          <option value="cr">Commercial registration</option>
+          <option value="license">Municipal or commercial licence</option>
+          <option value="pro">Professional licence (SOCPA and others)</option>
+          <option value="med">Medical insurance</option>
+          <option value="gosi">Social insurance (GOSI)</option>
+          <option value="zatca">Zakat or tax certificate</option>
+          <option value="passport">Passport</option>
+          <option value="other">Other</option>
+        </select>
+        <input type="text" id="dcName" placeholder="اسم صاحب الوثيقة / الجهة">
+        <input type="text" id="dcNum" placeholder="رقم الوثيقة">
+        <div class="zk-row" style="margin-bottom:0"><label>Expiry date</label><input type="date" id="dcExp"></div>
+        <input type="text" id="dcNote" placeholder="ملاحظة (اختياري)">
+        <label class="doc-img-btn" for="dcImg">📷 Attach a photo of the document (optional)</label>
+        <input type="file" id="dcImg" accept="image/*" style="display:none">
+        <div id="dcImgPrev"></div>
+        <button class="btn" id="dcAdd" style="width:100%">Save the document</button>
+      </div>
+    </div>
+    <div id="docList"></div>
+
+    <div class="card">
+      <div class="card-title">Tax and official deadline calendar</div>
+      <p class="src-list">Recurring Saudi deadlines: VAT, withholding, social insurance and zakat or income tax (assuming a financial year ending 31 December). Tick them off when done.</p>
+      <div id="taxCal"></div>
+    </div>
+  </section>
+
+  <!-- دعم البرنامج -->
+  <!-- أدوات -->
+  <section class="view" id="view-tools">
+    <div id="toolsListWrap">
+      <div class="card" id="coCard">
+        <div class="card-title">Companies (more than one business in the same app)</div>
+        <p class="src-list">Active now: <b id="coActiveName"></b>. Each company keeps its own complete data: trial balance, entries, invoices, payroll and assets.</p>
+        <div class="tb-form">
+          <input type="text" id="coName" placeholder="اسم الشركة الجديدة">
+          <button class="btn" id="coAdd" style="width:100%">Add one and switch to it</button>
+        </div>
+        <div id="coList"></div>
+      </div>
+      <div class="card home-sec tool-card" data-tl="cust"><span class="hs-ic">🤝</span><div><div class="hs-t">Customers and suppliers</div><div class="hs-s">Invoices, ageing and collection follow-up</div></div></div>
+      <div class="card home-sec tool-card" data-tl="tpl"><span class="hs-ic">📄</span><div><div class="hs-t">Ready-made templates</div><div class="hs-s">Quotation, receipt and payment vouchers, reminder letter, all printable</div></div></div>
+      <div class="card home-sec tool-card" data-tl="audit"><span class="hs-ic">🔍</span><div><div class="hs-t">Internal checklists</div><div class="hs-s">Stock count, cash, purchases: ready items you tick off</div></div></div>
+      <div class="card home-sec tool-card" data-tl="assets"><span class="hs-ic">🏭</span><div><div class="hs-t">Fixed asset register</div><div class="hs-s">Your assets with annual depreciation and carrying amount</div></div></div>
+      <div class="card home-sec tool-card" data-tl="months"><span class="hs-ic">📈</span><div><div class="hs-t">Monthly analysis</div><div class="hs-s">Profit and cash flow month by month, with a chart</div></div></div>
+      <div class="card home-sec tool-card" data-tl="tasks"><span class="hs-ic">✅</span><div><div class="hs-t">Tasks to complete</div><div class="hs-s">The accountant's tasks with dates and priorities, monthly and yearly recurrence, and reminders</div></div></div>
+      <div class="card home-sec tool-card" data-tl="comm"><span class="hs-ic">💬</span><div><div class="hs-t">Accountants community</div><div class="hs-s">Ask colleagues and share your experience. Needs internet and an account or a nickname</div></div></div>
+      <div class="card home-sec tool-card" data-tl="backup"><span class="hs-ic">💾</span><div><div class="hs-t">Backup</div><div class="hs-s">Save all your data to a file and restore it</div></div></div>
+    </div>
+
+    <div class="tool-view" id="tool-tasks" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ All tools</button>
+        <div class="card-title" style="margin-top:8px">Tasks to complete</div>
+        <p class="src-list">Each company's tasks are saved separately. Ticking a recurring task as done creates its next date automatically, and tasks due soon appear in the home screen reminders.</p>
+        <div class="tb-form">
+          <input type="text" id="taskTitle" placeholder="المهمة (مثال: إقرار ض.ق.م عن الشهر)">
+          <div class="tb-nums">
+            <input type="date" id="taskDue">
+            <select id="taskPri"><option value="high">High priority</option><option value="med" selected>Medium priority</option><option value="low">Low priority</option></select>
+          </div>
+          <div class="tb-nums">
+            <select id="taskRec"><option value="">No recurrence</option><option value="m">Repeats monthly</option><option value="y">Repeats yearly</option></select>
+            <button class="btn" id="taskAdd" style="white-space:nowrap">Add the task</button>
+          </div>
+        </div>
+        <div id="taskSug" style="margin:4px 0 10px"></div>
+        <div id="taskList"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-comm" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ All tools</button>
+        <div class="card-title" style="margin-top:8px">Accountants community</div>
+        <p class="src-list">Ask and share experience. Do not post personal data, account numbers or client secrets. The display name is only the name you choose. Any message can be reported, and a message that gets three reports is hidden.</p>
+        <div id="cmAuth">
+          <div class="seg"><button class="seg-b active" data-cm="up">New account</button><button class="seg-b" data-cm="in">Sign in</button><button class="seg-b" data-cm="guest">Guest</button></div>
+          <div class="tb-form">
+            <input type="text" id="cmName" maxlength="30" placeholder="الاسم الظاهر (مثال: محاسب أحمد)">
+            <input type="email" id="cmMail" dir="ltr" placeholder="البريد الإلكتروني">
+            <input type="password" id="cmPass" dir="ltr" placeholder="كلمة المرور (٦ أحرف على الأقل)">
+            <button class="btn" id="cmGo">Create the account</button>
+            <p class="src-list" id="cmMsg" style="color:var(--gold2)"></p>
+          </div>
+        </div>
+        <div id="cmChat" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span id="cmWho" class="src-list" style="margin:0"></span><button class="btn ghost" id="cmOut" style="white-space:nowrap">Sign out</button></div>
+          <div class="seg" style="margin-top:8px"><button class="seg-b active" data-cmtab="chat">💬 Chat</button><button class="seg-b" data-cmtab="qa">❓ Q&A</button><button class="seg-b" data-cmtab="jobs">💼 Jobs</button></div>
+          <div id="cmTabChat">
+            <div id="cmOwner"></div>
+            <div id="cmList" style="margin:8px 0;max-height:420px;overflow:auto"></div>
+            <div class="tb-form">
+              <textarea id="cmText" maxlength="500" rows="3" placeholder="اكتب سؤالك أو رأيك…"></textarea>
+              <button class="btn" id="cmSend">Send</button>
+            </div>
+          </div>
+          <div id="cmTabQA" style="display:none">
+            <div id="qaMain">
+              <div class="tb-form" style="margin-top:8px">
+                <textarea id="qaText" maxlength="600" rows="3" placeholder="اكتب سؤال محاسبي / IFRS بشكل واضح…"></textarea>
+                <button class="btn" id="qaAsk">Post the question</button>
+              </div>
+              <div id="qaList" style="margin-top:8px"></div>
+            </div>
+            <div id="qaDetail" style="display:none">
+              <button class="btn ghost" id="qaBack" style="margin:8px 0">‹ Back to the questions</button>
+              <div id="qaBody"></div>
+              <div class="tb-form" style="margin-top:8px">
+                <textarea id="qaAnsText" maxlength="600" rows="3" placeholder="اكتب ردك…"></textarea>
+                <button class="btn" id="qaAnsSend">Send the reply</button>
+              </div>
+            </div>
+          </div>
+          <div id="cmTabJobs" style="display:none">
+            <div class="tb-form" style="margin-top:8px">
+              <select id="jobKind"><option value="offer">I am offering an accounting job</option><option value="seek">I am looking for a job</option></select>
+              <input type="text" id="jobTitle" maxlength="60" placeholder="المسمى (مثال: محاسب عام / محاسب حديث التخرج)">
+              <div class="tb-nums">
+                <input type="text" id="jobCompany" maxlength="60" placeholder="الشركة (اختياري)">
+                <input type="text" id="jobSalary" maxlength="40" placeholder="الراتب (اختياري)">
+              </div>
+              <div class="tb-nums">
+                <input type="text" id="jobCity" maxlength="40" placeholder="المدينة">
+                <input type="text" id="jobContact" maxlength="60" placeholder="وسيلة التواصل (رقم واتساب أو بريد)">
+              </div>
+              <textarea id="jobText" maxlength="600" rows="3" placeholder="تفاصيل: المهام، الخبرة المطلوبة، الراتب…"></textarea>
+              <button class="btn" id="jobAdd">Post</button>
+            </div>
+            <div class="seg" style="margin-top:8px"><button class="seg-b active" data-jf="all">All</button><button class="seg-b" data-jf="offer">Job offers</button><button class="seg-b" data-jf="seek">Job seekers</button></div>
+            <div id="jobList" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-cust" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ All tools</button>
+        <div class="card-title" style="margin-top:8px">Customers and suppliers</div>
+        <div class="seg"><button class="seg-b active" data-t="cust">Customers</button><button class="seg-b" data-t="supp">Suppliers</button></div>
+        <div class="tb-form">
+          <input type="text" id="cuName" placeholder="الاسم">
+          <div class="tb-nums">
+            <input type="text" inputmode="tel" id="cuPhone" placeholder="جوال (اختياري)">
+            <button class="btn" id="cuAdd" style="white-space:nowrap">Add</button>
+          </div>
+        </div>
+        <div id="cuList"></div>
+      </div>
+      <div class="card" id="cuInvCard" style="display:none">
+        <div class="card-title" id="cuInvTitle">Invoices</div>
+        <div class="tb-form">
+          <div class="tb-nums">
+            <input type="text" id="ciNum" placeholder="رقم الفاتورة">
+            <input type="number" inputmode="decimal" id="ciAmt" placeholder="Amount">
+          </div>
+          <div class="tb-nums">
+            <input type="date" id="ciDate">
+            <input type="date" id="ciDue">
+          </div>
+          <button class="btn" id="ciAdd" style="width:100%">Add an invoice</button>
+        </div>
+        <div id="ciList"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-tpl" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ All tools</button>
+        <div class="card-title" style="margin-top:8px">Your business details (shown in the templates)</div>
+        <div class="zk-row"><label>Business name</label><input type="text" id="coName"></div>
+        <div class="zk-row"><label>Tax number</label><input type="text" id="coVat"></div>
+        <div class="zk-row"><label>Commercial registration</label><input type="text" id="coCr"></div>
+        <div class="zk-row"><label>Address or mobile</label><input type="text" id="coAddr"></div>
+        <div class="zk-row"><label>Business logo (optional, appears on the invoice and templates)</label><input type="file" id="coLogo" accept="image/*" style="padding:10px 0"></div>
+        <div id="coLogoPrev" style="text-align:center;margin-bottom:6px"></div>
+        <button class="btn" id="coSave" style="width:100%;margin-top:4px">Save the details</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Ready-made templates</div>
+        <div class="seg"><button class="seg-b active" data-t="quote">Quotation</button><button class="seg-b" data-t="inv2">Invoice</button><button class="seg-b" data-t="recv">Receipt voucher</button><button class="seg-b" data-t="payv">Payment voucher</button><button class="seg-b" data-t="prs">Payroll</button><button class="seg-b" data-t="remind">Reminder letter</button></div>
+        <div id="tpFields"></div>
+        <button class="btn" id="tpMake" style="width:100%;margin-top:8px">Create</button>
+        <div id="tpOut"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-audit" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ All tools</button>
+        <div class="card-title" style="margin-top:8px">Internal checklists</div>
+        <div class="seg"><button class="seg-b active" data-t="inv">Stock count</button><button class="seg-b" data-t="cash">Cash</button><button class="seg-b" data-t="purch">Purchases</button></div>
+        <div id="auBar" style="margin:10px 0"></div>
+        <div id="auList"></div>
+        <button class="btn ghost" id="auReset" style="width:100%;margin-top:8px">Reset the list</button>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-assets" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ All tools</button>
+        <div class="card-title" style="margin-top:8px">Fixed asset register</div>
+        <div class="tb-form">
+          <input type="text" id="faName" placeholder="اسم الأصل">
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="faCost" placeholder="التكلفة">
+            <input type="number" inputmode="decimal" id="faSalv" placeholder="التخريدية">
+          </div>
+          <div class="tb-nums">
+            <input type="number" inputmode="numeric" id="faLife" placeholder="العمر (سنوات)">
+            <input type="date" id="faDate">
+          </div>
+          <button class="btn" id="faAdd" style="width:100%">Add an asset</button>
+        </div>
+        <div id="faList"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-months" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ All tools</button>
+        <div class="card-title" style="margin-top:8px">Monthly analysis</div>
+        <div class="tb-form">
+          <input type="text" id="moLbl" placeholder="الشهر (مثال: يناير ٢٠٢٦)">
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="moRev" placeholder="Revenue">
+            <input type="number" inputmode="decimal" id="moExp" placeholder="المصروفات">
+          </div>
+          <div class="tb-nums">
+            <input type="number" inputmode="decimal" id="moIn" placeholder="نقد داخل">
+            <input type="number" inputmode="decimal" id="moOut" placeholder="نقد خارج">
+          </div>
+          <button class="btn" id="moAdd" style="width:100%">Add a month</button>
+        </div>
+        <div id="moChart" style="margin-top:10px"></div>
+        <div id="moList"></div>
+      </div>
+    </div>
+
+    <div class="tool-view" id="tool-backup" style="display:none">
+      <div class="card">
+        <button class="btn ghost tool-back">‹ All tools</button>
+        <div class="card-title" style="margin-top:8px">Backup and restore</div>
+        <p class="src-list">All your data (trial balance, entries, ledger, documents, payroll, customers, assets, months, budget, business details) is saved on your device only. Export it to a file and keep it safe.</p>
+        <button class="btn" id="bkExport" style="width:100%;margin-bottom:8px">⬇ Export a backup (JSON)</button>
+        <label class="doc-img-btn" for="bkFile">⬆ Restore from a backup file</label>
+        <input type="file" id="bkFile" accept="application/json" style="display:none">
+        <div id="bkMsg"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="view" id="view-ask">
+    <div class="card">
+      <div class="card-title">🧠 سؤالك محاسبي</div>
+      <p class="src-list">اكتب مشكلتك بكلامك العادي (مثال: «عميل ما دفعش of ٣ شهور، أسجلها إزاي في قيود؟») وهطلعلك القيد خطوة بخطوة، وليه كل طرف مدين أو دائن، وإزاي تسجلها في قيود/دفترة/QuickBooks.</p>
+      <p class="src-list ask-disc">الإجابة بتيجي of <b>قاعدة معرفة</b> فيها <b id="askCount">…</b> حالة محاسبية مكتوبة ومراجعة — مش ذكاء اصطناعي مفتوح. لو حالتك مش موجودة، التطبيق بيقولك كده ومش بيخترع إجابة.</p>
+      <form id="askForm">
+        <textarea id="askInput" rows="3" placeholder="مثال: عميل ما دفعش of ٣ شهور، أسجلها إزاي في قيود؟"></textarea>
+        <button class="btn" type="submit">هات القيد</button>
+      </form>
+      <div class="ask-chips" id="askChips"></div>
+    </div>
+    <div id="askResult"></div>
+  </section>
+  <section class="view" id="view-support">
+    <div class="card">
+      <div class="card-title">Support Rafiq Al Mohaseb</div>
+      <p class="support-p">Rafiq Al Mohaseb is <b>free</b> and will stay free, with no ads and no subscriptions. Its purpose is to serve accountants in their daily work. Your voluntary support helps us <b>keep developing it permanently</b>.</p>
+      <div class="support-ways">
+        <div class="support-way">1) Share the app with your accountant colleagues</div>
+        <div class="support-way">2) Suggest new tools and calculators to add</div>
+        <div class="support-way">3) For those able: financial support <b>voluntary</b> so the app keeps being developed, to the bank account below. Thank you.</div>
+      </div>
+      <button class="btn" id="supportShare" style="width:100%">Share the app</button>
+      <div class="card-title" style="margin-top:16px">Voluntary financial support</div>
+      <div class="bank-card">
+        <div class="bank-row"><div><div class="bank-lbl">Beneficiary</div><div class="bank-val">Elsayed Ibrahim Elsayed Ismail</div></div></div>
+        <div class="bank-row"><div><div class="bank-lbl">Bank</div><div class="bank-val">Al Rajhi Bank</div></div></div>
+        <div class="bank-row"><div><div class="bank-lbl">Account number</div><div class="bank-val" dir="ltr">077010010006080450838</div></div><button class="btn bank-cp" data-v="077010010006080450838">Copy</button></div>
+        <div class="bank-row"><div><div class="bank-lbl">IBAN</div><div class="bank-val" dir="ltr">SA62 8000 0856 6080 1045 0838</div></div><button class="btn bank-cp" data-v="SA62 8000 0856 6080 1045 0838">Copy</button></div>
+        <div class="bank-row"><div><div class="bank-lbl">SWIFT code</div><div class="bank-val" dir="ltr">RJHISARI</div></div><button class="btn bank-cp" data-v="RJHISARI">Copy</button></div>
+      </div>
+      <div class="sr-more" id="supportMsg" style="margin-top:8px"></div>
+    </div>
+    <div class="card about">
+      <div class="card-title">About</div>
+      <p>Rafiq Al Mohaseb: practical guides for accountants in Saudi Arabia, financial calculators, statements from a trial balance, and document and licence expiry tracking, all in one place, free.</p>
+      <p class="ver" id="verLine">Version 7.3.1</p>
+    </div>
+  </section>
+
+</main>
+
+<nav id="bottomnav">
+  <button class="nav-btn active" data-view="home"><span class="nav-ic">🏠</span>Home</button>
+  <button class="nav-btn" data-view="guides"><span class="nav-ic">📚</span>Guides</button>
+  <button class="nav-btn" data-view="calcs"><span class="nav-ic">🧮</span>Calculators</button>
+  <button class="nav-btn" data-view="tb"><span class="nav-ic">📊</span>Statements</button>
+  <button class="nav-btn" data-view="docs"><span class="nav-ic">🗂️</span>My documents <span class="nav-badge" id="docBadge" style="display:none"></span></button>
+  <button class="nav-btn" data-view="tools"><span class="nav-ic">🧰</span>Tools</button>
+</nav>
+
+<div class="img-overlay" id="imgOverlay" style="display:none"><img id="imgOverlayImg" alt=""></div>
+
+<script src="vendor/qrcode.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/firebase-app-compat.js" defer></script>
+<script src="vendor/firebase-auth-compat.js" defer></script>
+<script src="vendor/firebase-firestore-compat.js" defer></script>
+<script>window.__FORCE_LANG='en';</script><script src="app.en.js?v=22"></script>
+<script src="ask.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+"'تم ✓'":"'Done ✓'",
+"الموعد القادم: ":"Next due: ",
+"تم ✓":"Done ✓",
+"الكود":"Code",
+"الحساب":"Account",
+"التصنيف":"Classification",
+"الشركة الافتراضية":"Default company",
+"🖨 طباعة / حفظ PDF":"🖨 Print or save PDF",
+"📤 مشاركة":"📤 Share",
+"النقدية بالصندوق":"Cash on hand",
+"النقدية لدى البنك":"Cash at bank",
+"إقرار ضريبة القيمة المضافة (ربع سنوي)":"VAT return (quarterly)",
+"آخر يوم من الشهر التالي لنهاية الربع":"Last day of the month after the quarter ends",
+"إقرار ضريبة الاستقطاع (شهري)":"Withholding tax return (monthly)",
+"خلال أول ١٠ أيام من الشهر التالي للسداد":"Within the first 10 days of the month after payment"
+}

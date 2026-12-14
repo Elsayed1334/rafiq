@@ -1,6 +1,19 @@
 /* رفيق المحاسب — app.js */
+/* ---------- اللغة ---------- */
+let LANG=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return q;if(window.__FORCE_LANG)return window.__FORCE_LANG;if(/\/en(\/|$)/.test(location.pathname))return 'en'}catch(e){}return 'ar'})();
+const T=(ar,en)=>LANG==='ar'?ar:en;
+function langURL(){try{var p=location.pathname,np;if(LANG==='en'){np=/\/en(\/|$)/.test(p)?p:(p.replace(/index\.html$/,'').replace(/\/?$/,'/'))+'en/'}else{np=p.replace(/\/en(\/index\.html)?$/,'')||'/'}history.replaceState(null,'',np+location.search)}catch(e){}}
+function applyLang(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-ar][data-en]').forEach(function(el){
+    if(el.hasAttribute('data-attr')){el.setAttribute(el.getAttribute('data-attr'), LANG==='ar'?el.getAttribute('data-ar'):el.getAttribute('data-en'));}
+    else{el.textContent=LANG==='ar'?el.getAttribute('data-ar'):el.getAttribute('data-en');}
+  });
+  var lb=document.getElementById('langBtn'); if(lb) lb.textContent=LANG==='ar'?'EN':'عربي';
+}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const arNum=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const arNum=n=>LANG==='en'?String(n):String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const numVal=id=>{const v=parseFloat($(id.startsWith('#')?id:'#'+id).value);return isNaN(v)?0:v;};
 
 /* تعدد الشركات: مفاتيح بيانات المنشأة تُحفظ باسم الشركة النشطة */
@@ -13,10 +26,11 @@ const fmt2=n=>arNum((Math.round(n*100)/100).toLocaleString('en-US'));
 
 /* ---------- التاريخ ---------- */
 (function(){
-  const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const days=LANG==='en'?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   const d=new Date();
-  $('#todayLine').textContent=days[d.getDay()]+' '+arNum(d.getDate())+'/'+
-    arNum(d.getMonth()+1)+'/'+arNum(d.getFullYear());
+  $('#todayLine').textContent=LANG==='en'
+    ? days[d.getDay()]+', '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()
+    : days[d.getDay()]+' '+arNum(d.getDate())+'/'+arNum(d.getMonth()+1)+'/'+arNum(d.getFullYear());
 })();
 
 /* ---------- التنقل ---------- */
@@ -2799,4 +2813,17 @@ try{renderTasks();renderTaskSug();renderDocAlerts();}catch(e){}
   };
   setMode('up');
   document.querySelector('[data-tl="comm"]').addEventListener('click',()=>{init();});
+})();
+
+
+/* ---------- تهيئة اللغة ---------- */
+(function(){
+  try{applyLang()}catch(e){}
+  var lb=document.getElementById('langBtn');
+  if(lb)lb.addEventListener('click',function(){
+    LANG=LANG==='ar'?'en':'ar';
+    try{localStorage.setItem('rafiq_lang',LANG)}catch(e){}
+    applyLang();langURL();
+    try{showView('home')}catch(e){}
+  });
 })();
