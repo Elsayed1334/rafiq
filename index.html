@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E51KWQ76TM"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
@@ -42,7 +42,8 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     <div class="card home-sec" id="goTb"><span class="hs-ic">📊</span><div><div class="hs-t">ميزان المراجعة والقوائم</div><div class="hs-s">أدخل ميزان المراجعة وأصدر قوائم الدخل والمركز المالي وحقوق الملكية والتدفقات</div></div></div>
     <div class="card home-sec" id="goDocs"><span class="hs-ic">🗂️</span><div><div class="hs-t">وثائقي وتراخيصي</div><div class="hs-s">إقامات، سجل تجاري، رخص، تأمين — مع تنبيه قبل الانتهاء</div></div></div>
     <div class="card home-sec" id="goSupport"><span class="hs-ic">⭐</span><div><div class="hs-t">دعم البرنامج</div><div class="hs-s">ساهم في تطوير رفيق المحاسب ونشره</div></div></div>
-  </section>
+      <button class="ask-open" id="goAsk"><span class="ao-ic">🧠</span><span class="ao-tx"><b>سؤالك محاسبي</b><small>اكتب مشكلتك وهات القيد خطوة بخطوة</small></span></button>
+</section>
 
   <!-- الأدلة -->
   <section class="view" id="view-guides">
@@ -1171,6 +1172,20 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
     </div>
   </section>
 
+
+  <section class="view" id="view-ask">
+    <div class="card">
+      <div class="card-title">🧠 سؤالك محاسبي</div>
+      <p class="src-list">اكتب مشكلتك بكلامك العادي (مثال: «عميل ما دفعش من ٣ شهور، أسجلها إزاي في قيود؟») وهطلعلك القيد خطوة بخطوة، وليه كل طرف مدين أو دائن، وإزاي تسجلها في قيود/دفترة/QuickBooks.</p>
+      <p class="src-list ask-disc">الإجابة بتيجي من <b>قاعدة معرفة</b> فيها <b id="askCount">…</b> حالة محاسبية مكتوبة ومراجعة — مش ذكاء اصطناعي مفتوح. لو حالتك مش موجودة، التطبيق بيقولك كده ومش بيخترع إجابة.</p>
+      <form id="askForm">
+        <textarea id="askInput" rows="3" placeholder="مثال: عميل ما دفعش من ٣ شهور، أسجلها إزاي في قيود؟"></textarea>
+        <button class="btn" type="submit">هات القيد</button>
+      </form>
+      <div class="ask-chips" id="askChips"></div>
+    </div>
+    <div id="askResult"></div>
+  </section>
   <section class="view" id="view-support">
     <div class="card">
       <div class="card-title">دعم برنامج رفيق المحاسب</div>
@@ -1217,5 +1232,6 @@ if(location.hostname==='elsayed1334.github.io')gtag('config','G-E51KWQ76TM');
 <script src="vendor/firebase-auth-compat.js" defer></script>
 <script src="vendor/firebase-firestore-compat.js" defer></script>
 <script src="app.js?v=22"></script>
+<script src="ask.js?v=1"></script>
 </body>
 </html>
