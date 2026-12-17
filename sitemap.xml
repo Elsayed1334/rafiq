@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://elsayed1334.github.io/rafiq/</loc>
+    <loc>https://rafiq.itqan-ifrs.com/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://elsayed1334.github.io/rafiq/en/</loc>
+    <loc>https://rafiq.itqan-ifrs.com/en/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
+  <url><loc>https://rafiq.itqan-ifrs.com/promo/post.html</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
