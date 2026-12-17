@@ -238,3 +238,6 @@ body.light .btn{background:var(--gold);color:#fff}
 .ask-notes ul{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:1.8}
 .ask-none p{font-size:13px;line-height:1.8}
 .ask-more{margin-top:6px}
+/* حد أدنى 12px */
+.nav-btn{font-size:12px}
+.mt-ic{font-size:12px}
