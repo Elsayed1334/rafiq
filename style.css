@@ -390,3 +390,10 @@ html body .adsx img,html body .adsx-slot img{
   display:block!important;margin:0 auto!important;border:0!important;border-radius:12px!important;
 }
 html body .adsx:empty,html body .adsx-slot:empty{display:none!important;min-height:0!important}
+
+/* ===== إصلاح التباين (18 ديسمبر): توحيد توكنات الثيم الداكن — كانت البطاقات بيضاء والنص فاتح ===== */
+:root{--v2-bg:#0B1C30;--v2-card:#14324F;--v2-card2:#1A3D5E;--v2-ink:#F2F6FA;--v2-line:rgba(232,181,74,.22)}
+.card,.std,.topic-item,.level-item,.num div{background:var(--v2-card);color:var(--v2-ink)}
+.card.home-sec .hs-t{color:#F2F6FA}
+.card.home-sec .hs-s{color:#A9BDD1}
+.card-title{color:var(--gold2)}
