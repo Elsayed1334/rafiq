@@ -615,7 +615,7 @@ renderDocs();
 
 /* ---------- دعم البرنامج ---------- */
 $('#supportShare').onclick=async()=>{
-  const data={title:'رفيق المحاسب',text:'تطبيق رفيق المحاسب: أدلة عملية للمحاسب، حاسبات مالية، إصدار قوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق — مجاني بالكامل',url:'https://elsayed1334.github.io/rafiq/'};
+  const data={title:'رفيق المحاسب',text:'تطبيق رفيق المحاسب: أدلة عملية للمحاسب، حاسبات مالية، إصدار قوائم من ميزان المراجعة، ومتابعة انتهاء الوثائق — مجاني بالكامل',url:'https://rafiq.itqan-ifrs.com/'};
   try{
     if(navigator.share){await navigator.share(data);$('#supportMsg').textContent='جزاك الله خيرًا على النشر';}
     else{
@@ -1559,7 +1559,7 @@ function printEl(id){
   setTimeout(()=>{el.classList.remove('printing');document.body.classList.remove('print-one');},500);
 }
 async function shareText(title,text){
-  text=title+'\n'+text+'\n— من تطبيق رفيق المحاسب: https://elsayed1334.github.io/rafiq/';
+  text=title+'\n'+text+'\n— من تطبيق رفيق المحاسب: https://rafiq.itqan-ifrs.com/';
   try{
     if(navigator.share){await navigator.share({title,text});}
     else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
