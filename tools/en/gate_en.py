@@ -9,11 +9,19 @@ Exit 0 = pass, 1 = fail (prints the offending lines).
 """
 import re, sys, os
 
-ALLOW = ['إتقان', 'رفيق']            # agreed proper nouns
+ALLOW = ['إتقان', 'رفيق', 'العربية']  # proper nouns + the footer link back to Arabic (parent's instruction)
 # Arabic-language machinery, not UI copy: the search normaliser and stopword list
 MACHINERY = ['var STOP', 'replace(/[أإآ]/g', 'u064B-u0652']
 FILES = ['en/index.html', 'app.en.js', 'ask.en.js']
 AR = re.compile(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]')
+# Inert in the English UI: HTML comments and the data-ar source attributes
+INERT = [(re.compile(r'<!--.*?-->', re.S), ' '),
+         (re.compile(r'data-ar="[^"]*"'), ' ')]
+
+def strip_inert(text):
+    for rx, rep in INERT:
+        text = rx.sub(rep, text)
+    return text
 
 def strip_allow(text):
     for a in ALLOW:
@@ -29,7 +37,7 @@ def main():
             print(f'MISSING {rel}')
             bad += 1
             continue
-        lines = open(p, encoding='utf-8').read().splitlines()
+        lines = strip_inert(open(p, encoding='utf-8').read()).splitlines()
         hits = []
         for i, ln in enumerate(lines, 1):
             if any(m in ln for m in MACHINERY):
