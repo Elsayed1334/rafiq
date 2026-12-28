@@ -1,0 +1,3762 @@
+[
+ {
+  "text": "عربي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٠١٢٣٤٥٦٧٨٩",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " مرة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل التكلفة والعمر، وتأكد أن التخريدية أقل of التكلفة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل إجمالي الوحدات والوحدات السنوية</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-box\"><div class=\"res-line\"><span>قسط ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "السنة الأولى (ثابت كل سنة)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "السنة الأولى",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:8px\"><table class=\"tbl\"><tr><th>السنة</th><th>الإهلاك</th><th>المجمع</th><th>القيمة الدفترية</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل مخزون أول المدة أو دفعة شراء واحدة على الأقل، والوحدات المباعة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">المبيعات أكبر of المتاح (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " وحدة)</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>تكلفة المبيعات</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " ريال</b></div>",
+  "kind": "ui-html",
+  "count": 50
+ },
+ {
+  "text": "<div class=\"res-line\"><span>مخزون آخر المدة (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " وحدة)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " ريال</b></div></div>",
+  "kind": "ui-html",
+  "count": 18
+ },
+ {
+  "text": "<div class=\"res-box\"><div class=\"res-line\"><span>المتاح للبيع</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " وحدة بتكلفة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>متوسط التكلفة المرجح للوحدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "طريقة الوارد أولًا صادر أولًا FIFO",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "طريقة المتوسط المرجح",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">المعايير الدولية (IAS 2) تجيز FIFO والمتوسط المرجح ولا تجيز LIFO.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>رصيد كشف البنك + إيداعات في الطريق − شيكات لم تصرف</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>رصيد الدفاتر + مقبوضات غير مسجلة − مخصومات غير مسجلة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "✓ الرصيد المعدل متطابق of الجانبين: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "✗ فرق ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " ريال — راجع البنود: غالبًا عملية فائتة أو خطأ تسجيل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">سجّل في الدفاتر قيود بنود جانب الدفاتر فقط: الرسوم البنكية والمقبوضات المباشرة.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:10px\"><table class=\"tbl\"><tr><th>الموظف</th><th>الإجمالي</th><th>تأمينات الموظف</th><th>الصافي</th><th></th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br><span style=\"font-size:11px;color:var(--ink-dim)\">إضافي ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<tr class=\"tot\"><td>الإجمالي</td><td>",
+  "kind": "ui-html",
+  "count": 4
+ },
+ {
+  "text": "</table></div><p class=\"src-list\" style=\"margin-top:6px\">تكلفة صاحب العمل الإضافية (تأمينات ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": ") تجعل إجمالي تكلفة الرواتب ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " ريال.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل الأجر وسنوات الخدمة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "إنهاء of صاحب العمل: المكافأة كاملة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "استقالة قبل سنتين: لا تستحق مكافأة (م٨٥).",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "استقالة of ٢ إلى ٥ سنوات: ثلث المكافأة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "استقالة of ٥ إلى ١٠ سنوات: ثلثا المكافأة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "استقالة بعد ١٠ سنوات: المكافأة كاملة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>المكافأة الأساسية (نصف شهر × ٥ سنوات + شهر × ما بعدها)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>مكافأة نهاية الخدمة المستحقة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الإجازة السنوية المستحقة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " يوم</b></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>بدل الإجازة لسنة كاملة (إن لم تُمنح)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " الكسور of السنة تحسب بنسبتها. إن كان للموظف إجازات غير مستخدمة عن سنوات سابقة تُضاف لبدل الإجازة.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل اسم البائع ورقمًا ضريبيًا of ١٥ خانة ومبلغًا صحيحًا</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"inv-h\">فاتورة ضريبية مبسطة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>البائع</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الرقم الضريبي</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>التاريخ</span><b>",
+  "kind": "ui-html",
+  "count": 3
+ },
+ {
+  "text": "<div class=\"res-line\"><span>العميل</span><b>",
+  "kind": "ui-html",
+  "count": 2
+ },
+ {
+  "text": "<div class=\"res-line\"><span>البيان</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>المبلغ قبل الضريبة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>ض.ق.م ١٥%</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\" style=\"font-size:16px\"><span>الإجمالي شامل الضريبة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<button class=\"btn ghost\" id=\"invShare\" style=\"width:100%;margin-top:6px\">📤 مشاركة</button>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\">تعذر توليد QR</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "فاتورة ضريبية",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": " — فاتورة بإجمالي ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " ريال شامل ض.ق.م ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " ريال. الرقم الضريبي: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"doc-s\" style=\"margin-top:4px\">من حـ/ <b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"doc-s\" style=\"padding-right:18px\">إلى حـ/ <b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "أدخل الحساب المدين والدائن والمبلغ",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "رُحّلت ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " قيدًا لميزان المراجعة ودفتر الأستاذ ✓",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مسح كل القيود المسجلة؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:8px\"><table class=\"tbl\"><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<tr class=\"tot\"><td colspan=\"4\">الرصيد الختامي ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "(مدين)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(دائن)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">الكشف of القيود المرحّلة عبر «قيد يومية سريع» فقط — الحسابات المدخلة يدويًا في الميزان لا تظهر هنا.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "المصروفات التشغيلية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "صافي الدخل",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "<table class=\"tbl\"><tr><th>البند</th><th>الفعلي</th><th>الموازنة</th><th>الانحراف</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "</table><p class=\"src-list\" style=\"margin-top:8px\">أدخل مبالغ الموازنة التقديرية وتُحفظ تلقائيًا — الانحراف أخضر إن كان في صالح المنشأة وأحمر إن كان ضدها.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الوعاء الزكوي المبسط</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الزكاة ٢٫٥% (سنة هجرية)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>ما يعادلها لسنة ميلادية (٢٫٥٧٧%)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"color:var(--warn);margin-top:6px\">الوعاء سالب — لا زكاة على هذا التقدير المبسط.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل تكاليف صحيحة، وسعرًا أكبر of التكلفة المتغيرة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>هامش المساهمة للوحدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>نقطة التعادل (وحدة)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " وحدة</b></div>",
+  "kind": "ui-html",
+  "count": 2
+ },
+ {
+  "text": "<div class=\"res-line\"><span>نقطة التعادل (مبيعات)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>لتحقيق ربح ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "هامش الربح of السعر %",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل التكلفة والنسبة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">الهامش يجب أن يكون أقل of ١٠٠%</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>سعر البيع المقترح</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>ربح الوحدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>هامش الربح of السعر</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل مبلغ القرض والمدة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القسط الشهري</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إجمالي الفوائد طوال المدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إجمالي المسدد</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:8px\"><table class=\"tbl\"><tr><th>الشهر</th><th>القسط</th><th>الفائدة</th><th>الأصل</th><th>الرصيد</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">يعرض الجدول أول ٦٠ شهرًا.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"doc-s\">أعمار الذمم — ٠–٣٠ يوم: ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " | ٣١–٦٠: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " | ٦١–٩٠: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " | +٩٠: <b style=\"color:var(--bad)\">",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "\" style=\"white-space:nowrap\">فواتير</button>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "حذف الطرف وكل فواتيره؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "فواتير: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:8px\"><table class=\"tbl\"><tr><th>رقم</th><th>المبلغ</th><th>الاستحقاق</th><th>الحالة</th><th></th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<span class=\"doc-chip ok\">مسددة</span>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<span class=\"doc-chip bad\">متأخرة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "\" style=\"padding:4px 10px;font-size:12px\">سداد</button>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\">لا فواتير بعد.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "أدخل المبلغ وتاريخ الاستحقاق",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تم الحفظ ✓",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حجم الشعار أكبر of ٥٠٠ كيلوبايت — صغّر الصورة وحاول مرة أخرى",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "رقم الفاتورة",
+  "kind": "ui-text",
+  "count": 3
+ },
+ {
+  "text": "وقت الإصدار",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "فاتورة إلى (العميل)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "ملاحظات",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "استلمنا of السيد/السادة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المبلغ (ريال)",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "وذلك عن",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "طريقة القبض (نقدًا/تحويل)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "صرفنا إلى السيد/السادة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "طريقة الصرف (نقدًا/تحويل)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "خطاب تذكير بسداد",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "إلى السادة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المبلغ المستحق (ريال)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تاريخ الاستحقاق",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تاريخ الخطاب",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "س.ت: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<table class=\"tbl\"><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<tr><td colspan=\"4\">الإجمالي قبل الضريبة</td><td>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<tr><td colspan=\"4\">الخصم</td><td>− ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "</td></tr><tr><td colspan=\"4\">الصافي بعد الخصم</td><td>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<tr><td colspan=\"4\">ض.ق.م ١٥%</td><td>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<tr class=\"tot\"><td colspan=\"4\">الإجمالي شامل الضريبة</td><td>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " ريال</td></tr></table>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>وقت الإصدار</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الرقم الضريبي للعميل</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>عنوان العميل</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px;text-align:center\">فاتورة ضريبية وفق متطلبات هيئة الزكاة والضريبة والجمارك</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\">لا موظفون في مسير الرواتب — أضفهم of حاسبة الرواتب في تبويب الحاسبات أولًا.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"inv-h\">مسير رواتب شهر: ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<table class=\"tbl\"><tr><th>الموظف</th><th>الإجمالي</th><th>التأمينات</th><th>خصومات</th><th>الصافي</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px;text-align:center\">هذا العرض صالح لمدة ٣٠ يومًا of تاريخه ما لم يُذكر خلاف ذلك.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "استلمنا من",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "صرفنا إلى",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>مبلغًا وقدره</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>وذلك عن</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "طريقة القبض",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "طريقة الصرف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "نقدًا",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المستلم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المستفيد",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": ": ....................</span><span>المحاسب: ....................</span><span>المدير: ....................</span></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p style=\"font-size:14px;line-height:2.2\">السادة/ ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " المحترمين<br>السلام عليكم ورحمة الله وبركاته،<br>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "نود تذكيركم بأن الفاتورة رقم <b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "</b> بمبلغ <b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " ريال</b> قد حان موعد استحقاقها بتاريخ <b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " نرجو التكرم بسداد المبلغ المستحق في أقرب فرصة، وإن كان السداد قد تم فنرجو تجاهل هذا الخطاب.<br>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "شاكرين لكم حسن تعاونكم.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:10px\">التاريخ: ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<button class=\"btn ghost\" id=\"tpShare\" style=\"width:100%;margin-top:6px\">📤 مشاركة</button>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "أدخل اسم الأصل والتكلفة والعمر",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:8px\"><table class=\"tbl\"><tr><th>الأصل</th><th>التكلفة</th><th>إهلاك السنة</th><th>المجمع</th><th>الدفترية</th><th></th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">قسط ثابت of تاريخ الشراء حتى اليوم. قيد الإهلاك السنوي: of ح/ مصروف الإهلاك — إلى ح/ مجمع الإهلاك.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "حذف هذا الأصل؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div title=\"ربح\" style=\"width:16px;background:",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div title=\"نقد\" style=\"width:16px;background:var(--gold2);height:",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:2px\">🟩 ربح الشهر (أحمر=خسارة) — 🟨 صافي النقد (باهت=سالب)</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:8px\"><table class=\"tbl\"><tr><th>الشهر</th><th>الإيراد</th><th>المصروف</th><th>الربح</th><th>صافي النقد</th><th></th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"color:var(--ok);margin-top:8px\">تم تصدير النسخة — احتفظ بالملف في مكان آمن.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "استبدال كل البيانات الحالية بالنسخة الاحتياطية بتاريخ ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"color:var(--bad);margin-top:8px\">الملف ليس نسخة احتياطية صالحة of التطبيق.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "قيد اليومية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "دفتر الأستاذ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المدين / الدائن",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الخصوم المتداولة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مجمع الإهلاك",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الإهلاك",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الإطفاء",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الذمم المدينة",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "الذمم الدائنة",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "مجمل الربح",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الأرباح المرحلة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "رأس المال العامل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المصروف المستحق",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الإيراد المستحق",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المصروف المقدم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الإيراد المقدم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المخصص",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "احتياطي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مخصص الديون المشكوك فيها",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "ضريبة القيمة المضافة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "القيمة العادلة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "القيمة الدفترية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "القيمة التخريدية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "العمر الإنتاجي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "القيمة الحالية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "القيمة المستقبلية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "معدل الخصم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "هامش المساهمة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الموازنة التقديرية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الانحراف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "التكاليف الثابتة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "التكاليف المتغيرة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "التكلفة الغارقة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "التكلفة الحدية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المراجعة الداخلية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المراجعة الخارجية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "القوائم المالية الموحدة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الاستحقاق المحاسبي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الأساس النقدي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الاستمرارية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الأهمية النسبية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الحيطة والحذر",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الإفصاح",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الإيضاحات المتممة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الأصل المالي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المشتقات المالية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "عقود الإيجار",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حق الاستخدام",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "التدقيق الشرعي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مكافأة نهاية الخدمة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الفاتورة الإلكترونية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المركز المالي الافتتاحي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أعمار الذمم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "رأس المال المدفوع",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "العلاوة / الخصم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "التضخم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "السيولة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الملاءة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\">لا نتائج مطابقة.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "أي مما يلي يُصنف أصلًا متداولًا؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الآلات والمعدات",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المخزون يُتوقع تحويله لنقد خلال دورة التشغيل.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "باع منشأة بضاعة بمبلغ ١١٥٠ ريالًا شاملة ض.ق.م ١٥% نقدًا. قيمة ضريبة المخرجات؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "١٧٢٫٥",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "١٥٠",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "١٥٦٫٧٥",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "١١٥",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الضريبة = ١١٥٠ × ١٥/١١٥ = ١٥٠.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "وفق IFRS 16، يعالج عقد الإيجار التشغيلي لدى المستأجر بـ:",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مصروف إيجار مباشر",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إثبات حق استخدام والتزام إيجار",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إيضاح فقط دون إثبات",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أصل عند السداد فقط",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "IFRS 16 يلغي التمييز بين تشغيلي وتمويلي لدى المستأجر.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أصل بتكلفة ٦٠ ألفًا وتخريدية ٦ آلاف وعمره ٦ سنوات، قسط الإهلاك الثابت السنوي؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "١٠ آلاف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٩ آلاف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٦ آلاف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "١١ ألف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(٦٠−٦)÷٦ = ٩ آلاف.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "زكاة المنشأة السعودية تُحسب بمعدل:",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٢%",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "٢٫٥%",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٥%",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "١٥%",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "٢٫٥% of الوعاء الزكوي عن السنة الهجرية.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "نسبة التداول = ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الأصول المتداولة ÷ الخصوم المتداولة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "النقدية ÷ الخصوم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "صافي الربح ÷ المبيعات",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الأصول ÷ الملكية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تقيس قدرة المنشأة على سداد التزاماتها قصيرة الأجل.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إشعار الدائن الصادر للعميل يعني:",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "زيادة مديونية العميل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تخفيض مديونية العميل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تحصيل مبلغ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إلغاء العميل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الإشعار الدائن يخفض ما للمنشأة على العميل (مرتجع أو تسوية).",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "متى يُعترف بالإيراد وفق IFRS 15؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "عند قبض النقد",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "عند إشباع التزام الأداء",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "عند توقيع العقد",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "نهاية السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الاعتراف عند انتقال السيطرة على السلعة أو الخدمة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "نقطة التعادل (وحدة) = ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "ثابتة ÷ سعر البيع",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "ثابتة ÷ هامش المساهمة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "متغيرة ÷ السعر",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "ثابتة × السعر",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "هامش المساهمة = سعر البيع − التكلفة المتغيرة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "اشتراكات التأمينات (حصة الموظف السعودي) تقريبًا:",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٩٫٧٥%",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "١١٫٧٥%",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٩% معاشات + ٠٫٧٥% ساند of الأساسي والسكن.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "القيد المزدوج يعني:",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "قيدين في يومين",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مدين يساوي دائنًا لكل عملية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تسجيل الإيراد مرتين",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "ترحيل الأستاذ مرتين",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "لكل عملية طرف مدين وطرف دائن بالمبلغ نفسه.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "التي لا تُخصم ضريبة مدخلاتها:",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مشتريات بضاعة خاضعة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مصروفات نشاط معفى",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أصول للنشاط الخاضع",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "خدمات استشارية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المشتريات المرتبطة بنشاط معفى لا تُخصم.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مكافأة نهاية الخدمة لمن خدم ٧ سنوات وأُنهي عقده، بأجر ٦ آلاف:",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٢١ ألف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٤٢ ألف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٢٧ ألف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "٣٦ ألف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "نصف شهر×٥ + شهر×٢ = ٤٫٥ شهر × ٦ آلاف = ٢٧ ألف.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\" style=\"font-size:17px\">انتهى الاختبار: ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "ممتاز — مستوى قريب of جاهزية الزمالة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "جيد — راجع النقاط التي أخطأت فيها.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تحتاج مراجعة — عد للأدلة في التطبيق وكرر المحاولة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<button class=\"btn\" id=\"qzRestart\" style=\"width:100%;margin-top:10px\">إعادة الاختبار</button>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\">سؤال ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "✓ صحيح",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "✗ خطأ — الصواب: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "السؤال التالي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "عرض النتيجة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تقرير مالي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "كشف حساب",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مسير الرواتب",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "جدول الإهلاك",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "جدول سداد القرض",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل رصيدًا واحدًا على الأقل</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:10px\"><table class=\"tbl\"><tr><th>عمر الدين</th><th>الرصيد</th><th>النسبة</th><th>الخسارة المتوقعة</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " ريال</td></tr></table></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-box\" style=\"margin-top:8px\"><div class=\"res-line\"><span>المخصص المطلوب (ECL)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيد المقترح عند تكوين المخصص:<br>من ح/ مصروف الديون المشكوك فيها ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ مخصص الديون المشكوك فيها ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">IFRS 9 يلزم بالاعتراف بالخسائر المتوقعة لا المحققة فقط — راجع النسب مع تجربتك مع عملائك.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "لا يوجد اتصال — تظهر آخر أسعار محفوظة بتاريخ ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "لا يوجد اتصال ولا توجد أسعار محفوظة بعد — اتصل بالإنترنت مرة واحدة على الأقل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل المبلغ</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">لا توجد أسعار محفوظة — اتصل بالإنترنت واضغط تحديث الأسعار</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">عملة غير متوفرة في الأسعار المحفوظة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>سعر الصرف: ١ ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">الأسعار بتاريخ ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<tr><th>قائمة الدخل عن الفترة (تصنيف IFRS 18)</th><th>ريال</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "ربح التشغيل (مجموع فرعي إلزامي)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إيرادات استثمارية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الربح قبل التمويل وضرائب الدخل (مجموع فرعي إلزامي)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(−) مصروفات تمويل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الربح قبل ضريبة الدخل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "نتيجة العمليات غير المستمرة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "صافي ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الربح",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " للفترة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "قائمة الدخل IFRS 18",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>أصول الاستكشاف والتقييم آخر المدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">وفق IFRS 6: تُرسمل تكاليف الاستكشاف والتقييم كأصل، بينما مصروفات ما قبل الاستكشاف",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " ريال)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">قيد الرسملة:<br>من ح/ أصول الاستكشاف والتقييم ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ النقدية أو الدائنون ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">قيد الهبوط:<br>من ح/ خسارة هبوط القيمة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ أصول الاستكشاف والتقييم ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل التكلفة والسنوات ومعدل الخصم</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة الحالية للمخصص اليوم</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>مصروف فك الخصم للسنة الأولى</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "الثروات المعدنية IFRS 6 و IAS 37",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل القيمة العادلة آخر المدة</div>",
+  "kind": "ui-html",
+  "count": 2
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة العادلة ناقص تكاليف البيع آخر المدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "خسارة",
+  "kind": "ui-text",
+  "count": 4
+ },
+ {
+  "text": " تغير القيمة العادلة (قائمة الدخل)</span><b>",
+  "kind": "ui-html",
+  "count": 2
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">وفق IAS 41: تُقاس الأصول الحيوية بالقيمة العادلة ناقص تكاليف البيع، ويُعترف بالتغير في قائمة الدخل. القيد:<br>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "من ح/ الأصول الحيوية ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ أرباح تغير القيمة العادلة للأصول الحيوية ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "من ح/ خسائر تغير القيمة العادلة للأصول الحيوية ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ الأصول الحيوية ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">المحصول عند الحصاد يُقاس بالقيمة العادلة ناقص تكاليف البيع (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " ريال) ويُعترف به كإيراد، ثم يتحول إلى مخزون يخضع لـ IAS 2:<br>من ح/ مخزون — محاصيل ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ إيراد المحصول عند الحصاد ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "النشاط الزراعي IAS 41",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل القيمة الدفترية أول المدة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة الدفترية آخر المدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">نموذج التكلفة: يُقاس العقار بالتكلفة ناقص الإهلاك المتراكم والهبوط (كما في IAS 16)، مع إلزامية الإفصاح عن القيمة العادلة في الإيضاحات.",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>قيد الإهلاك السنوي:<br>من ح/ مصروف إهلاك العقارات الاستثمارية ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ مجمع إهلاك العقارات الاستثمارية ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة الدفترية آخر المدة (= القيمة العادلة)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">نموذج القيمة العادلة: يُقاس العقار بالقيمة العادلة، ويُعترف بالتغير في قائمة الدخل، ولا يُحسب إهلاك.<br>القيد:<br>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "من ح/ العقارات الاستثمارية ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ أرباح تغير القيمة العادلة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "من ح/ خسائر تغير القيمة العادلة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ العقارات الاستثمارية ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "العقارات الاستثمارية IAS 40",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل القيمة الدفترية والقيمة العادلة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة العادلة ناقص تكاليف البيع</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القياس بعد التصنيف (الأقل)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>خسارة الهبوط المعترف بها</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>لا خسارة — الدفترية أقل</span><b>—</b></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>قيد الهبوط عند التصنيف:<br>من ح/ خسارة هبوط أصول معدة للبيع ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ الأصل (أو مجمع الهبوط) ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "أصول معدة للبيع IFRS 5",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل معدل الضريبة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "التزام ضريبة مؤجلة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أصل ضريبة مؤجلة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الفرق المؤقت</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " ريال ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(خاضع للضريبة)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(قابل للخصم)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيد:<br>",
+  "kind": "ui-html",
+  "count": 2
+ },
+ {
+  "text": "من ح/ مصروف ضريبة الدخل المؤجلة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ التزام ضريبة مؤجلة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "من ح/ أصل ضريبة مؤجلة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ مصروف ضريبة الدخل المؤجلة (تخفيض) ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "الضرائب المؤجلة IAS 12",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل القيمة الدفترية</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>المبلغ القابل للاسترداد (الأعلى of القيمتين)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>خسارة الهبوط</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>لا هبوط — القابل للاسترداد يغطي الدفترية</span><b>✓</b></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيد:<br>من ح/ خسارة هبوط القيمة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ مجمع هبوط الأصل ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "اختبار هبوط القيمة IAS 36",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<tr><th>الطريقة المباشرة — التدفقات التشغيلية</th><th>ريال</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "(−) مدفوعة للموردين",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(−) مدفوعة للموظفين",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(−) مصروفات أخرى مدفوعة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "صافي التدفق of الأنشطة التشغيلية",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "<tr><th>الطريقة غير المباشرة — التدفقات التشغيلية</th><th>ريال</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "(+) الإهلاك والإطفاء",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(+) مصروف الفوائد",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(−) زيادة العملاء",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(+) نقص العملاء",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(−) زيادة المخزون",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(+) نقص المخزون",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(+) زيادة الموردين",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(−) نقص الموردين",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "(−) ضرائب مدفوعة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "التدفقات النقدية IAS 7",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "عقد الإيجار IFRS 16",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل تكاليف الإصلاح المتوقعة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-box\" style=\"margin-top:8px\"><div class=\"res-line\"><span>مخصص الضمان المطلوب</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل سعر الضمان ومدته</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>التزام تعاقدي مؤجل (يُعترف به إيرادًا على مدة الضمان)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إيراد كل سنة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "ضمانات IFRS 15",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">القيمة الحالية لدفعات إعادة الإيجار يجب أن تكون أقل of القيمة العادلة (وإلا لم تنتقل حقوق)</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إجمالي الربح (العادلة − الدفترية)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>أصل حق الاستخدام المحتفظ به (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الربح المعترف به على الحقوق المنقولة فقط</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">سعر البيع ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "أعلى",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أقل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " of القيمة العادلة بمقدار ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " ريال: وفق IFRS 16 تُعدل الشروط غير السوقية — ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الزيادة تعامل كتمويل إضافي (التزام مالي) وليست ربح بيع",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "النقص يعامل كدفعة إيجار مقدمة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " — وتُقاس عملية البيع بالقيمة العادلة.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيد (عند البيع بالقيمة العادلة):<br>من ح/ النقدية ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>من ح/ أصل حق الاستخدام ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ الأصل (القيمة الدفترية) ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ التزام عقد إعادة الإيجار ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ ربح بيع وإعادة إيجار ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "البيع وإعادة الإيجار IFRS 16",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل تكاليف البحث أو التطوير</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>تكاليف البحث (مصروف فوري)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>تكاليف التطوير المرسملة (أصل غير ملموس)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الإهلاك السنوي (قسط ثابت)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "</div><p class=\"src-list\" style=\"margin-top:8px\">القيود:<br>",
+  "kind": "ui-html",
+  "count": 2
+ },
+ {
+  "text": "من ح/ مصروف بحث ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " — إلى ح/ النقدية/الدائنون ",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "من ح/ أصول غير ملموسة — تكاليف تطوير ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>سنويًا: of ح/ مصروف إهلاك ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " — إلى ح/ مجمع إهلاك الأصول غير الملموسة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "البحث والتطوير IAS 38",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل عدد الخيارات والقيمة العادلة وفترة الاستحقاق</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>سنة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " — تراكمي ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إجمالي تكلفة المنحة المتوقعة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">قيد كل سنة:<br>من ح/ مصروف مكافآت مبنية على أسهم (مبلغ السنة)<br>إلى ح/ حقوق الملكية — احتياطي خيارات أسهم (بنفس المبلغ)</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "خيارات الأسهم IFRS 2",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل التزام أول المدة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الالتزام أول المدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>+ تكلفة الخدمة الحالية</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>+ تكلفة الفائدة (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>− المنح المدفوعة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "+ خسائر اكتوارية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "− أرباح اكتوارية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الالتزام آخر المدة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>− أصول الخطة بالقيمة العادلة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "صافي التزام مزايا محددة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "صافي أصل مزايا محددة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيود:<br>من ح/ مصروف مزايا موظفين ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " — إلى ح/ التزام مزايا محددة ",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "<br>من ح/ التزام مزايا محددة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " — إلى ح/ النقدية ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "من ح/ الدخل الشامل الآخر ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "من ح/ التزام مزايا محددة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " — إلى ح/ الدخل الشامل الآخر ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مزايا محددة IAS 19",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل المبلغ وسعري العملية والتقارير</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة بتاريخ العملية</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة بتاريخ التقارير (سعر الإقفال)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " صرف عند التقارير</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "من ح/ ",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "من ح/ خسائر فروق عملات ",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": " — إلى ح/ ",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة عند التسوية</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " صرف عند التسوية</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "فروق العملات IAS 21",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل القيمة العادلة المقاسة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "مستوى 1 — أسعار معلنة (غير معدلة) في أسواق نشطة لأصول أو التزامات مماثلة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مستوى 2 — مدخلات ملحوظة مباشرة أو غير مباشرة غير أسعار المستوى 1",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مستوى 3 — مدخلات غير ملحوظة (نماذج داخلية وتقديرات)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<li>تصنيف كل قياس متكرر وغير متكرر ضمن مستويات الهرم، وسبب أي نقل بين المستويات وتوقيته.</li><li>تقنيات التقييم المستخدمة والمدخلات، وأي تغيير في التقنية وسببه.</li>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<li>وصف المدخلات الملحوظة المعتمدة (أسعار أصول مشابهة، منحنيات عوائد، أسعار صرف).</li>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة العادلة المقاسة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>التصنيف في هرم القيمة العادلة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">إفصاحات IFRS 13 المطلوبة:</p><div class=\"guide-li\">",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "القيمة العادلة IFRS 13",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل صافي الربح والمتوسط المرجح للأسهم</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "أسهم الخيارات المضافة (طريقة أسهم الخزينة): ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الخيارات خارج النقد (سعر السوق أقل of التنفيذ) فلا تدخل المخففة — مضادة للتخفيف.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "السندات القابلة للتحويل: رد فائدة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " بعد الضريبة وإضافة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " سهمًا.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الناتج المخفف أعلى of الأساسية — الأدوات مضادة للتخفيف وتُستبعد؛ تُعلن المخففة مساوية للأساسية.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>ربحية السهم الأساسية</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>ربحية السهم المخففة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "ربحية السهم IAS 33",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل المقابل وصافي الأصول المحددة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>المقابل المنقول</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>+ حقوق الأقلية (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "بنسبة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "% of الصافي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>+ حصة سابقة بالقيمة العادلة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>− صافي الأصول المحددة بالعادلة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الشهرة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>ربح شراء بخس (في قائمة الدخل بعد إعادة المراجعة)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيد (في قوائم المشتري الموحدة):<br>من ح/ الأصول المحددة المقتناة (بالقيمة العادلة)",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>من ح/ الشهرة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "تجميع الأعمال IFRS 3",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تغيير سياسة محاسبية",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "تصحيح خطأ في فترة سابقة",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "تغيير تقدير محاسبي",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-box\" style=\"margin-top:8px\"><div class=\"res-line\"><span>المعالجة</span><b>بأثر مستقبلي — لا تعديل للأرباح المبقاة الافتتاحية</b></div></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الأثر التراكمي قبل الضريبة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الأثر الضريبي (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الأثر بعد الضريبة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الأرباح المبقاة الافتتاحية بعد إعادة العرض</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيد (عند الافتتاح):<br>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "من ح/ البند المتأثر (أصل/التزام) ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ الأرباح المبقاة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ ضريبة الدخل المؤجلة/المستحقة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "من ح/ الأرباح المبقاة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>من ح/ ضريبة الدخل المؤجلة/المستحقة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ البند المتأثر (أصل/التزام) ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:6px\">تُعاد عرض الأرقام المقارنة لأقدم فترة معروضة عمليًا، ويُعرض عمود ثالث للمركز المالي الافتتاحي إذا كان للأثر تأثير جوهري عليه.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "IAS 8 سياسات وأخطاء",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إجمالي عناصر الإضافة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>− إجمالي عناصر الحسم</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الوعاء الزكوي</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>النسبة المطبقة (2.5% × ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الزكاة المستحقة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيد:<br>من ح/ مصروف الزكاة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ مخصص الزكاة المستحقة ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "زكاة الشركات",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل تكلفة المخزون</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>صافي القيمة البيعية (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>القيمة المعترف بها (الأقل of التكلفة وصافي القيمة البيعية)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>خسارة تخفيض المخزون</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>لا تخفيض — التكلفة أدنى</span><b>—</b></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "القيد:<br>من ح/ خسارة تخفيض المخزون (تكلفة المبيعات) ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ المخزون ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>ويُعكس التخفيض لاحقًا بحد أقصى مقدار التخفيض الأصلي إذا زالت أسبابه.",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "لا قيد؛ يبقى المخزون بالتكلفة لأنها الأقل.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المخزون IAS 2",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل متوسط الإنفاق التراكمي على الأصل</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل فائدة القرض المخصص</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "للقرض المخصص: تُرسمل الفائدة الفعلية المتكبدة ناقص إيراد استثمار الفائض المؤقت.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "من ح/ الأصل المؤهل (تكاليف اقتراض مرسملة) ",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "<br>من ح/ مصروف فائدة (غير المرسمل) ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ فوائد مستحقة/النقدية ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>ويُقفل إيراد الاستثمار المؤقت ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " مقابل الأصل.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل المتوسط المرجح لمعدل الفائدة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "للقروض العامة: معدل الرسملة = المتوسط المرجح لتكاليف الاقتراض القائمة خلال الفترة (عدا القروض المخصصة)، ولا يتجاوز المرسمل تكاليف الاقتراض الفعلية المتكبدة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>من ح/ مصروف فائدة (الباقي)<br>إلى ح/ فوائد مستحقة/النقدية",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>متوسط الإنفاق التراكمي</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>مدة الرسملة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " شهر</b></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>تكاليف الاقتراض المرسملة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "تكاليف الاقتراض IAS 23",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل قيمة المنحة</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل العمر الإنتاجي للأصل</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>قيمة المنحة</span><b>",
+  "kind": "ui-html",
+  "count": 2
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إيراد منحة معترف به سنويًا (إيراد مؤجل)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>تخفيض سنوي للإهلاك (أصل بصافي ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " منحة سنويًا)</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيود:<br>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "عند الاستلام: of ح/ النقدية ",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": " — إلى ح/ إيراد منح مؤجل ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>سنويًا: of ح/ إيراد منح مؤجل ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " — إلى ح/ إيراد المنح الحكومية ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " — إلى ح/ الأصل (تخفيض القيمة الدفترية) ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br>فيظهر أثرها بإهلاك أقل على مدى ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " سنوات.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>المعترف به هذا العام بمقدار المصروفات المرتبطة</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيود:<br>عند الاستحقاق: of ح/ النقدية/مستحقات منح ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " — إلى ح/ إيراد المنح الحكومية (أو تخفيض المصروف المرتبط) ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المنح الحكومية IAS 20",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تسوية قضية بعد نهاية السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "يؤكد التزامًا كان قائمًا بتاريخ المركز المالي — تُعدَّل القوائم: تُقاس المخصص بقيمة التسوية ويُقيد الفرق في قائمة الدخل.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إفلاس عميل بعد نهاية السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "يثبت تدهورًا ائتمانيًا قائمًا بتاريخ المركز المالي — تُعدَّل القوائم: يُزاد مخصص الخسائر الائتمانية المتوقعة للذمم المدينة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "بيع مخزون بأقل of التكلفة بعد السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "دليل على صافي القيمة البيعية بتاريخ التقارير — تُعدَّل القوائم: يُخفض المخزون وفق IAS 2 بقدر ما يعكس ظروفًا قائمة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "اكتشاف خطأ أو احتيال",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "يبين أن القوائم كانت خاطئة — تُعدَّل القوائم ويُصحح الخطأ بأثر رجعي وفق IAS 8 إن كان جوهريًا.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "انخفاض القيمة العادلة لاستثمارات بعد السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "يعكس ظروفًا نشأت بعد تاريخ التقارير — لا تعديل؛ يُفصح عن طبيعة الحدث وأثره المالي المقدر إن كان جوهريًا.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "استحواذ أو تجميع أعمال بعد السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حدث غير معدِّل — لا تعديل للقوائم؛ إفصاح وفق IFRS 3 (طبيعة العملية والأثر المالي) إن كان جوهريًا.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حريق أو كارثة بعد السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حدث غير معدِّل — لا تعديل؛ يُفصح عن الأصول المتأثرة والأثر المالي المقدر ومدى التغطية التأمينية.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إعلان توزيعات أرباح بعد السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "لا تُعترف كالتزام بتاريخ التقارير — تُفصح في الإيضاحات وتُقيد في فترة الإعلان.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إصدار أسهم أو سندات بعد السنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حدث غير معدِّل — إفصاح عن طبيعة الإصدار وقيمته؛ وتُعاد معالجة عدد الأسهم في ربحية السهم للمنح المجانية والتجزئة فقط.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>الحدث</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>التصنيف</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "حدث معدِّل — تُعدَّل القوائم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حدث غير معدِّل — إفصاح فقط",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">المعالجة: ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "الأحداث اللاحقة IAS 10",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">أدخل أرقام الفترة الحالية على الأقل</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "نسبة التداول (الأصول المتداولة ÷ الالتزامات المتداولة)",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "سيولة مريحة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مقبولة لكنها تحتاج متابعة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أقل of 1 — ضغط سيولة محتمل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "النسبة السريعة ((المتداولة − المخزون) ÷ المتداولة الالتزامات)",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "تغطية فورية جيدة دون بيع المخزون",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أقل of 1 — تعتمد على بيع المخزون للسداد",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مركز نقدي متحفظ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "نقدية محدودة مقابل الالتزامات الجارية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المديونية (إجمالي الالتزامات ÷ إجمالي الأصول)",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "مرتفع — مخاطر مالية أعلى",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الرافعة (الالتزامات ÷ حقوق الملكية)",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "اعتماد أكبر على التمويل الذاتي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "متوازنة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "مرتفعة — حساسية للفوائد والتعثر",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "ضعيفة — راجع الربحية واستغلال الأصول",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "منخفض — دون عوائد بديلة غالبًا",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "هامش حرج أو خسارة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "دوران الأصول (المبيعات ÷ إجمالي الأصول)",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "استغلال جيد للأصول",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أقل of 1 — أصول أكبر of مبيعاتها المولدة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " ▲ تحسنت",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " ▼ تراجعت",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<br><small>السابقة: ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"src-list\" style=\"margin:2px 0 6px\">التفسير: ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "النسب المالية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "اختر ملف Excel أو CSV أولًا",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"zk-verdict\">لم أجد صفوف حسابات في الملف — تأكد أن الأعمدة: الحساب، مدين، دائن</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"tbl-scroll\" style=\"margin-top:8px\"><table class=\"tbl\"><tr><th>الحساب</th><th>التصنيف</th><th>مدين</th><th>دائن</th></tr>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "</table></div><button class=\"btn\" id=\"tbImpGo\" style=\"width:100%;margin-top:8px\">استيراد ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " حسابًا وإصدار القوائم</button>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "استبدال حسابات الميزان الحالية بالمستوردة؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تعذر قراءة الملف: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حفظ التعديل",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "حذف الحساب of الدليل؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تعديل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span><b>المبيعات</b></span><b></b></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "خاضعة للنسبة الأساسية 15% (صافي)",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "خاضعة لنسبة صفرية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "معفاة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<b>إجمالي المبيعات</b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span><b>المشتريات</b></span><b></b></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "استيرادات بالحساب العكسي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "صفرية / معفاة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<b>إجمالي المشتريات</b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إجمالي ضريبة المخرجات</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>إجمالي ضريبة المدخلات القابلة للخصم</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "صافي الضريبة المستحقة للهيئة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "فائض قابل للاسترداد/الترحيل",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"res-line\"><span>آخر موعد للتقديم والسداد</span><b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\" style=\"margin-top:8px\">القيد عند الإقرار",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " (مستحق)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " (فائض)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": ":<br>من ح/ ض.ق.م على المبيعات (مخرجات) ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<br>إلى ح/ ض.ق.م على المشتريات (مدخلات) ",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "إلى ح/ ض.ق.م مستحقة للهيئة ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "من ح/ ض.ق.م قابلة للاسترداد ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إقرار ض.ق.م",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إقرار وسداد ض.ق.م — شهر ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "آخر يوم of الشهر التالي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إقرار وسداد ض.ق.م — الربع المنتهي ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "the withholding tax return — عن الشهر السابق",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "خلال أول 10 أيام of الشهر التالي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "اشتراكات التأمينات الاجتماعية (GOSI)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "بحلول 15 of الشهر التالي",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "إقرار الزكاة / ضريبة الدخل — عن السنة المنتهية ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "خلال 120 يومًا of نهاية السنة المالية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تقويم المواعيد",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "\">تبديل إليها</button>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "حذف الشركة وكل بياناتها نهائيًا؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "عالية",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "متوسطة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "منخفضة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "شهريًا",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "سنويًا",
+  "kind": "data",
+  "count": 1
+ },
+ {
+  "text": "✓ تم",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الموعد: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "بدون موعد",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " • تتكرر ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"card-title\" style=\"margin-top:12px;font-size:14px\">منجزة (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "حذف هذه المهمة؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "هذا البريد مسجل of قبل، جرّب «دخول».",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "البريد غير صحيح.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "كلمة المرور ضعيفة (٦ أحرف على الأقل).",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "البريد أو كلمة المرور غير صحيحة.",
+  "kind": "ui-text",
+  "count": 3
+ },
+ {
+  "text": "لا يوجد اتصال بالإنترنت.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "محاولات كثيرة، انتظر قليلًا.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "المجتمع يحتاج اتصالًا بالإنترنت أول مرة.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تعذر تشغيل المجتمع.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div style=\"margin:6px 0\"><b>رسائل مخفية (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": " · بلاغات: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "\">↩ استرجاع</button> <button class=\"doc-del\" data-odel=\"",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "\">🗑 حذف نهائي</button></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div style=\"margin:6px 0\"><b>بلاغات الضيوف (",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "(الرسالة غير موجودة)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"card\" style=\"margin:4px 0;padding:6px 8px\"><div class=\"src-list\" style=\"margin:0\">بلاغ ضيف عن رسالة:</div><div style=\"white-space:pre-wrap;margin:2px 0\">",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "\">🗑 حذف الرسالة</button> <button class=\"doc-del\" data-oqd=\"",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "\">✔ تمت المراجعة</button></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"src-list\">لا عناصر تحتاج مراجعة.</div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "حذف الرسالة نهائيًا؟",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تعذر تحميل لوحة المالك.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "أنت: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " (ضيف)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الإبلاغ عن هذه الرسالة؟ ستختفي of شاشتك ويراجعها المالك.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\">تعذر تحميل الرسائل — تحقق of الإنترنت.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "اسم مستعار تظهر به",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "الاسم الظاهر (مثال: محاسب أحمد)",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "ادخل كضيف",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "جارٍ التنفيذ…",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "اكتب اسمًا مستعارًا (حرفان على الأقل).",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "اكتب الاسم الظاهر (حرفان على الأقل).",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "حدث خطأ، حاول مرة أخرى.",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تعذر الإرسال — تحقق of الإنترنت.",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": " م",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": " رد 💬</div></div>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\">تعذر التحميل — تحقق of الإنترنت.</p>",
+  "kind": "ui-html",
+  "count": 2
+ },
+ {
+  "text": "تعذر النشر — تحقق of الإنترنت.",
+  "kind": "ui-text",
+  "count": 2
+ },
+ {
+  "text": "<p class=\"src-list\">جارٍ التحميل…</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<p class=\"src-list\">تعذر التحميل.</p>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "السلام عليكم، شفت إعلانك «",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "» على تطبيق رفيق المحاسب وحابب أقدّم عليه. اسمي: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "تقديم على وظيفة: ",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "\">قدّم عبر البريد</a>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "<div class=\"src-list\" style=\"margin:4px 0 0\">للتقديم: <b>",
+  "kind": "ui-html",
+  "count": 1
+ },
+ {
+  "text": "عرض وظيفة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "طلب وظيفة",
+  "kind": "ui-text",
+  "count": 1
+ },
+ {
+  "text": "اكتب المسمى والتفاصيل على الأقل.",
+  "kind": "ui-text",
+  "count": 1
+ }
+]
