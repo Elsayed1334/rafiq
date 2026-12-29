@@ -43,7 +43,18 @@ def main():
             continue
         lines = strip_inert(open(p, encoding='utf-8').read()).splitlines()
         hits = []
+        in_gloss = False
         for i, ln in enumerate(lines, 1):
+            # The Arabic–English glossary is bilingual content by the user's decision:
+            # its Arabic column is the point of the screen, and its heading and column
+            # labels are English. Skip only the GLOSS array itself.
+            if 'const GLOSS=[' in ln:
+                in_gloss = True
+                continue
+            if in_gloss:
+                if ln.strip() == '];':
+                    in_gloss = False
+                continue
             if any(m in ln for m in MACHINERY):
                 continue
             if AR.search(strip_allow(ln)):

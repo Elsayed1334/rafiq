@@ -1455,7 +1455,7 @@ $$('.tool-back').forEach(b=>b.onclick=()=>{
   $('#toolsListWrap').style.display='';
 });
 
-/* ---------- v3: قاموس المصطلحات ---------- */
+/* ---------- v3: Arabic–English glossary (bilingual content by decision) ---------- */
 const GLOSS=[
 ['Trial balance','Trial Balance'],['Income statement','Income Statement'],['Statement of financial position','Balance Sheet / Statement of Financial Position'],
 ['Cash flow','Cash Flow Statement'],['Equity','Equity'],['قيد اليومية','Journal Entry'],
@@ -1484,7 +1484,7 @@ function renderGloss(){
   const list=GLOSS.filter(([a,e])=>!q||a.includes(q)||e.toLowerCase().includes(q));
   $('#glossList').innerHTML=list.length?list.map(([a,e])=>
     '<div class="bank-row"><span style="font-size:14px">'+a+'</span><b style="font-size:13px;color:var(--gold2);text-align:left" dir="ltr">'+e+'</b></div>').join('')
-    :'<p class="src-list">لا نتائج مطابقة.</p>';
+    :'<p class="src-list">No matching terms.</p>';
 }
 $('#glossQ').oninput=renderGloss;
 $('#goGloss').onclick=()=>{
