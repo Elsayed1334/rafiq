@@ -1,5 +1,5 @@
-/* رفيق المحاسب — app.js */
-/* ---------- اللغة ---------- */
+/*  Accountant — app.js */
+/* ---------- Language ---------- */
 let LANG=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ar')return q;if(window.__FORCE_LANG)return window.__FORCE_LANG;if(/\/en(\/|$)/.test(location.pathname))return 'en'}catch(e){}return 'ar'})();
 const T=(ar,en)=>LANG==='ar'?ar:en;
 function langURL(){try{var p=location.pathname,np;if(LANG==='en'){np=/\/en(\/|$)/.test(p)?p:(p.replace(/index\.html$/,'').replace(/\/?$/,'/'))+'en/'}else{np=p.replace(/\/en(\/index\.html)?$/,'')||'/'}history.replaceState(null,'',np+location.search)}catch(e){}}
@@ -10,13 +10,13 @@ function applyLang(){
     if(el.hasAttribute('data-attr')){el.setAttribute(el.getAttribute('data-attr'), LANG==='ar'?el.getAttribute('data-ar'):el.getAttribute('data-en'));}
     else{el.textContent=LANG==='ar'?el.getAttribute('data-ar'):el.getAttribute('data-en');}
   });
-  var lb=document.getElementById('langBtn'); if(lb) lb.textContent=LANG==='ar'?'EN':'عربي';
+  var lb=document.getElementById('langBtn'); if(lb) lb.textContent=LANG==='ar'?'EN':'Arabic';
 }
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const arNum=n=>LANG==='en'?String(n):String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const numVal=id=>{const v=parseFloat($(id.startsWith('#')?id:'#'+id).value);return isNaN(v)?0:v;};
 
-/* تعدد الشركات: مفاتيح بيانات المنشأة تُحفظ باسم الشركة النشطة */
+/* Multi-company: the entity's data keys are stored under the active company */
 const CO_KEYS=['rafiq_tb','rafiq_journal','rafiq_ledger','rafiq_docs','rafiq_payroll','rafiq_taxcal','rafiq_budget','rafiq_parties','rafiq_inv','rafiq_company','rafiq_assets','rafiq_months','rafiq_audit','rafiq_coa'];
 const coActiveId=()=>localStorage.getItem('rafiq_active_co')||'default';
 const coKey=k=>(CO_KEYS.indexOf(k)>=0&&coActiveId()!=='default')?'rafiq_co_'+coActiveId()+'__'+k:k;
@@ -24,7 +24,7 @@ const LS={getItem:k=>localStorage.getItem(coKey(k)),setItem:(k,v)=>localStorage.
 const fmt=n=>arNum(Math.round(n).toLocaleString('en-US'))+' SAR';
 const fmt2=n=>arNum((Math.round(n*100)/100).toLocaleString('en-US'));
 
-/* ---------- التاريخ ---------- */
+/* ---------- Date ---------- */
 (function(){
   const days=LANG==='en'?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const d=new Date();
@@ -33,7 +33,7 @@ const fmt2=n=>arNum((Math.round(n*100)/100).toLocaleString('en-US'));
     : days[d.getDay()]+' '+arNum(d.getDate())+'/'+arNum(d.getMonth()+1)+'/'+arNum(d.getFullYear());
 })();
 
-/* ---------- التنقل ---------- */
+/* ---------- Navigation ---------- */
 function showView(name){
   $$('.view').forEach(v=>v.classList.remove('active'));
   const el=$('#view-'+name); if(el)el.classList.add('active');
@@ -47,7 +47,7 @@ $('#goTb').onclick=()=>showView('tb');
 $('#goDocs').onclick=()=>showView('docs');
 $('#goSupport').onclick=()=>showView('support');
 
-/* ---------- الأدلة ---------- */
+/* ---------- Guides ---------- */
 const GUIDES=[
 {
 t:'Tax and zakat returns, step by step',
@@ -247,7 +247,7 @@ $$('.guide-card').forEach(c=>c.onclick=()=>{
 });
 $('#guideBack').onclick=()=>{$('#guideDetail').style.display='none';$('#guidesListWrap').style.display='';};
 
-/* ---------- الحاسبات ---------- */
+/* ---------- Calculators ---------- */
 $$('.calc-card').forEach(c=>c.onclick=()=>{
   $('#calcsListWrap').style.display='none';
   $$('.calc-view').forEach(v=>v.style.display='none');
@@ -258,7 +258,7 @@ $$('.calc-back').forEach(b=>b.onclick=()=>{
   $('#calcsListWrap').style.display='';
 });
 
-/* فائدة */
+/* Interest */
 let intType='simple';
 $$('#calc-interest .seg-b').forEach(b=>b.onclick=()=>{
   intType=b.dataset.t;
@@ -283,7 +283,7 @@ $('#inCalc').onclick=()=>{
   $('#inResult').innerHTML=html;
 };
 
-/* القيمة الزمنية */
+/* Time value of money */
 $('#tvCalc').onclick=()=>{
   const r=numVal('tvR')/100,n=numVal('tvN'),A=numVal('tvA');
   if(r<=0||n<=0){$('#tvResult').innerHTML='<div class="zk-verdict">Enter the rate and the number of periods</div>';return;}
@@ -297,7 +297,7 @@ $('#tvCalc').onclick=()=>{
     '</div>'+(A>0?'<p class="src-list" style="margin-top:8px">The riyal values are based on an amount of '+fmt(A)+' per payment (or the single amount for the first two factors).</p>':'');
 };
 
-/* إيجارات IFRS 16 */
+/* IFRS 16 leases */
 $('#lsCalc').onclick=()=>{
   const pmt=numVal('lsPmt'),n=numVal('lsN'),freq=+$('#lsFreq').value,ra=numVal('lsR')/100,idc=numVal('lsIdc');
   if(pmt<=0||n<=0||ra<=0){$('#lsResult').innerHTML='<div class="zk-verdict">Enter the payment, how many, and the rate</div>';return;}
@@ -318,11 +318,11 @@ $('#lsCalc').onclick=()=>{
     '<div class="res-line"><span>Depreciation of the right-of-use asset each period</span><b>'+fmt(dep)+'</b></div>'+
     '<div class="res-line"><span>Total lease interest over the full term</span><b>'+fmt(fullInt)+'</b></div></div>'+
     '<p class="src-list" style="margin-top:8px">Initial entry:<br>Dr right-of-use asset '+fmt2(rou)+'<br>Cr lease liability '+fmt2(pv)+(idc>0?'<br>Cr cash (direct costs) '+fmt2(idc):'')+'</p>'+
-    '<p class="src-list" style="margin-top:6px">قيد كل فترة:<br>من ح/ مصروف فائدة الإيجار (عمود الفائدة)<br>من ح/ التزام عقد الإيجار (عمود أصل الدين)<br>إلى ح/ النقدية (الدفعة)<br>ومن ح/ مصروف إهلاك أصل حق الاستخدام إلى ح/ مجمع إهلاك أصل حق الاستخدام بقيمة '+fmt2(dep)+'</p>'+
-    '<div class="tbl-scroll" style="max-height:420px;overflow-y:auto"><table class="tbl"><tr><th>الفترة</th><th>الدفعة</th><th>الفائدة</th><th>أصل الدين</th><th>رصيد الالتزام</th><th>إهلاك الأصل</th><th>صافي الأصل</th></tr>'+rows+'</table></div>';
+    '<p class="src-list" style="margin-top:6px">Entry each period:<br>Dr/ Lease interest expense (interest column)<br>Dr/ Lease liability (principal column)<br>Cr/ Cash (the payment)<br>and Dr/ Depreciation of the right-of-use asset to Cr/ Accumulated depreciation of the right-of-use asset for '+fmt2(dep)+'</p>'+
+    '<div class="tbl-scroll" style="max-height:420px;overflow-y:auto"><table class="tbl"><tr><th>Period</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Liability balance</th><th>Asset depreciation</th><th>Net asset</th></tr>'+rows+'</table></div>';
 };
 
-/* سندات */
+/* Notes */
 $('#bdCalc').onclick=()=>{
   const F=numVal('bdFace'),c=numVal('bdC')/100,y=numVal('bdY')/100,n=numVal('bdN'),m=+$('#bdM').value;
   if(F<=0||c<=0||y<=0||n<=0){$('#bdResult').innerHTML='<div class="zk-verdict">Fill in every field</div>';return;}
@@ -344,7 +344,7 @@ $('#bdCalc').onclick=()=>{
     (per>show?'<p class="src-list" style="margin-top:6px">Showing the first '+arNum(show)+' periods of '+arNum(per)+'.</p>':'');
 };
 
-/* نسبة الإنجاز IFRS 15 */
+/* Percentage of completion — IFRS 15 */
 $('#pcCalc').onclick=()=>{
   const C=numVal('pcContract'),E=numVal('pcEstCost'),TD=numVal('pcCostTd'),PR=numVal('pcPrevRev'),B=numVal('pcBilled');
   if(C<=0||E<=0){$('#pcResult').innerHTML='<div class="zk-verdict">Enter the contract value and the estimated cost</div>';return;}
@@ -362,7 +362,7 @@ $('#pcCalc').onclick=()=>{
     '<div class="res-line"><span>Contract position</span><b>'+pos+'</b></div></div>';
 };
 
-/* ---------- ميزان المراجعة ---------- */
+/* ---------- Trial balance ---------- */
 const TBCLS=[
 ['cash','Cash and cash equivalents','d'],['ar','Receivables','d'],['inv','Inventory','d'],
 ['prepaid','Prepaid expenses and other current assets','d'],['fa','Fixed assets (at cost)','d'],
@@ -522,7 +522,7 @@ $('#cfApply').onclick=()=>{
 };
 renderTb();
 
-/* ---------- الوثائق ---------- */
+/* ---------- Documents ---------- */
 const DCTYPES={iqama:['🪪','Iqama'],cr:['📋','Commercial registration'],license:['🏪','Municipal or commercial licence'],
   pro:['🎓','Professional licence'],med:['🩺','Medical insurance'],gosi:['🛡️','Social insurance'],
   zatca:['🧾','Zakat or tax certificate'],passport:['🛂','Passport'],other:['📄','Other']};
@@ -613,7 +613,7 @@ function renderDocAlerts(){
 $('#imgOverlay').onclick=()=>{$('#imgOverlay').style.display='none';};
 renderDocs();
 
-/* ---------- دعم البرنامج ---------- */
+/* ---------- Support the app ---------- */
 $('#supportShare').onclick=async()=>{
   const data={title:'Rafiq Al Mohaseb',text:'Rafiq Al Mohaseb: practical guides for accountants, financial calculators, statements from a trial balance, and document expiry tracking. Completely free',url:'https://rafiq.itqan-ifrs.com/'};
   try{
@@ -632,7 +632,7 @@ $$('.bank-cp').forEach(b=>b.onclick=async()=>{
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 
-/* ---------- v2: التحليل المالي + التصدير ---------- */
+/* ---------- v2: financial analysis + export ---------- */
 function stmtAn(s){
   const a=s.a;
   const gp=s.rev-a.cogs;
@@ -664,7 +664,7 @@ function stmtAn(s){
     notes.push(gpm>=0.2?'The gross profit margin is healthy ('+pct(gpm)+'), so pricing or purchase cost is under control.':'The gross profit margin is low ('+pct(gpm)+'). Review pricing or the cost of purchases.');
     notes.push(npm>=0.1?'Net profitability is healthy ('+pct(npm)+').':s.ni>=0?'The net profit margin is weak ('+pct(npm)+'). Operating expenses are eating the gross profit.':'The business is making a net loss ('+fmt(Math.abs(s.ni))+'). Costs and revenue need an urgent review.');
   }
-  notes.push(cur>=1.5?'Liquidity is comfortable: current assets cover current liabilities '+mx(cur)+' مرة.':cur>=1?'Liquidity is acceptable but tight ('+mx(cur)+' times). Watch collection and inventory.':'Liquidity is critical: current liabilities exceed current assets, a short-term default risk.');
+  notes.push(cur>=1.5?'Liquidity is comfortable: current assets cover current liabilities '+mx(cur)+' times.':cur>=1?'Liquidity is acceptable but tight ('+mx(cur)+' times). Watch collection and inventory.':'Liquidity is critical: current liabilities exceed current assets, a short-term default risk.');
   notes.push(debt<=0.5?'Reliance on debt is moderate ('+pct(debt)+' of assets).':debt<=0.7?'Leverage is relatively high ('+pct(debt)+'). Watch the repayment obligations.':'Leverage is dangerous ('+pct(debt)+' of assets). The business relies on outsiders more than on equity.');
   if(s.rev>0)notes.push(roe>=0.15?'Return on equity is good ('+pct(roe)+').':roe>=0?'Return on equity is modest ('+pct(roe)+').':'Return on equity is negative because of the loss.');
   h+=notes.map(n=>'<div class="res-line" style="align-items:flex-start"><span style="line-height:1.9">'+n+'</span></div>').join('')+'</div>';
@@ -675,14 +675,14 @@ $('#stmtCsv').onclick=()=>{
   const rows=[...$('#stmtBody').querySelectorAll('tr')].map(tr=>
     [...tr.children].map(td=>'"'+td.textContent.replace(/"/g,'""')+'"').join(','));
   if(!rows.length)return;
-  const csv='﻿'+rows.join('\r\n');
+  const csv='\ufeff'+rows.join('\r\n');
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
   a.download='rafiq-statement.csv';a.click();URL.revokeObjectURL(a.href);
 };
 $('#stmtPdf').onclick=()=>{document.body.classList.add('print-stmt');window.print();setTimeout(()=>document.body.classList.remove('print-stmt'),500);};
 
-/* ---------- v2: حاسبة الإهلاك ---------- */
+/* ---------- v2: depreciation calculator ---------- */
 let depM='sl';
 $$('#calc-dep .seg-b').forEach(b=>b.onclick=()=>{
   depM=b.dataset.t;
@@ -691,7 +691,7 @@ $$('#calc-dep .seg-b').forEach(b=>b.onclick=()=>{
 });
 $('#dpCalc').onclick=()=>{
   const cost=numVal('dpCost'),salv=numVal('dpSalv'),life=numVal('dpLife');
-  if(cost<=0||life<=0||salv>=cost){$('#dpResult').innerHTML='<div class="zk-verdict">أدخل التكلفة والعمر، وتأكد أن التخريدية أقل of التكلفة</div>';return;}
+  if(cost<=0||life<=0||salv>=cost){$('#dpResult').innerHTML='<div class="zk-verdict">Enter the cost and the useful life, and make sure the salvage value is below the cost</div>';return;}
   let sched=[];
   if(depM==='sl'){
     const d=(cost-salv)/life;
@@ -713,20 +713,20 @@ $('#dpCalc').onclick=()=>{
   }else{
     const tot=numVal('dpUnits');
     const per=($('#dpPerYear').value||'').split(/[,،\s]+/).map(parseFloat).filter(x=>!isNaN(x)&&x>0);
-    if(tot<=0||!per.length){$('#dpResult').innerHTML='<div class="zk-verdict">أدخل إجمالي الوحدات والوحدات السنوية</div>';return;}
+    if(tot<=0||!per.length){$('#dpResult').innerHTML='<div class="zk-verdict">Enter the total units and the units per year</div>';return;}
     const rate=(cost-salv)/tot;let bv=cost;
     per.forEach((u,i)=>{let d=u*rate;if(bv-d<salv)d=bv-salv;sched.push({y:i+1,d,bv:bv-d});bv-=d;});
   }
   const r2=x=>Math.round(x*100)/100;
-  $('#dpResult').innerHTML='<div class="res-box"><div class="res-line"><span>قسط '+(depM==='sl'?'السنة الأولى (ثابت كل سنة)':'السنة الأولى')+'</span><b>'+fmt(sched[0].d)+'</b></div></div>'+
-    '<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>السنة</th><th>الإهلاك</th><th>المجمع</th><th>القيمة الدفترية</th></tr>'+
+  $('#dpResult').innerHTML='<div class="res-box"><div class="res-line"><span>Charge — '+(depM==='sl'?'first year (flat every year)':'first year')+'</span><b>'+fmt(sched[0].d)+'</b></div></div>'+
+    '<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>Year</th><th>Depreciation</th><th>Accumulated</th><th>Carrying amount</th></tr>'+
     sched.map((s,i)=>{
       const acc=sched.slice(0,i+1).reduce((t,x)=>t+x.d,0);
       return '<tr><td>'+arNum(s.y)+'</td><td>'+fmt2(r2(s.d))+'</td><td>'+fmt2(r2(acc))+'</td><td>'+fmt2(r2(s.bv))+'</td></tr>';
     }).join('')+'</table></div>';
 };
 
-/* ---------- v2: حاسبة المخزون ---------- */
+/* ---------- v2: inventory calculator ---------- */
 $('#ivCalc').onclick=()=>{
   const oq=numVal('ivOpenQ'),oc=numVal('ivOpenC'),sold=numVal('ivSold');
   const lines=($('#ivPurch').value||'').split('\n').map(l=>l.trim()).filter(Boolean);
@@ -736,12 +736,12 @@ $('#ivCalc').onclick=()=>{
     if(m.length>=2&&m[0]>0)purch.push({q:m[0],c:m[1]});
   }
   if(oq<0||sold<0||(oq<=0&&!purch.length)||(oq>0&&oc<=0)){
-    $('#ivResult').innerHTML='<div class="zk-verdict">أدخل مخزون أول المدة أو دفعة شراء واحدة على الأقل، والوحدات المباعة</div>';return;
+    $('#ivResult').innerHTML='<div class="zk-verdict">Enter opening inventory or at least one purchase batch, and the units sold</div>';return;
   }
   const layers=oq>0?[{q:oq,c:oc}].concat(purch):purch.slice();
   const totQ=layers.reduce((t,l)=>t+l.q,0);
   const totC=layers.reduce((t,l)=>t+l.q*l.c,0);
-  if(sold>totQ){$('#ivResult').innerHTML='<div class="zk-verdict">المبيعات أكبر of المتاح ('+arNum(totQ)+' وحدة)</div>';return;}
+  if(sold>totQ){$('#ivResult').innerHTML='<div class="zk-verdict">Sales exceed the units available ('+arNum(totQ)+' units)</div>';return;}
   let rem=sold,cogsF=0;
   const fl=layers.map(l=>({q:l.q,c:l.c}));
   for(const l of fl){if(rem<=0)break;const take=Math.min(l.q,rem);cogsF+=take*l.c;l.q-=take;rem-=take;}
@@ -750,17 +750,17 @@ $('#ivCalc').onclick=()=>{
   const r2=x=>Math.round(x*100)/100;
   const block=(t,cogs,end)=>'<div class="card-title" style="font-size:14px;margin-top:12px">'+t+'</div>'+
     '<div class="res-box">'+
-    '<div class="res-line"><span>تكلفة المبيعات</span><b>'+fmt2(r2(cogs))+' ريال</b></div>'+
-    '<div class="res-line"><span>مخزون آخر المدة ('+arNum(endQ)+' وحدة)</span><b>'+fmt2(r2(end))+' ريال</b></div></div>';
+    '<div class="res-line"><span>Cost of sales</span><b>'+fmt2(r2(cogs))+' SAR</b></div>'+
+    '<div class="res-line"><span>Closing inventory ('+arNum(endQ)+' units)</span><b>'+fmt2(r2(end))+' SAR</b></div></div';
   $('#ivResult').innerHTML=
-    '<div class="res-box"><div class="res-line"><span>المتاح للبيع</span><b>'+arNum(totQ)+' وحدة بتكلفة '+fmt2(r2(totC))+' ريال</b></div>'+
-    '<div class="res-line"><span>متوسط التكلفة المرجح للوحدة</span><b>'+fmt2(r2(avg))+' ريال</b></div></div>'+
-    block('طريقة الوارد أولًا صادر أولًا FIFO',cogsF,endF)+
-    block('طريقة المتوسط المرجح',cogsW,endW)+
-    '<p class="src-list" style="margin-top:8px">المعايير الدولية (IAS 2) تجيز FIFO والمتوسط المرجح ولا تجيز LIFO.</p>';
+    '<div class="res-box"><div class="res-line"><span>Available for sale</span><b>'+arNum(totQ)+' units at a cost of '+fmt2(r2(totC))+' SAR</b></div>'+
+    '<div class="res-line"><span>Weighted average cost per unit</span><b>'+fmt2(r2(avg))+' SAR</b></div></div>'+
+    block('First in, first out (FIFO)',cogsF,endF)+
+    block('Weighted average',cogsW,endW)+
+    '<p class="src-list" style="margin-top:8px">IFRS (IAS 2) allows FIFO and the weighted average, and does not allow LIFO.</p>';
 };
 
-/* ---------- v2: التسوية البنكية ---------- */
+/* ---------- v2: bank reconciliation ---------- */
 $('#rcCalc').onclick=()=>{
   const bank=numVal('rcBank'),dep=numVal('rcDep'),chk=numVal('rcChk');
   const book=numVal('rcBook'),coll=numVal('rcColl'),chg=numVal('rcChg');
@@ -768,15 +768,15 @@ $('#rcCalc').onclick=()=>{
   const ok=Math.abs(adjB-adjK)<0.01;
   $('#rcResult').innerHTML=
     '<div class="res-box">'+
-    '<div class="res-line"><span>رصيد كشف البنك + إيداعات في الطريق − شيكات لم تصرف</span><b>'+fmt2(adjB)+'</b></div>'+
-    '<div class="res-line"><span>رصيد الدفاتر + مقبوضات غير مسجلة − مخصومات غير مسجلة</span><b>'+fmt2(adjK)+'</b></div></div>'+
+    '<div class="res-line"><span>Bank statement balance + deposits in transit − unpresented cheques</span><b>'+fmt2(adjB)+'</b></div>'+
+    '<div class="res-line"><span>Book balance + unrecorded receipts − unrecorded charges</span><b>'+fmt2(adjK)+'</b></div></div>'+
     '<div class="zk-verdict" style="'+(ok?'color:var(--ok)':'color:var(--bad)')+'">'+
-    (ok?'✓ الرصيد المعدل متطابق of الجانبين: '+fmt(adjB):
-    '✗ فرق '+fmt2(Math.abs(adjB-adjK))+' ريال — راجع البنود: غالبًا عملية فائتة أو خطأ تسجيل')+'</div>'+
-    '<p class="src-list" style="margin-top:8px">سجّل في الدفاتر قيود بنود جانب الدفاتر فقط: الرسوم البنكية والمقبوضات المباشرة.</p>';
+    (ok?'✓ The adjusted balances agree on both sides: '+fmt(adjB):
+    '✗ A difference of '+fmt2(Math.abs(adjB-adjK))+' SAR — check the items: usually a missed transaction or a posting error')+'</div>'+
+    '<p class="src-list" style="margin-top:8px">Record in the books only the book-side items: bank charges and direct receipts.</p>';
 };
 
-/* ---------- v2: الرواتب ---------- */
+/* ---------- v2: payroll ---------- */
 const prGet=()=>{try{return JSON.parse(LS.getItem('rafiq_payroll')||'[]')}catch(e){return[]}};
 const prSave=r=>LS.setItem('rafiq_payroll',JSON.stringify(r));
 function prRow(o){
@@ -790,13 +790,13 @@ function prRow(o){
 function renderPr(){
   const rows=prGet();
   $('#prTable').innerHTML=rows.length?
-    '<div class="tbl-scroll" style="margin-top:10px"><table class="tbl"><tr><th>الموظف</th><th>الإجمالي</th><th>تأمينات الموظف</th><th>الصافي</th><th></th></tr>'+
+    '<div class="tbl-scroll" style="margin-top:10px"><table class="tbl"><tr><th>Employee</th><th>Gross</th><th>Employee contributions</th><th>Net</th><th></th></tr>'+
     rows.map((o,i)=>{const r=prRow(o);
-      return '<tr><td>'+o.name+'<br><span style="font-size:11px;color:var(--ink-dim)">إضافي '+fmt2(r.ot)+'</span></td><td>'+fmt2(r.gross)+'</td><td>'+fmt2(r.emp)+'</td><td><b>'+fmt2(r.net)+'</b></td><td><button class="tb-row-del" data-pr="'+i+'">✕</button></td></tr>';
+      return '<tr><td>'+o.name+'<br><span style="font-size:11px;color:var(--ink-dim)">Overtime '+fmt2(r.ot)+'</span></td><td>'+fmt2(r.gross)+'</td><td>'+fmt2(r.emp)+'</td><td><b>'+fmt2(r.net)+'</b></td><td><button class="tb-row-del" data-pr="'+i+'">✕</button></td></tr>';
     }).join('')+
     (()=>{const t=rows.reduce((s,o)=>{const r=prRow(o);s.g+=r.gross;s.n+=r.net;s.emp+=r.emp;s.er+=r.er;return s;},{g:0,n:0,emp:0,er:0});
-      return '<tr class="tot"><td>الإجمالي</td><td>'+fmt2(t.g)+'</td><td>'+fmt2(t.emp)+'</td><td>'+fmt2(t.n)+'</td><td></td></tr>'+
-      '</table></div><p class="src-list" style="margin-top:6px">تكلفة صاحب العمل الإضافية (تأمينات '+fmt2(t.er)+') تجعل إجمالي تكلفة الرواتب '+fmt2(t.g+t.er)+' ريال.</p>';})()
+      return '<tr class="tot"><td>Total</td><td>'+fmt2(t.g)+'</td><td>'+fmt2(t.emp)+'</td><td>'+fmt2(t.n)+'</td><td></td></tr>'+
+      '</table></div><p class="src-list" style="margin-top:6px">The employer\'s extra cost (contributions '+fmt2(t.er)+') brings the total payroll cost to '+fmt2(t.g+t.er)+' SAR.</p>';})()
     :'';
   $$('.tb-row-del[data-pr]').forEach(b=>b.onclick=()=>{const r=prGet();r.splice(+b.dataset.pr,1);prSave(r);renderPr();});
 }
@@ -811,29 +811,29 @@ $('#prAdd').onclick=()=>{
 };
 renderPr();
 
-/* ---------- v2: نهاية الخدمة والإجازات ---------- */
+/* ---------- v2: end-of-service and leave ---------- */
 $('#esCalc').onclick=()=>{
   const w=numVal('esWage'),y=numVal('esYears'),resign=$('#esReason').value==='resign';
-  if(w<=0||y<=0){$('#esResult').innerHTML='<div class="zk-verdict">أدخل الأجر وسنوات الخدمة</div>';return;}
+  if(w<=0||y<=0){$('#esResult').innerHTML='<div class="zk-verdict">Enter the wage and the years of service</div>';return;}
   const months=0.5*Math.min(y,5)+Math.max(0,y-5);
-  let eos=months*w, frac=1, note='إنهاء of صاحب العمل: المكافأة كاملة.';
+  let eos=months*w, frac=1, note='Termination by the employer: the full benefit.';
   if(resign){
-    if(y<2){frac=0;note='استقالة قبل سنتين: لا تستحق مكافأة (م٨٥).';}
-    else if(y<5){frac=1/3;note='استقالة of ٢ إلى ٥ سنوات: ثلث المكافأة.';}
-    else if(y<10){frac=2/3;note='استقالة of ٥ إلى ١٠ سنوات: ثلثا المكافأة.';}
-    else{frac=1;note='استقالة بعد ١٠ سنوات: المكافأة كاملة.';}
+    if(y<2){frac=0;note='Resignation before two years: no benefit is due (Article 85).';}
+    else if(y<5){frac=1/3;note='Resignation between 2 and 5 years: one third of the benefit.';}
+    else if(y<10){frac=2/3;note='Resignation between 5 and 10 years: two thirds of the benefit.';}
+    else{frac=1;note='Resignation after 10 years: the full benefit.';}
   }
   eos*=frac;
   const days=y>=5?30:21, daily=w/30, leavePay=days*daily;
   $('#esResult').innerHTML='<div class="res-box">'+
-    '<div class="res-line"><span>المكافأة الأساسية (نصف شهر × ٥ سنوات + شهر × ما بعدها)</span><b>'+fmt(months*w)+'</b></div>'+
-    '<div class="res-line"><span>مكافأة نهاية الخدمة المستحقة</span><b>'+fmt(eos)+'</b></div>'+
-    '<div class="res-line"><span>الإجازة السنوية المستحقة</span><b>'+arNum(days)+' يوم</b></div>'+
-    '<div class="res-line"><span>بدل الإجازة لسنة كاملة (إن لم تُمنح)</span><b>'+fmt(leavePay)+'</b></div></div>'+
-    '<p class="src-list" style="margin-top:8px">'+note+' الكسور of السنة تحسب بنسبتها. إن كان للموظف إجازات غير مستخدمة عن سنوات سابقة تُضاف لبدل الإجازة.</p>';
+    '<div class="res-line"><span>Basic benefit (half a month × 5 years + one month × the years after)</span><b>'+fmt(months*w)+'</b></div>'+
+    '<div class="res-line"><span>End-of-service benefit due</span><b>'+fmt(eos)+'</b></div>'+
+    '<div class="res-line"><span>Annual leave due</span><b>'+arNum(days)+' days</b></div>'+
+    '<div class="res-line"><span>Leave allowance for a full year (if not granted)</span><b>'+fmt(leavePay)+'</b></div></div>'+
+    '<p class="src-list" style="margin-top:8px">'+note+' Part years are counted in proportion. If the employee has unused leave from earlier years it is added to the leave allowance.</p>';
 };
 
-/* ---------- v2: تقويم المواعيد الضريبية ---------- */
+/* ---------- v2: tax dates calendar ---------- */
 const TAXCAL=[
  {id:'vat',t:'VAT return (quarterly)',d:'Last day of the month after the quarter ends',
   dates:y=>[y+'-01-31',y+'-04-30',y+'-07-31',y+'-10-31']},
@@ -895,7 +895,7 @@ function renderTaxCal(){
 }
 renderTaxCal();
 
-/* ---------- v2: فاتورة ضريبية + QR زاتكا ---------- */
+/* ---------- v2: tax invoice + ZATCA QR ---------- */
 function tlvBase64(parts){
   const enc=new TextEncoder();
   let bytes=[];
@@ -910,7 +910,7 @@ $('#inMake').onclick=()=>{
   const buyer=$('#inBuyer').value.trim(),desc=$('#inDesc').value.trim();
   const net=numVal('inNet');
   if(!seller||vatno.length!==15||net<=0){
-    $('#invOut').innerHTML='<div class="zk-verdict">أدخل اسم البائع ورقمًا ضريبيًا of ١٥ خانة ومبلغًا صحيحًا</div>';return;
+    $('#invOut').innerHTML='<div class="zk-verdict">Enter the seller name, a 15-digit tax number and a valid amount</div>';return;
   }
   const vat=+(net*0.15).toFixed(2), tot=+(net+vat).toFixed(2);
   const ts=new Date().toISOString().slice(0,19)+'Z';
@@ -918,29 +918,29 @@ $('#inMake').onclick=()=>{
   const dateStr=new Date().toLocaleDateString('en-GB');
   $('#invOut').innerHTML=
     '<div class="inv-paper" id="invPaper">'+
-    '<div class="inv-h">فاتورة ضريبية مبسطة</div>'+
-    '<div class="res-line"><span>البائع</span><b>'+seller+'</b></div>'+
-    '<div class="res-line"><span>الرقم الضريبي</span><b>'+arNum(vatno)+'</b></div>'+
-    '<div class="res-line"><span>التاريخ</span><b>'+arNum(dateStr)+'</b></div>'+
-    (buyer?'<div class="res-line"><span>العميل</span><b>'+buyer+'</b></div>':'')+
-    '<div class="res-line"><span>البيان</span><b>'+(desc||'—')+'</b></div>'+
-    '<div class="res-line"><span>المبلغ قبل الضريبة</span><b>'+fmt2(net)+'</b></div>'+
-    '<div class="res-line"><span>ض.ق.م ١٥%</span><b>'+fmt2(vat)+'</b></div>'+
-    '<div class="res-line" style="font-size:16px"><span>الإجمالي شامل الضريبة</span><b>'+fmt2(tot)+' ريال</b></div>'+
+    '<div class="inv-h">Simplified tax invoice</div>'+
+    '<div class="res-line"><span>Seller</span><b>'+seller+'</b></div>'+
+    '<div class="res-line"><span>Tax number</span><b>'+arNum(vatno)+'</b></div>'+
+    '<div class="res-line"><span>Date</span><b>'+arNum(dateStr)+'</b></div>'+
+    (buyer?'<div class="res-line"><span>Customer</span><b>'+buyer+'</b></div>':'')+
+    '<div class="res-line"><span>Description</span><b>'+(desc||'—')+'</b></div>'+
+    '<div class="res-line"><span>Amount before tax</span><b>'+fmt2(net)+'</b></div>'+
+    '<div class="res-line"><span>VAT 15%</span><b>'+fmt2(vat)+'</b></div>'+
+    '<div class="res-line" style="font-size:16px"><span>Total including tax</span><b>'+fmt2(tot)+' SAR</b></div>'+
     '<div id="invQr" style="margin:10px auto;display:table"></div>'+
     '</div>'+
     '<button class="btn ghost" id="invPrint" style="width:100%;margin-top:8px">🖨 Print or save PDF</button>'+
-    '<button class="btn ghost" id="invShare" style="width:100%;margin-top:6px">📤 مشاركة</button>';
+    '<button class="btn ghost" id="invShare" style="width:100%;margin-top:6px">📤 Share</button>';
   try{
     new QRCode($('#invQr'),{text:b64,width:140,height:140,correctLevel:QRCode.CorrectLevel.M});
   }catch(e){
-    $('#invQr').innerHTML='<p class="src-list">تعذر توليد QR</p>';
+    $('#invQr').innerHTML='<p class="src-list">Could not generate the QR code</p>';
   }
   $('#invPrint').onclick=()=>{document.body.classList.add('print-inv');window.print();setTimeout(()=>document.body.classList.remove('print-inv'),500);};
-  $('#invShare').onclick=()=>shareText('فاتورة ضريبية',seller+' — فاتورة بإجمالي '+fmt2(tot)+' ريال شامل ض.ق.م '+fmt2(vat)+' ريال. الرقم الضريبي: '+vatno);
+  $('#invShare').onclick=()=>shareText('Tax invoice',seller+' — an invoice totalling '+fmt2(tot)+' SAR including VAT of '+fmt2(vat)+' SAR. Tax number: '+vatno);
 };
 
-/* ---------- v2: قيد يومية سريع ---------- */
+/* ---------- v2: quick journal entry ---------- */
 const jeGet=()=>{try{return JSON.parse(LS.getItem('rafiq_journal')||'[]')}catch(e){return[]}};
 const jeSave=r=>LS.setItem('rafiq_journal',JSON.stringify(r));
 const clsOpts=TBCLS.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('');
@@ -955,8 +955,8 @@ function renderJe(){
     '<div style="display:flex;justify-content:space-between;align-items:center">'+
     '<div class="doc-t">'+arNum(j.date||'')+(j.note?' — '+j.note:'')+'</div>'+
     '<button class="doc-del" data-je="'+i+'">🗑</button></div>'+
-    '<div class="doc-s" style="margin-top:4px">من حـ/ <b>'+j.drName+'</b> ('+fmt2(j.amt)+')</div>'+
-    '<div class="doc-s" style="padding-right:18px">إلى حـ/ <b>'+j.crName+'</b> ('+fmt2(j.amt)+')</div>'+
+    '<div class="doc-s" style="margin-top:4px">Dr/ <b>'+j.drName+'</b> ('+fmt2(j.amt)+')</div>'+
+    '<div class="doc-s" style="padding-right:18px">Cr/ <b>'+j.crName+'</b> ('+fmt2(j.amt)+')</div>'+
     '</div>').join(''):'';
   $$('#jeList [data-je]').forEach(b=>b.onclick=()=>{
     const r2=jeGet();r2.splice(+b.dataset.je,1);jeSave(r2);renderJe();
@@ -964,7 +964,7 @@ function renderJe(){
 }
 $('#jeAdd').onclick=()=>{
   const dr=$('#jeDrName').value.trim(),cr=$('#jeCrName').value.trim(),amt=numVal('jeAmt');
-  if(!dr||!cr||amt<=0){alert('أدخل الحساب المدين والدائن والمبلغ');return;}
+  if(!dr||!cr||amt<=0){alert('Enter the debit account, the credit account and the amount');return;}
   const r=jeGet();
   r.push({id:Date.now(),date:$('#jeDate').value,drName:dr,crName:cr,drCls:$('#jeDrCls').value,crCls:$('#jeCrCls').value,amt,note:$('#jeNote').value.trim()});
   jeSave(r);
@@ -984,13 +984,13 @@ $('#jePost').onclick=()=>{
   tbSave(r);jeSave([]);
   renderJe();renderTb();renderLgAccs();
   $('#stmtWrap').style.display='none';
-  alert('رُحّلت '+arNum(j.length)+' قيدًا لميزان المراجعة ودفتر الأستاذ ✓');
+  alert('Posted '+arNum(j.length)+' entries to the trial balance and the ledger ✓');
 };
-$('#jeClear').onclick=()=>{if(confirm('مسح كل القيود المسجلة؟')){jeSave([]);renderJe();}};
+$('#jeClear').onclick=()=>{if(confirm('Clear all recorded entries?')){jeSave([]);renderJe();}};
 renderJe();
 renderDocAlerts();
 
-/* ---------- v3: دفتر الأستاذ وكشف الحساب ---------- */
+/* ---------- v3: ledger and account statement ---------- */
 const lgGet=()=>{try{return JSON.parse(LS.getItem('rafiq_ledger')||'[]')}catch(e){return[]}};
 const lgSave=r=>LS.setItem('rafiq_ledger',JSON.stringify(r));
 function renderLgAccs(){
@@ -1002,28 +1002,28 @@ $('#lgShow').onclick=()=>{
   if(!acc){$('#lgOut').innerHTML='';return;}
   const rows=lgGet().filter(e=>e.drName===acc||e.crName===acc).sort((a,b)=>(a.date||'')<(b.date||'')?-1:1);
   let bal=0;
-  $('#lgOut').innerHTML='<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr>'+
+  $('#lgOut').innerHTML='<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>Date</th><th>Description</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>'+
     rows.map(e=>{
       const dr=e.drName===acc?e.amt:0, cr=e.crName===acc?e.amt:0;
       bal+=dr-cr;
       return '<tr><td>'+arNum(e.date||'—')+'</td><td>'+(e.note||e.drName+' / '+e.crName)+'</td><td>'+(dr?fmt2(dr):'—')+'</td><td>'+(cr?fmt2(cr):'—')+'</td><td>'+fmt2(bal)+'</td></tr>';
     }).join('')+
-    '<tr class="tot"><td colspan="4">الرصيد الختامي '+(bal>=0?'(مدين)':'(دائن)')+'</td><td>'+fmt2(Math.abs(bal))+'</td></tr></table></div>'+
-    '<p class="src-list" style="margin-top:6px">الكشف of القيود المرحّلة عبر «قيد يومية سريع» فقط — الحسابات المدخلة يدويًا في الميزان لا تظهر هنا.</p>';
+    '<tr class="tot"><td colspan="4">Closing balance '+(bal>=0?'(debit)':'(credit)')+'</td><td>'+fmt2(Math.abs(bal))+'</td></tr></table></div>'+
+    '<p class="src-list" style="margin-top:6px">The statement covers entries posted through «Quick journal entry» only — accounts entered by hand in the trial balance do not appear here.</p>';
 };
 renderLgAccs();
 
-/* ---------- v3: الموازنة مقابل الفعلي ---------- */
+/* ---------- v3: budget versus actual ---------- */
 const bgGet=()=>{try{return JSON.parse(LS.getItem('rafiq_budget')||'{}')}catch(e){return{}}};
 const bgSave=o=>LS.setItem('rafiq_budget',JSON.stringify(o));
 function stmtBg(s){
   const a=s.a,bg=bgGet();
   const items=[
     ['rev','Revenue',s.rev],['cogs','Cost of sales',a.cogs],
-    ['exp','المصروفات التشغيلية',a.exp],['otherexp','Other expenses',a.otherexp],
-    ['ni','صافي الدخل',s.ni]
+    ['exp','Operating expenses',a.exp],['otherexp','Other expenses',a.otherexp],
+    ['ni','Net income',s.ni]
   ];
-  let h='<table class="tbl"><tr><th>البند</th><th>الفعلي</th><th>الموازنة</th><th>الانحراف</th></tr>';
+  let h='<table class="tbl"><tr><th>Line</th><th>Actual</th><th>Budget</th><th>Variance</th></tr>';
   items.forEach(([k,lbl,act])=>{
     const b=+bg[k]||0, dev=act-b;
     const fav=k==='rev'||k==='ni'?dev>=0:dev<=0;
@@ -1031,7 +1031,7 @@ function stmtBg(s){
       '<td><input type="number" inputmode="decimal" data-bg="'+k+'" value="'+(bg[k]||'')+'" placeholder="0" style="width:90px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit"></td>'+
       '<td style="color:'+(b?(fav?'var(--ok)':'var(--bad)'):'var(--ink-dim)')+'">'+(b?(dev>=0?'+':'−')+fmt2(Math.abs(dev)):'—')+'</td></tr>';
   });
-  h+='</table><p class="src-list" style="margin-top:8px">أدخل مبالغ الموازنة التقديرية وتُحفظ تلقائيًا — الانحراف أخضر إن كان في صالح المنشأة وأحمر إن كان ضدها.</p>';
+  h+='</table><p class="src-list" style="margin-top:8px">Enter the budget amounts and they are saved automatically — a favourable variance shows in green and an unfavourable one in red.</p>';
   return h;
 }
 $('#stmtBody').addEventListener('change',e=>{
@@ -1041,7 +1041,7 @@ $('#stmtBody').addEventListener('change',e=>{
   }
 });
 
-/* ---------- v3: زكاة المنشأة ---------- */
+/* ---------- v3: entity zakat ---------- */
 function zkFillFromTb(){
   const s=buildStmts();
   $('#zkEq').value=Math.round(s.a.capital+s.a.retained-s.a.draw);
@@ -1053,23 +1053,23 @@ $('#zkCalc').onclick=()=>{
   const base=numVal('zkEq')+numVal('zkNi')+numVal('zkLoan')-numVal('zkFa');
   const r2=x=>Math.round(x*100)/100;
   $('#zkResult').innerHTML='<div class="res-box">'+
-    '<div class="res-line"><span>الوعاء الزكوي المبسط</span><b>'+fmt(Math.max(0,base))+'</b></div>'+
-    '<div class="res-line"><span>الزكاة ٢٫٥% (سنة هجرية)</span><b>'+fmt(r2(Math.max(0,base)*0.025))+'</b></div>'+
-    '<div class="res-line"><span>ما يعادلها لسنة ميلادية (٢٫٥٧٧%)</span><b>'+fmt(r2(Math.max(0,base)*0.02577))+'</b></div></div>'+
-    (base<0?'<p class="src-list" style="color:var(--warn);margin-top:6px">الوعاء سالب — لا زكاة على هذا التقدير المبسط.</p>':'');
+    '<div class="res-line"><span>Simplified zakat base</span><b>'+fmt(Math.max(0,base))+'</b></div>'+
+    '<div class="res-line"><span>Zakat 2.5% (Hijri year)</span><b>'+fmt(r2(Math.max(0,base)*0.025))+'</b></div>'+
+    '<div class="res-line"><span>Equivalent for a Gregorian year (2.577%)</span><b>'+fmt(r2(Math.max(0,base)*0.02577))+'</b></div></div>'+
+    (base<0?'<p class="src-list" style="color:var(--warn);margin-top:6px">The base is negative — no zakat is due on this simplified estimate.</p>':'');
 };
 document.querySelector('[data-c=zkt]').addEventListener('click',()=>{if(tbGet().length)zkFillFromTb();});
 
-/* ---------- v3: نقطة التعادل والتسعير ---------- */
+/* ---------- v3: break-even and pricing ---------- */
 $('#beCalc').onclick=()=>{
   const F=numVal('beFix'),V=numVal('beVar'),P=numVal('bePrice'),T=numVal('beTarget');
-  if(P<=V||F<=0){$('#beResult').innerHTML='<div class="zk-verdict">أدخل تكاليف صحيحة، وسعرًا أكبر of التكلفة المتغيرة</div>';return;}
+  if(P<=V||F<=0){$('#beResult').innerHTML='<div class="zk-verdict">Enter valid costs, and a price above the variable cost</div>';return;}
   const cm=P-V, be=F/cm, beAmt=be*P;
   let h='<div class="res-box">'+
-    '<div class="res-line"><span>هامش المساهمة للوحدة</span><b>'+fmt2(cm)+' ريال</b></div>'+
-    '<div class="res-line"><span>نقطة التعادل (وحدة)</span><b>'+arNum(Math.ceil(be))+' وحدة</b></div>'+
-    '<div class="res-line"><span>نقطة التعادل (مبيعات)</span><b>'+fmt(beAmt)+'</b></div>';
-  if(T>0)h+='<div class="res-line"><span>لتحقيق ربح '+fmt(T)+'</span><b>'+arNum(Math.ceil((F+T)/cm))+' وحدة</b></div>';
+    '<div class="res-line"><span>Contribution margin per unit</span><b>'+fmt2(cm)+' SAR</b></div>'+
+    '<div class="res-line"><span>Break-even (units)</span><b>'+arNum(Math.ceil(be))+' units</b></div>'+
+    '<div class="res-line"><span>Break-even (sales)</span><b>'+fmt(beAmt)+'</b></div>';
+  if(T>0)h+='<div class="res-line"><span>To earn a profit of '+fmt(T)+'</span><b>'+arNum(Math.ceil((F+T)/cm))+' units</b></div>';
   h+='</div>';
   $('#beResult').innerHTML=h;
 };
@@ -1077,23 +1077,23 @@ let prM='mk';
 $$('#calc-be .seg-b').forEach(b=>b.onclick=()=>{
   prM=b.dataset.t;
   $$('#calc-be .seg-b').forEach(x=>x.classList.toggle('active',x===b));
-  $('#prPctLbl').textContent=prM==='mk'?'Mark-up percentage on cost %':'هامش الربح of السعر %';
+  $('#prPctLbl').textContent=prM==='mk'?'Mark-up percentage on cost %':'Profit margin on price %';
 });
 $('#prCalc2').onclick=()=>{
   const c=numVal('prCost'),p=numVal('prPct')/100;
-  if(c<=0||p<=0){$('#prResult').innerHTML='<div class="zk-verdict">أدخل التكلفة والنسبة</div>';return;}
-  if(prM==='mg'&&p>=1){$('#prResult').innerHTML='<div class="zk-verdict">الهامش يجب أن يكون أقل of ١٠٠%</div>';return;}
+  if(c<=0||p<=0){$('#prResult').innerHTML='<div class="zk-verdict">Enter the cost and the percentage</div>';return;}
+  if(prM==='mg'&&p>=1){$('#prResult').innerHTML='<div class="zk-verdict">The margin must be below 100%</div>';return;}
   const price=prM==='mk'?c*(1+p):c/(1-p);
   $('#prResult').innerHTML='<div class="res-box">'+
-    '<div class="res-line"><span>سعر البيع المقترح</span><b>'+fmt2(price)+' ريال</b></div>'+
-    '<div class="res-line"><span>ربح الوحدة</span><b>'+fmt2(price-c)+' ريال</b></div>'+
-    '<div class="res-line"><span>هامش الربح of السعر</span><b>'+arNum(((price-c)/price*100).toFixed(1))+'%</b></div></div>';
+    '<div class="res-line"><span>Suggested selling price</span><b>'+fmt2(price)+' SAR</b></div>'+
+    '<div class="res-line"><span>Profit per unit</span><b>'+fmt2(price-c)+' SAR</b></div>'+
+    '<div class="res-line"><span>Profit margin on price</span><b>'+arNum(((price-c)/price*100).toFixed(1))+'%</b></div></div>';
 };
 
-/* ---------- v3: قرض وجدول سداد ---------- */
+/* ---------- v3: loan and repayment schedule ---------- */
 $('#lnCalc').onclick=()=>{
   const P=numVal('lnP'),r=numVal('lnR')/100/12,n=numVal('lnN');
-  if(P<=0||n<=0){$('#lnResult').innerHTML='<div class="zk-verdict">أدخل مبلغ القرض والمدة</div>';return;}
+  if(P<=0||n<=0){$('#lnResult').innerHTML='<div class="zk-verdict">Enter the loan amount and the term</div>';return;}
   const pmt=r>0?P*r/(1-Math.pow(1+r,-n)):P/n;
   let bal=P,totInt=0,rows='';
   for(let i=1;i<=n;i++){
@@ -1101,14 +1101,14 @@ $('#lnCalc').onclick=()=>{
     if(i<=60)rows+='<tr><td>'+arNum(i)+'</td><td>'+fmt2(pmt)+'</td><td>'+fmt2(int)+'</td><td>'+fmt2(pr)+'</td><td>'+fmt2(Math.max(0,bal))+'</td></tr>';
   }
   $('#lnResult').innerHTML='<div class="res-box">'+
-    '<div class="res-line"><span>القسط الشهري</span><b>'+fmt2(pmt)+' ريال</b></div>'+
-    '<div class="res-line"><span>إجمالي الفوائد طوال المدة</span><b>'+fmt2(totInt)+' ريال</b></div>'+
-    '<div class="res-line"><span>إجمالي المسدد</span><b>'+fmt2(pmt*n)+' ريال</b></div></div>'+
-    '<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>الشهر</th><th>القسط</th><th>الفائدة</th><th>الأصل</th><th>الرصيد</th></tr>'+rows+'</table></div>'+
-    (n>60?'<p class="src-list" style="margin-top:6px">يعرض الجدول أول ٦٠ شهرًا.</p>':'');
+    '<div class="res-line"><span>Monthly instalment</span><b>'+fmt2(pmt)+' SAR</b></div>'+
+    '<div class="res-line"><span>Total interest over the term</span><b>'+fmt2(totInt)+' SAR</b></div>'+
+    '<div class="res-line"><span>Total repaid</span><b>'+fmt2(pmt*n)+' SAR</b></div></div>'+
+    '<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>Month</th><th>Instalment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr>'+rows+'</table></div>'+
+    (n>60?'<p class="src-list" style="margin-top:6px">The table shows the first 60 months.</p>':'');
 };
 
-/* ---------- v3: العملاء والموردون وأعمار الذمم ---------- */
+/* ---------- v3: customers, suppliers and receivables ageing ---------- */
 const cuGet=()=>{try{return JSON.parse(LS.getItem('rafiq_parties')||'[]')}catch(e){return[]}};
 const cuSave=r=>LS.setItem('rafiq_parties',JSON.stringify(r));
 const ciGet=()=>{try{return JSON.parse(LS.getItem('rafiq_inv')||'[]')}catch(e){return[]}};
@@ -1141,15 +1141,15 @@ function renderCu(){
     const b=agingOf(p.id), tot=b.reduce((t,x)=>t+x,0);
     return '<div class="card doc-card">'+
       '<div class="doc-info"><div class="doc-t">'+p.name+'</div>'+
-      '<div class="doc-s">'+(p.phone?arNum(p.phone)+' • ':'')+'غير مسدد: '+fmt2(tot)+'</div>'+
-      (tot>0?'<div class="doc-s">أعمار الذمم — ٠–٣٠ يوم: '+fmt2(b[0])+' | ٣١–٦٠: '+fmt2(b[1])+' | ٦١–٩٠: '+fmt2(b[2])+' | +٩٠: <b style="color:var(--bad)">'+fmt2(b[3])+'</b></div>':'')+
+      '<div class="doc-s">'+(p.phone?arNum(p.phone)+' • ':'')+'Unpaid: '+fmt2(tot)+'</div>'+
+      (tot>0?'<div class="doc-s">Ageing — 0–30 days: '+fmt2(b[0])+' | 31–60: '+fmt2(b[1])+' | 61–90: '+fmt2(b[2])+' | 90+: <b style="color:var(--bad)">'+fmt2(b[3])+'</b></div>':'')+
       '</div>'+
       '<div style="display:flex;flex-direction:column;gap:4px">'+
-      '<button class="btn ghost" data-cusel="'+p.id+'" style="white-space:nowrap">فواتير</button>'+
+      '<button class="btn ghost" data-cusel="'+p.id+'" style="white-space:nowrap">Invoices</button>'+
       '<button class="doc-del" data-cudel="'+p.id+'">🗑</button></div></div>';
   }).join(''):'<p class="src-list">No '+(cuType==='cust'?'Customers':'Suppliers')+' yet. Add the first name above.</p>';
   $$('#cuList [data-cudel]').forEach(b=>b.onclick=()=>{
-    if(!confirm('حذف الطرف وكل فواتيره؟'))return;
+    if(!confirm('Delete this party and all of its invoices?'))return;
     const id=+b.dataset.cudel;
     cuSave(cuGet().filter(x=>x.id!==id));
     ciSave(ciGet().filter(x=>x.partyId!==id));
@@ -1158,7 +1158,7 @@ function renderCu(){
   $$('#cuList [data-cusel]').forEach(b=>b.onclick=()=>{
     cuSel=+b.dataset.cusel;
     const p=cuGet().find(x=>x.id===cuSel);
-    $('#cuInvTitle').textContent='فواتير: '+p.name;
+    $('#cuInvTitle').textContent='Invoices: '+p.name;
     $('#cuInvCard').style.display='';
     $('#ciDate').value=new Date().toISOString().slice(0,10);
     renderCi();
@@ -1166,12 +1166,12 @@ function renderCu(){
 }
 function renderCi(){
   const list=ciGet().filter(i=>i.partyId===cuSel).sort((a,b)=>(a.due||'')<(b.due||'')?-1:1);
-  $('#ciList').innerHTML=list.length?'<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>رقم</th><th>المبلغ</th><th>الاستحقاق</th><th>الحالة</th><th></th></tr>'+
+  $('#ciList').innerHTML=list.length?'<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>No.</th><th>Amount</th><th>Due</th><th>Status</th><th></th></tr>'+
     list.map(i=>{
       const d=daysLeft(i.due);
-      const st=i.paid?'<span class="doc-chip ok">مسددة</span>':d<0?'<span class="doc-chip bad">متأخرة '+arNum(-d)+' days left</span>':'<span class="doc-chip warn">'+arNum(d)+' days left</span>';
+      const st=i.paid?'<span class="doc-chip ok">Paid</span>':d<0?'<span class="doc-chip bad">Overdue by '+arNum(-d)+' days</span>':'<span class="doc-chip warn">'+arNum(d)+' days left</span>';
       return '<tr><td>'+(i.num||'—')+'</td><td>'+fmt2(i.amt)+'</td><td>'+arNum(i.due||'—')+'</td><td>'+st+'</td>'+
-        '<td>'+(i.paid?'':'<button class="btn ghost" data-cipay="'+i.id+'" style="padding:4px 10px;font-size:12px">سداد</button>')+
+        '<td>'+(i.paid?'':'<button class="btn ghost" data-cipay="'+i.id+'" style="padding:4px 10px;font-size:12px">Pay</button>')+
         '<button class="tb-row-del" data-cidel="'+i.id+'">✕</button></td></tr>';
     }).join('')+'</table></div>':'<p class="src-list">لا فواتير بعد.</p>';
   $$('#ciList [data-cipay]').forEach(b=>b.onclick=()=>{

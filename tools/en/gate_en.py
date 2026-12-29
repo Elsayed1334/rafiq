@@ -11,7 +11,11 @@ import re, sys, os
 
 ALLOW = ['إتقان', 'رفيق', 'العربية']  # proper nouns + the footer link back to Arabic (parent's instruction)
 # Arabic-language machinery, not UI copy: the search normaliser and stopword list
-MACHINERY = ['var STOP', 'replace(/[أإآ]/g', 'u064B-u0652']
+MACHINERY = ['var STOP', 'replace(/[أإآ]/g', 'u064B-u0652',
+             # Arabic-Indic digit glyphs: the AR-mode number formatter keeps them
+             '٠١٢٣٤٥٦٧٨٩',
+             # the Arabic comma accepted as an input separator, only inside these two regexes
+             'split(/[,،', '[×x*,،']
 FILES = ['en/index.html', 'app.en.js', 'ask.en.js']
 AR = re.compile(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]')
 # Inert in the English UI: HTML comments and the data-ar source attributes
