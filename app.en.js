@@ -1215,7 +1215,7 @@ const TPLS={
  prs:{t:'Payroll',fields:[]},
  recv:{t:'Receipt voucher',fields:[['tpFrom','استلمنا of السيد/السادة'],['tpAmt','المبلغ (ريال)','num'],['tpFor','وذلك عن'],['tpDate','Date','date'],['tpMethod','طريقة القبض (نقدًا/تحويل)']]},
  payv:{t:'Payment voucher',fields:[['tpFrom','صرفنا إلى السيد/السادة'],['tpAmt','المبلغ (ريال)','num'],['tpFor','وذلك عن'],['tpDate','Date','date'],['tpMethod','طريقة الصرف (نقدًا/تحويل)']]},
- remind:{t:'خطاب تذكير بسداد',fields:[['tpTo','إلى السادة'],['tpNum','رقم الفاتورة'],['tpAmt','المبلغ المستحق (ريال)','num'],['tpDue','تاريخ الاستحقاق','date'],['tpDate','تاريخ الخطاب','date']]}
+ remind:{t:'Payment reminder letter',fields:[['tpTo','إلى السادة'],['tpNum','رقم الفاتورة'],['tpAmt','المبلغ المستحق (ريال)','num'],['tpDue','تاريخ الاستحقاق','date'],['tpDate','تاريخ الخطاب','date']]}
 };
 let tpType='quote';
 const tpVals={};
@@ -2035,7 +2035,7 @@ addReportBar('bcResult','calc-bc','تجميع الأعمال IFRS 3',()=>$('#bcR
 $('#i8Calc').onclick=()=>{
   const kind=$('#i8Kind').value,eff=numVal('i8Eff'),tax=numVal('i8Tax')/100,re=numVal('i8RE');
   const afterTax=eff*(1-tax);
-  const kname={policy:'تغيير سياسة محاسبية',error:'تصحيح خطأ في فترة سابقة',est:'تغيير تقدير محاسبي'}[kind];
+  const kname={policy:'Change in accounting policy',error:'Correction of a prior-period error',est:'Change in accounting estimate'}[kind];
   let h='';
   if(kind==='est'){
     h='<div class="res-box" style="margin-top:8px"><div class="res-line"><span>المعالجة</span><b>بأثر مستقبلي — لا تعديل للأرباح المبقاة الافتتاحية</b></div></div>'+
@@ -2197,15 +2197,15 @@ $('#raCalc').onclick=()=>{
   const prv={cash:g('raCash2'),ca:g('raCa2'),st:g('raSt2'),cl:g('raCl2'),ta:g('raTa2'),tl:g('raTl2'),eq:g('raEq2'),np:g('raNp2'),sl:g('raSl2')};
   if(!cur.cl&&!cur.ta){$('#raResult').innerHTML='<div class="zk-verdict">أدخل أرقام الفترة الحالية على الأقل</div>';return;}
   const ratios=[
-    {n:'نسبة التداول (الأصول المتداولة ÷ الالتزامات المتداولة)',f:v=>v.cl>0?v.ca/v.cl:null,unit:' times',j:v=>v>=2?'سيولة مريحة':v>=1?'مقبولة لكنها تحتاج متابعة':'أقل of 1 — ضغط سيولة محتمل'},
-    {n:'النسبة السريعة ((المتداولة − المخزون) ÷ المتداولة الالتزامات)',f:v=>v.cl>0?(v.ca-v.st)/v.cl:null,unit:' times',j:v=>v>=1?'تغطية فورية جيدة دون بيع المخزون':'أقل of 1 — تعتمد على بيع المخزون للسداد'},
+    {n:'Current ratio (current assets ÷ current liabilities)',f:v=>v.cl>0?v.ca/v.cl:null,unit:' times',j:v=>v>=2?'سيولة مريحة':v>=1?'مقبولة لكنها تحتاج متابعة':'أقل of 1 — ضغط سيولة محتمل'},
+    {n:'Quick ratio ((current assets − inventory) ÷ current liabilities)',f:v=>v.cl>0?(v.ca-v.st)/v.cl:null,unit:' times',j:v=>v>=1?'تغطية فورية جيدة دون بيع المخزون':'أقل of 1 — تعتمد على بيع المخزون للسداد'},
     {n:'Cash ratio',f:v=>v.cl>0?v.cash/v.cl:null,unit:' times',j:v=>v>=0.2?'مركز نقدي متحفظ':'نقدية محدودة مقابل الالتزامات الجارية'},
-    {n:'المديونية (إجمالي الالتزامات ÷ إجمالي الأصول)',f:v=>v.ta>0?v.tl/v.ta*100:null,unit:'%',j:v=>v<=50?'مستوى تمويل بالدين متحفظ':v<=70?'متوسط — راقب خدمة الدين':'مرتفع — مخاطر مالية أعلى'},
-    {n:'الرافعة (الالتزامات ÷ حقوق الملكية)',f:v=>v.eq>0?v.tl/v.eq:null,unit:' times',j:v=>v<=1?'اعتماد أكبر على التمويل الذاتي':v<=2?'متوازنة':'مرتفعة — حساسية للفوائد والتعثر'},
+    {n:'Debt ratio (total liabilities ÷ total assets)',f:v=>v.ta>0?v.tl/v.ta*100:null,unit:'%',j:v=>v<=50?'مستوى تمويل بالدين متحفظ':v<=70?'متوسط — راقب خدمة الدين':'مرتفع — مخاطر مالية أعلى'},
+    {n:'Leverage (liabilities ÷ equity)',f:v=>v.eq>0?v.tl/v.eq:null,unit:' times',j:v=>v<=1?'اعتماد أكبر على التمويل الذاتي':v<=2?'متوازنة':'مرتفعة — حساسية للفوائد والتعثر'},
     {n:'Return on assets (ROA)',f:v=>v.ta>0?v.np/v.ta*100:null,unit:'%',j:v=>v>=10?'كفاءة قوية في توظيف الأصول':v>=5?'متوسطة':'ضعيفة — راجع الربحية واستغلال الأصول'},
     {n:'Return on equity (ROE)',f:v=>v.eq>0?v.np/v.eq*100:null,unit:'%',j:v=>v>=15?'عائد جذاب للملاك':v>=8?'مقبول':'منخفض — دون عوائد بديلة غالبًا'},
     {n:'Net profit margin',f:v=>v.sl>0?v.np/v.sl*100:null,unit:'%',j:v=>v>=10?'هامش صحي':v>=3?'هامش ضيق يحتاج ضبط تكاليف':'هامش حرج أو خسارة'},
-    {n:'دوران الأصول (المبيعات ÷ إجمالي الأصول)',f:v=>v.ta>0?v.sl/v.ta:null,unit:' times',j:v=>v>=1?'استغلال جيد للأصول':'أقل of 1 — أصول أكبر of مبيعاتها المولدة'}
+    {n:'Asset turnover (sales ÷ total assets)',f:v=>v.ta>0?v.sl/v.ta:null,unit:' times',j:v=>v>=1?'استغلال جيد للأصول':'أقل of 1 — أصول أكبر of مبيعاتها المولدة'}
   ];
   let rows='';
   ratios.forEach(r=>{
@@ -2512,7 +2512,7 @@ const TASKS_KEY='rafiq_tasks';
 function taskGet(){try{return JSON.parse(localStorage.getItem(coKey(TASKS_KEY))||'[]')}catch(e){return[]}}
 function taskSave(r){localStorage.setItem(coKey(TASKS_KEY),JSON.stringify(r))}
 const TASK_PRI={high:['عالية','bad'],med:['متوسطة','warn'],low:['منخفضة','ok']};
-const TASK_REC={m:'شهريًا',y:'سنويًا'};
+const TASK_REC={m:'monthly',y:'yearly'};
 const TASK_SUG=[
   ['the VAT return and paying it','m','high'],
   ['the payroll run and paying salaries','m','high'],
