@@ -1173,7 +1173,7 @@ function renderCi(){
       return '<tr><td>'+(i.num||'—')+'</td><td>'+fmt2(i.amt)+'</td><td>'+arNum(i.due||'—')+'</td><td>'+st+'</td>'+
         '<td>'+(i.paid?'':'<button class="btn ghost" data-cipay="'+i.id+'" style="padding:4px 10px;font-size:12px">Pay</button>')+
         '<button class="tb-row-del" data-cidel="'+i.id+'">✕</button></td></tr>';
-    }).join('')+'</table></div>':'<p class="src-list">لا فواتير بعد.</p>';
+    }).join('')+'</table></div>':'<p class="src-list">No invoices yet.</p>';
   $$('#ciList [data-cipay]').forEach(b=>b.onclick=()=>{
     const r=ciGet();const i=r.find(x=>x.id===+b.dataset.cipay);
     if(i){i.paid=true;ciSave(r);renderCi();renderCu();}
@@ -1185,7 +1185,7 @@ function renderCi(){
 $('#ciAdd').onclick=()=>{
   if(!cuSel)return;
   const amt=numVal('ciAmt');
-  if(amt<=0||!$('#ciDue').value){alert('أدخل المبلغ وتاريخ الاستحقاق');return;}
+  if(amt<=0||!$('#ciDue').value){alert('Enter the amount and the due date');return;}
   const r=ciGet();
   r.push({id:Date.now(),partyId:cuSel,num:$('#ciNum').value.trim(),amt,date:$('#ciDate').value,due:$('#ciDue').value,paid:false});
   ciSave(r);
@@ -1194,16 +1194,16 @@ $('#ciAdd').onclick=()=>{
 };
 renderCu();
 
-/* ---------- v3: القوالب الجاهزة وبيانات المنشأة ---------- */
+/* ---------- v3: ready-made templates and entity details ---------- */
 const coGet=()=>{try{return JSON.parse(LS.getItem('rafiq_company')||'{}')}catch(e){return{}}};
 const coSave=o=>LS.setItem('rafiq_company',JSON.stringify(o));
 (function(){const c=coGet();['coName','coVat','coCr','coAddr'].forEach(id=>{$('#'+id).value=c[id]||'';});if(c.coLogo)$('#coLogoPrev').innerHTML='<img src="'+c.coLogo+'" style="max-height:56px;border-radius:8px">';})();
 $('#coSave').onclick=()=>{
   const c=coGet();['coName','coVat','coCr','coAddr'].forEach(id=>c[id]=$('#'+id).value.trim());
-  const done=()=>{coSave(c);$('#coSave').textContent='تم الحفظ ✓';setTimeout(()=>$('#coSave').textContent='Save the details',1500);};
+  const done=()=>{coSave(c);$('#coSave').textContent='Saved ✓';setTimeout(()=>$('#coSave').textContent='Save the details',1500);};
   const f=$('#coLogo').files[0];
   if(f){
-    if(f.size>500000){alert('حجم الشعار أكبر of ٥٠٠ كيلوبايت — صغّر الصورة وحاول مرة أخرى');return;}
+    if(f.size>500000){alert('The logo is larger than 500 KB — resize the image and try again');return;}
     const rd=new FileReader();
     rd.onload=()=>{c.coLogo=rd.result;$('#coLogoPrev').innerHTML='<img src="'+c.coLogo+'" style="max-height:56px;border-radius:8px">';done();};
     rd.readAsDataURL(f);
@@ -1211,11 +1211,11 @@ $('#coSave').onclick=()=>{
 };
 const TPLS={
  quote:{t:'Quotation',fields:[['tpNum','Quotation number'],['tpTo','To (customer)'],['tpToVat','Customer tax number'],['tpToAddr','Customer address'],['tpDate','Date','date'],['tpItems','Items: each item as description x quantity x price on one line','area'],['tpDisc','Discount before tax (SAR)','num'],['tpNote','Terms and notes','area']]},
- inv2:{t:'Invoice',fields:[['tpNum','رقم الفاتورة'],['tpDate','Date','date'],['tpTime','وقت الإصدار','time'],['tpTo','فاتورة إلى (العميل)'],['tpToVat','Customer tax number'],['tpToAddr','Customer address'],['tpItems','Items: each item as description x quantity x price on one line','area'],['tpDisc','Discount before tax (SAR)','num'],['tpNote','ملاحظات','area']]},
+ inv2:{t:'Invoice',fields:[['tpNum','Invoice number'],['tpDate','Date','date'],['tpTime','Issue time','time'],['tpTo','Invoice to (customer)'],['tpToVat','Customer tax number'],['tpToAddr','Customer address'],['tpDesc','Description'],['tpQty','Quantity','num'],['tpPrice','Unit price','num'],['tpDisc','Discount','num'],['tpNote','Notes']]},
  prs:{t:'Payroll',fields:[]},
- recv:{t:'Receipt voucher',fields:[['tpFrom','استلمنا of السيد/السادة'],['tpAmt','المبلغ (ريال)','num'],['tpFor','وذلك عن'],['tpDate','Date','date'],['tpMethod','طريقة القبض (نقدًا/تحويل)']]},
- payv:{t:'Payment voucher',fields:[['tpFrom','صرفنا إلى السيد/السادة'],['tpAmt','المبلغ (ريال)','num'],['tpFor','وذلك عن'],['tpDate','Date','date'],['tpMethod','طريقة الصرف (نقدًا/تحويل)']]},
- remind:{t:'Payment reminder letter',fields:[['tpTo','إلى السادة'],['tpNum','رقم الفاتورة'],['tpAmt','المبلغ المستحق (ريال)','num'],['tpDue','تاريخ الاستحقاق','date'],['tpDate','تاريخ الخطاب','date']]}
+ recv:{t:'Receipt voucher',fields:[['tpFrom','Received from'],['tpAmt','Amount (SAR)','num'],['tpFor','Being'],['tpDate','Date','date'],['tpMethod','Payment method'],['tpNote','Notes']]},
+ payv:{t:'Payment voucher',fields:[['tpFrom','Paid to'],['tpAmt','Amount (SAR)','num'],['tpFor','Being'],['tpDate','Date','date'],['tpMethod','Payment method'],['tpNote','Notes']]},
+ remind:{t:'Payment reminder letter',fields:[['tpTo','To'],['tpNum','Invoice number'],['tpAmt','Amount due (SAR)','num'],['tpDue','Due date','date'],['tpDate','Letter date','date']]},
 };
 let tpType='quote';
 const tpVals={};
@@ -1238,7 +1238,7 @@ function coHeader(){
   return (c.coLogo?'<div style="text-align:center;margin-bottom:6px"><img src="'+c.coLogo+'" alt="" style="max-height:64px;max-width:180px;border-radius:8px"></div>':'')+
     '<div class="inv-h">'+(c.coName||'Business name')+'</div>'+
     '<div style="text-align:center;font-size:12px;color:var(--ink-dim);margin-bottom:10px">'+
-    [(c.coCr?'س.ت: '+arNum(c.coCr):''),(c.coVat?'ر.ض: '+arNum(c.coVat):''),(c.coAddr||'')].filter(Boolean).join(' • ')+'</div>';
+     [(c.coCr?'C.R. '+arNum(c.coCr):''),(c.coVat?'VAT no. '+arNum(c.coVat):''),(c.coAddr||'')].filter(Boolean).join(' • ')+'</div>';
 }
 $('#tpMake').onclick=()=>{
   const v=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
@@ -1254,67 +1254,67 @@ $('#tpMake').onclick=()=>{
     const disc=Math.min(numVal('tpDisc')||0,sub);
     const net=sub-disc;
     const vat=net*0.15;
-    return '<table class="tbl"><tr><th>م</th><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>'+rows+
-      '<tr><td colspan="4">الإجمالي قبل الضريبة</td><td>'+fmt2(sub)+'</td></tr>'+
-      (disc>0?'<tr><td colspan="4">الخصم</td><td>− '+fmt2(disc)+'</td></tr><tr><td colspan="4">الصافي بعد الخصم</td><td>'+fmt2(net)+'</td></tr>':'')+
-      '<tr><td colspan="4">ض.ق.م ١٥%</td><td>'+fmt2(vat)+'</td></tr>'+
-      '<tr class="tot"><td colspan="4">الإجمالي شامل الضريبة</td><td>'+fmt2(net+vat)+' ريال</td></tr></table>';
+     return '<table class="tbl"><tr><th>#</th><th>Description</th><th>Qty</th><th>Price</th><th>Total</th></tr>'+rows+
+       '<tr><td colspan="4">Total before tax</td><td>'+fmt2(sub)+'</td></tr>'+
+       (disc>0?'<tr><td colspan="4">Discount</td><td>− '+fmt2(disc)+'</td></tr><tr><td colspan="4">Net after discount</td><td>'+fmt2(net)+'</td></tr>':'')+
+       '<tr><td colspan="4">VAT 15%</td><td>'+fmt2(vat)+'</td></tr>'+
+       '<tr class="tot"><td colspan="4">Total including tax</td><td>'+fmt2(net+vat)+' SAR</td></tr></table>';
   };
   const invDoc=(title,numLbl)=>{
     return '<div class="inv-h">'+title+'</div>'+
       '<div class="res-line"><span>'+numLbl+'</span><b>'+esc(v('tpNum')||'—')+'</b></div>'+
-      '<div class="res-line"><span>التاريخ</span><b>'+arNum(v('tpDate'))+'</b></div>'+
-      (v('tpTime')?'<div class="res-line"><span>وقت الإصدار</span><b>'+arNum(v('tpTime'))+'</b></div>':'')+
-      '<div class="res-line"><span>العميل</span><b>'+esc(v('tpTo'))+'</b></div>'+
-      (v('tpToVat')?'<div class="res-line"><span>الرقم الضريبي للعميل</span><b>'+arNum(v('tpToVat'))+'</b></div>':'')+
-      (v('tpToAddr')?'<div class="res-line"><span>عنوان العميل</span><b>'+esc(v('tpToAddr'))+'</b></div>':'')+
+       '<div class="res-line"><span>Date</span><b>'+arNum(v('tpDate'))+'</b></div>'+
+       (v('tpTime')?'<div class="res-line"><span>Issue time</span><b>'+arNum(v('tpTime'))+'</b></div>':'')+
+       '<div class="res-line"><span>Customer</span><b>'+esc(v('tpTo'))+'</b></div>'+
+       (v('tpToVat')?'<div class="res-line"><span>Customer tax number</span><b>'+arNum(v('tpToVat'))+'</b></div>':'')+
+       (v('tpToAddr')?'<div class="res-line"><span>Customer address</span><b>'+esc(v('tpToAddr'))+'</b></div>':'')+
       itemsTable()+
       (v('tpNote')?'<p class="src-list" style="margin-top:8px">'+esc(v('tpNote')).replace(/\n/g,'<br>')+'</p>':'');
   };
   let h='';
   if(tpType==='inv2'){
-    h=invDoc('فاتورة ضريبية','رقم الفاتورة')+
-      '<p class="src-list" style="margin-top:8px;text-align:center">فاتورة ضريبية وفق متطلبات هيئة الزكاة والضريبة والجمارك</p>';
+     h=invDoc('Tax invoice','Invoice number')+
+       '<p class="src-list" style="margin-top:8px;text-align:center">A tax invoice meeting the requirements of the Zakat, Tax and Customs Authority</p>';
   }else if(tpType==='prs'){
     const rows=prGet();
-    if(!rows.length){h='<p class="src-list">لا موظفون في مسير الرواتب — أضفهم of حاسبة الرواتب في تبويب الحاسبات أولًا.</p>';}
+     if(!rows.length){h='<p class="src-list">No employees in the payroll run — add them in the payroll calculator under the calculators tab first.</p>';}
     else{
       let tG=0,tE=0,tD=0,tN=0;
-      h='<div class="inv-h">مسير رواتب شهر: '+arNum(new Date().toISOString().slice(0,7))+'</div>'+
-        '<table class="tbl"><tr><th>الموظف</th><th>الإجمالي</th><th>التأمينات</th><th>خصومات</th><th>الصافي</th></tr>'+
+       h='<div class="inv-h">Payroll for the month of: '+arNum(new Date().toISOString().slice(0,7))+'</div>'+
+         '<table class="tbl"><tr><th>Employee</th><th>Gross</th><th>Contributions</th><th>Deductions</th><th>Net</th></tr>'+
         rows.map(o=>{const r=prRow(o);tG+=r.gross;tE+=r.emp;tD+=o.ded;tN+=r.net;
           return '<tr><td>'+o.name+'</td><td>'+fmt2(r.gross)+'</td><td>'+fmt2(r.emp)+'</td><td>'+fmt2(o.ded)+'</td><td><b>'+fmt2(r.net)+'</b></td></tr>';}).join('')+
-        '<tr class="tot"><td>الإجمالي</td><td>'+fmt2(tG)+'</td><td>'+fmt2(tE)+'</td><td>'+fmt2(tD)+'</td><td>'+fmt2(tN)+'</td></tr></table>'+
-        '<div style="display:flex;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--ink-dim)"><span>المحاسب: ....................</span><span>المدير المالي: ....................</span></div>';
+         '<tr class="tot"><td>Total</td><td>'+fmt2(tG)+'</td><td>'+fmt2(tE)+'</td><td>'+fmt2(tD)+'</td><td>'+fmt2(tN)+'</td></tr></table>'+
+         '<div style="display:flex;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--ink-dim)"><span>Accountant: ....................</span><span>Finance manager: ....................</span></div>';
     }
   }else if(tpType==='quote'){
     h=invDoc('Quotation','Quotation number')+
-      '<p class="src-list" style="margin-top:8px;text-align:center">هذا العرض صالح لمدة ٣٠ يومًا of تاريخه ما لم يُذكر خلاف ذلك.</p>';
+       '<p class="src-list" style="margin-top:8px;text-align:center">This quotation is valid for 30 days from its date unless stated otherwise.</p>';
   }else if(tpType==='recv'||tpType==='payv'){
     const isR=tpType==='recv';
     h='<div class="inv-h">'+(isR?'Receipt voucher':'Payment voucher')+'</div>'+
-      '<div class="res-line"><span>'+(isR?'استلمنا من':'صرفنا إلى')+'</span><b>'+esc(v('tpFrom'))+'</b></div>'+
-      '<div class="res-line"><span>مبلغًا وقدره</span><b>'+fmt2(numVal('tpAmt'))+' ريال</b></div>'+
-      '<div class="res-line"><span>وذلك عن</span><b>'+esc(v('tpFor'))+'</b></div>'+
-      '<div class="res-line"><span>'+(isR?'طريقة القبض':'طريقة الصرف')+'</span><b>'+esc(v('tpMethod')||'نقدًا')+'</b></div>'+
-      '<div class="res-line"><span>التاريخ</span><b>'+arNum(v('tpDate'))+'</b></div>'+
-      '<div style="display:flex;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--ink-dim)"><span>'+(isR?'المستلم':'المستفيد')+': ....................</span><span>المحاسب: ....................</span><span>المدير: ....................</span></div>';
+       '<div class="res-line"><span>'+(isR?'Received from':'Paid to')+'</span><b>'+esc(v('tpFrom'))+'</b></div>'+
+       '<div class="res-line"><span>the sum of</span><b>'+fmt2(numVal('tpAmt'))+' SAR</b></div>'+
+       '<div class="res-line"><span>being</span><b>'+esc(v('tpFor'))+'</b></div>'+
+       '<div class="res-line"><span>'+(isR?'Received by':'Paid by')+'</span><b>'+esc(v('tpMethod')||'cash')+'</b></div>'+
+       '<div class="res-line"><span>Date</span><b>'+arNum(v('tpDate'))+'</b></div>'+
+       '<div style="display:flex;justify-content:space-between;margin-top:22px;font-size:13px;color:var(--ink-dim)"><span>'+(isR?'Received by':'Beneficiary')+': ....................</span><span>Accountant: ....................</span></div>';
   }else{
-    h='<p style="font-size:14px;line-height:2.2">السادة/ '+esc(v('tpTo'))+' المحترمين<br>السلام عليكم ورحمة الله وبركاته،<br>'+
-      'نود تذكيركم بأن الفاتورة رقم <b>'+esc(v('tpNum'))+'</b> بمبلغ <b>'+fmt2(numVal('tpAmt'))+' ريال</b> قد حان موعد استحقاقها بتاريخ <b>'+arNum(v('tpDue'))+'</b>.'+
-      ' نرجو التكرم بسداد المبلغ المستحق في أقرب فرصة، وإن كان السداد قد تم فنرجو تجاهل هذا الخطاب.<br>'+
-      'شاكرين لكم حسن تعاونكم.</p>'+
-      '<p class="src-list" style="margin-top:10px">التاريخ: '+arNum(v('tpDate'))+'</p>';
+     h='<p style="font-size:14px;line-height:2.2">Dear '+esc(v('tpTo'))+',<br>Peace be upon you and the mercy of God and His blessings,<br>'+
+       'We would like to remind you that invoice number <b>'+esc(v('tpNum'))+'</b> for <b>'+fmt2(numVal('tpAmt'))+' SAR</b> fell due on <b>'+arNum(v('tpDue'))+'</b>.'+
+       ' We would be grateful if you could settle the amount due at the earliest opportunity; if payment has already been made, please disregard this letter.<br>'+
+       'Thank you for your cooperation.</p>'+
+       '<p class="src-list" style="margin-top:10px">Date: '+arNum(v('tpDate'))+'</p>';
   }
   $('#tpOut').innerHTML='<div class="card inv-paper" id="tpOutCard" style="margin-top:12px">'+coHeader()+h+'</div>'+
     '<button class="btn ghost" id="tpPrint" style="width:100%;margin-top:8px">🖨 Print or save PDF</button>'+
-    '<button class="btn ghost" id="tpShare" style="width:100%;margin-top:6px">📤 مشاركة</button>';
+     '<button class="btn ghost" id="tpShare" style="width:100%;margin-top:6px">📤 Share</button>';
   $('#tpPrint').onclick=()=>{document.body.classList.add('print-tpl');window.print();setTimeout(()=>document.body.classList.remove('print-tpl'),500);};
   $('#tpShare').onclick=()=>shareText(TPLS[tpType].t,document.getElementById('tpOutCard').innerText);
 };
 renderTpFields();
 
-/* ---------- v3: قوائم المراجعة الداخلية ---------- */
+/* ---------- v3: internal audit checklists ---------- */
 const AUDIT={
  inv:['Agree book inventory balances to a physical count of a sample of items','Check for damaged or slow-moving items and whether a write-down provision is needed','Confirm inventory is measured at the lower of cost and net realisable value','Test inventory pricing against recent purchase documents (FIFO or average)','Agree the count sheet to the warehouse records with the participants\' signatures','Check segregation of duties between the storekeeper and the person recording entries','Review goods held by others, or held by the business on someone else\'s behalf'],
  cash:['Surprise cash count in the presence of the cashier, agreed to the books','Agree the bank statement to the cash account and prepare a bank reconciliation','Review receipt and payment vouchers for sequence and signature','Confirm there are no cheques held for collection for a long time','Test the authorisation limits for payment and approval','Review petty cash under the imprest system and its regular replenishment'],
@@ -1346,12 +1346,12 @@ $$('#tool-audit .seg-b').forEach(b=>b.onclick=()=>{
 $('#auReset').onclick=()=>{const o=auGet();o[auType]=[];auSave(o);renderAu();};
 renderAu();
 
-/* ---------- v3: سجل الأصول الثابتة ---------- */
+/* ---------- v3: fixed asset register ---------- */
 const faGet=()=>{try{return JSON.parse(LS.getItem('rafiq_assets')||'[]')}catch(e){return[]}};
 const faSave=r=>LS.setItem('rafiq_assets',JSON.stringify(r));
 $('#faAdd').onclick=()=>{
   const name=$('#faName').value.trim(),cost=numVal('faCost'),salv=numVal('faSalv'),life=numVal('faLife');
-  if(!name||cost<=0||life<=0){alert('أدخل اسم الأصل والتكلفة والعمر');return;}
+  if(!name||cost<=0||life<=0){alert('Enter the asset name, the cost and the useful life');return;}
   const r=faGet();
   r.push({id:Date.now(),name,cost,salv,life,date:$('#faDate').value||new Date().toISOString().slice(0,10)});
   faSave(r);
@@ -1371,16 +1371,16 @@ function renderFa(){
     tCost+=a.cost;tDep+=dep;tAcc+=acc;
     return '<tr><td>'+a.name+'<br><span style="font-size:11px;color:var(--ink-dim)">'+arNum(a.date)+'</span></td><td>'+fmt2(a.cost)+'</td><td>'+fmt2(dep)+'</td><td>'+fmt2(acc)+'</td><td>'+fmt2(bv)+'</td><td><button class="tb-row-del" data-fa="'+a.id+'">✕</button></td></tr>';
   }).join('');
-  $('#faList').innerHTML='<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>الأصل</th><th>التكلفة</th><th>إهلاك السنة</th><th>المجمع</th><th>الدفترية</th><th></th></tr>'+rows+
-    '<tr class="tot"><td>الإجمالي</td><td>'+fmt2(tCost)+'</td><td>'+fmt2(tDep)+'</td><td>'+fmt2(tAcc)+'</td><td>'+fmt2(tCost-tAcc)+'</td><td></td></tr></table></div>'+
-    '<p class="src-list" style="margin-top:6px">قسط ثابت of تاريخ الشراء حتى اليوم. قيد الإهلاك السنوي: of ح/ مصروف الإهلاك — إلى ح/ مجمع الإهلاك.</p>';
+  $('#faList').innerHTML='<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>Asset</th><th>Cost</th><th>Year depreciation</th><th>Accumulated</th><th>Carrying</th><th></th></tr>'+
+    '<tr class="tot"><td>Total</td><td>'+fmt2(tCost)+'</td><td>'+fmt2(tDep)+'</td><td>'+fmt2(tAcc)+'</td><td>'+fmt2(tCost-tAcc)+'</td><td></td></tr></table></div>'+
+    '<p class="src-list" style="margin-top:6px">Straight line from the purchase date to today. The annual depreciation entry: Dr/ Depreciation expense — Cr/ Accumulated depreciation.</p>';
   $$('.tb-row-del[data-fa]').forEach(b=>b.onclick=()=>{
-    if(confirm('حذف هذا الأصل؟')){faSave(faGet().filter(x=>x.id!==+b.dataset.fa));renderFa();}
+    if(confirm('Delete this asset?')){faSave(faGet().filter(x=>x.id!==+b.dataset.fa));renderFa();}
   });
 }
 renderFa();
 
-/* ---------- v3: تحليل الأشهر ---------- */
+/* ---------- v3: monthly analysis ---------- */
 const moGet=()=>{try{return JSON.parse(LS.getItem('rafiq_months')||'[]')}catch(e){return[]}};
 const moSave=r=>LS.setItem('rafiq_months',JSON.stringify(r));
 $('#moAdd').onclick=()=>{
@@ -1402,12 +1402,12 @@ function renderMo(){
       const hp=Math.round(Math.abs(p)/max*110),hc=Math.round(Math.abs(c)/max*110);
       return '<div style="min-width:52px;text-align:center">'+
         '<div style="display:flex;gap:3px;align-items:flex-end;justify-content:center;height:120px">'+
-        '<div title="ربح" style="width:16px;background:'+(p>=0?'var(--ok)':'var(--bad)')+';height:'+hp+'px;border-radius:4px 4px 0 0"></div>'+
-        '<div title="نقد" style="width:16px;background:var(--gold2);height:'+hc+'px;border-radius:4px 4px 0 0;opacity:'+(c>=0?'1':'.4')+'"></div>'+
+        '<div title="Profit" style="width:16px;background:'+(p>=0?'var(--ok)':'var(--bad)')+';height:'+hp+'px;border-radius:4px 4px 0 0"></div>'+
+        '<div title="Cash" style="width:16px;background:var(--gold2);height:'+hc+'px;border-radius:4px 4px 0 0;opacity:'+(c>=0?'1':'.4')+'"></div>'+
         '</div><div style="font-size:10.5px;color:var(--ink-dim);margin-top:4px">'+m.lbl+'</div></div>';
     }).join('')+'</div>'+
-    '<p class="src-list" style="margin-top:2px">🟩 ربح الشهر (أحمر=خسارة) — 🟨 صافي النقد (باهت=سالب)</p>';
-  $('#moList').innerHTML='<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>الشهر</th><th>الإيراد</th><th>المصروف</th><th>الربح</th><th>صافي النقد</th><th></th></tr>'+
+    '<p class="src-list" style="margin-top:2px">🟩 Monthly profit (red = loss) — 🟨 Net cash (faded = negative)</p>';
+  $('#moList').innerHTML='<div class="tbl-scroll" style="margin-top:8px"><table class="tbl"><tr><th>Month</th><th>Revenue</th><th>Expense</th><th>Profit</th><th>Net cash</th><th></th></tr>'+
     r.map(m=>{
       const p=m.rev-m.exp,c=m.cin-m.cout;
       return '<tr><td>'+m.lbl+'</td><td>'+fmt2(m.rev)+'</td><td>'+fmt2(m.exp)+'</td><td style="color:'+(p>=0?'var(--ok)':'var(--bad)')+'">'+fmt2(p)+'</td><td style="color:'+(c>=0?'var(--ok)':'var(--bad)')+'">'+fmt2(c)+'</td><td><button class="tb-row-del" data-mo="'+m.id+'">✕</button></td></tr>';
@@ -1416,7 +1416,7 @@ function renderMo(){
 }
 renderMo();
 
-/* ---------- v3: النسخ الاحتياطي ---------- */
+/* ---------- v3: backup ---------- */
 const BKKEYS=['rafiq_tb','rafiq_journal','rafiq_ledger','rafiq_docs','rafiq_payroll','rafiq_taxcal','rafiq_budget','rafiq_parties','rafiq_inv','rafiq_company','rafiq_assets','rafiq_months','rafiq_audit'];
 $('#bkExport').onclick=()=>{
   const data={app:'rafiq-backup',ver:3,date:new Date().toISOString()};
@@ -1425,7 +1425,7 @@ $('#bkExport').onclick=()=>{
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   a.download='rafiq-backup-'+new Date().toISOString().slice(0,10)+'.json';
   a.click();URL.revokeObjectURL(a.href);
-  $('#bkMsg').innerHTML='<p class="src-list" style="color:var(--ok);margin-top:8px">تم تصدير النسخة — احتفظ بالملف في مكان آمن.</p>';
+  $('#bkMsg').innerHTML='<p class="src-list" style="color:var(--ok);margin-top:8px">Backup exported — keep the file somewhere safe.</p>';
 };
 $('#bkFile').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
@@ -1434,17 +1434,17 @@ $('#bkFile').onchange=e=>{
     try{
       const data=JSON.parse(rd.result);
       if(data.app!=='rafiq-backup')throw new Error('bad');
-      if(!confirm('استبدال كل البيانات الحالية بالنسخة الاحتياطية بتاريخ '+arNum((data.date||'').slice(0,10))+'؟'))return;
+      if(!confirm('Replace all current data with the backup dated '+arNum((data.date||'').slice(0,10))+'?'))return;
       BKKEYS.forEach(k=>{if(data[k]!==undefined)LS.setItem(k,JSON.stringify(data[k]));});
       location.reload();
     }catch(err){
-      $('#bkMsg').innerHTML='<p class="src-list" style="color:var(--bad);margin-top:8px">الملف ليس نسخة احتياطية صالحة of التطبيق.</p>';
+      $('#bkMsg').innerHTML='<p class="src-list" style="color:var(--bad);margin-top:8px">This file is not a valid backup of the app.</p>';
     }
   };
   rd.readAsText(f);
 };
 
-/* ---------- v3: تنقل الأدوات ---------- */
+/* ---------- v3: tools navigation ---------- */
 $$('.tool-card').forEach(c=>c.onclick=()=>{
   $('#toolsListWrap').style.display='none';
   $$('.tool-view').forEach(v=>v.style.display='none');
@@ -1492,7 +1492,7 @@ $('#goGloss').onclick=()=>{
 };
 $('#glossBack').onclick=()=>{$('#glossDetail').style.display='none';$('#guidesListWrap').style.display='';};
 
-/* ---------- v3: أسئلة المراجعة ---------- */
+/* ---------- v3: audit questions ---------- */
 const QUIZ=[
 ['أي مما يلي يُصنف أصلًا متداولًا؟',['الآلات والمعدات','Inventory','Long-term loans','Capital'],1,'المخزون يُتوقع تحويله لنقد خلال دورة التشغيل.'],
 ['باع منشأة بضاعة بمبلغ ١١٥٠ ريالًا شاملة ض.ق.م ١٥% نقدًا. قيمة ضريبة المخرجات؟',['١٧٢٫٥','١٥٠','١٥٦٫٧٥','١١٥'],1,'الضريبة = ١١٥٠ × ١٥/١١٥ = ١٥٠.'],
